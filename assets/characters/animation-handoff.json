@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "completedOn": "2026-11-02",
+  "generationMode": "built-in image_gen; deterministic extraction, alpha cleanup, registration and premultiplied interpolation",
+  "scope": "Existing fox/owl page presentation; no story gameplay, Pet registration, remote runtime service or dependency changes",
+  "assets": [
+    {
+      "path": "assets/characters/caped-fox-curious.png",
+      "width": 2048,
+      "height": 512,
+      "alpha": true,
+      "bytes": 1075773,
+      "sha256": "814ff60f0ef34250636153a886e12710c4cdbfb7ff9578e159cb9f6887bd01ee",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "fox",
+      "variant": "painted",
+      "consumers": [
+        "Name"
+      ],
+      "registrationPath": "assets/characters/caped-fox-curious-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/caped-fox-curious-native.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 1081681,
+      "sha256": "7467251da9f72a5254552058f1878a2311dfd2c085b1e0e9829695cf9cfa3f35",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "fox",
+      "variant": "native",
+      "consumers": [
+        "Story Map",
+        "Name graphics fallback"
+      ],
+      "registrationPath": "assets/characters/caped-fox-curious-native-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/home-fox-curious.png",
+      "width": 2048,
+      "height": 512,
+      "alpha": true,
+      "bytes": 1067503,
+      "sha256": "6e79c819446cf043ca5897d52a85d37293ae50fc6ce05ce1ef9b3567ced9e67b",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "fox",
+      "variant": "painted",
+      "consumers": [
+        "Home"
+      ],
+      "registrationPath": "assets/characters/home-fox-curious-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/home-fox-curious-native.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 1009950,
+      "sha256": "f72caaecb856ef0d227745f2e1ed6f74cf8c7828722f8d1447ee1ef478b01c43",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "fox",
+      "variant": "native",
+      "consumers": [
+        "Home graphics fallback"
+      ],
+      "registrationPath": "assets/characters/home-fox-curious-native-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/home-owl-curious.png",
+      "width": 2048,
+      "height": 512,
+      "alpha": true,
+      "bytes": 1056646,
+      "sha256": "c6b2757074a6bf6e0eef2fa5ec5432f6c6b6def43e4a510b4b1936c5f518a309",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "owl",
+      "variant": "painted",
+      "consumers": [
+        "Home"
+      ],
+      "registrationPath": "assets/characters/home-owl-curious-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/home-owl-curious-native.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 990987,
+      "sha256": "9f1a6cdca3b68afd4e2443ce08dbc0f42324544abe7a9bf32d22fd5c5847359f",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "owl",
+      "variant": "native",
+      "consumers": [
+        "Home graphics fallback"
+      ],
+      "registrationPath": "assets/characters/home-owl-curious-native-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/settings-owl-curious.png",
+      "width": 2048,
+      "height": 512,
+      "alpha": true,
+      "bytes": 954419,
+      "sha256": "30d787935fa600b4131f94647594374a4c1729de47e85d9c51d7e66fbbc74c7e",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "owl",
+      "variant": "painted",
+      "consumers": [
+        "Settings"
+      ],
+      "registrationPath": "assets/characters/settings-owl-curious-registration.json",
+      "readiness": "Bundled and behavior-checked; device motion unverified"
+    },
+    {
+      "path": "assets/characters/settings-owl-curious-native.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 927320,
+      "sha256": "5c41e4d0b6b2bb9a7331739476cd49e613beda7bd4acf9c88ff77be7b97cb005",
+      "decodedRgbaBytes": 4194304,
+      "characterId": "owl",
+      "variant": "native",
+      "consumers": [],
+      "registrationPath": "assets/characters/settings-owl-curious-native-registration.json",
+      "readiness": "Prepared derivative; not currently imported at runtime"
+    },
+    {
+      "path": "assets/loading/fox-storybook-blink.png",
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "bytes": 2643072,
+      "sha256": "0fade6d173b3d0965f8d204de7d4008c66266aadac368580d8b4b91f50a6590f",
+      "decodedRgbaBytes": 6293248,
+      "characterId": "fox",
+      "variant": "loading eyelids",
+      "consumers": [
+        "Loading and transitions"
+      ]
+    }
+  ],
+  "verification": {
+    "check": "passed: TypeScript, ESLint, offline installed-SDK map, 77 suites / 583 tests",
+    "webExport": "passed: local production web export; sandbox filesystem escalation required",
+    "sourceVisualQA": "Final painted atlases inspected over light and dark backgrounds",
+    "inlinePreview": "JavaScript syntax and controls simulated successfully; final painted frames embedded",
+    "unverified": [
+      "Browser playback (local browser disabled in Work settings)",
+      "Native/device appearance and motion",
+      "Device performance, frame pacing and texture memory",
+      "Installed offline release and accessibility device checks"
+    ]
+  },
+  "evidence": [
+    ".artifacts/character-animation/check-final.log",
+    ".artifacts/character-animation/bundle-web-final.log",
+    ".artifacts/character-animation/preview-validation.json"
+  ]
+}

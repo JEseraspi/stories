@@ -1,0 +1,22 @@
+{
+  "inputPath": "assets/characters/home-fox-curious.png",
+  "outputPath": "assets/characters/home-fox-curious-native.png",
+  "width": 1024,
+  "height": 1024,
+  "cellSize": 256,
+  "columns": 4,
+  "rows": 4,
+  "frames": 13,
+  "unusedTransparentCells": 3,
+  "decodedRgbaBytes": 4194304,
+  "interpolation": "linear premultiplied RGBA, four steps between each authored pose",
+  "sourceSha256": "6e79c819446cf043ca5897d52a85d37293ae50fc6ce05ce1ef9b3567ced9e67b",
+  "encodedSha256": "f72caaecb856ef0d227745f2e1ed6f74cf8c7828722f8d1447ee1ef478b01c43",
+  "checks": {
+    "opaqueOverlapPreserved": true,
+    "checkedOpaquePixels": 14,
+    "alphaWithinSourceBounds": true,
+    "checkedAlphaPixels": 851968
+  },
+  "note": "Select one baked frame at full opacity; no native source-over image crossfade."
+}

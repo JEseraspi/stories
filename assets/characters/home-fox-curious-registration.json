@@ -1,0 +1,256 @@
+{
+  "sourcePath": "assets/characters/home-fox-curious-source.png",
+  "idlePath": "assets/home/fox-idle.png",
+  "outputPath": "assets/characters/home-fox-curious.png",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "width": 2048,
+  "height": 512,
+  "cellSize": 512,
+  "frameOrder": [
+    "original-idle",
+    "generated-neutral",
+    "curious-1",
+    "curious-2"
+  ],
+  "commonScale": 0.7667779257578498,
+  "feetAnchor": [
+    0.6227913944944209,
+    0.9362041467304625
+  ],
+  "transforms": [
+    {
+      "cell": 1,
+      "scale": 0.7667779257578498,
+      "tx": 36.452468252793835,
+      "ty": -18.302350690847675,
+      "sourceBounds": {
+        "x0": 17,
+        "x1": 545,
+        "y0": 87,
+        "y1": 649,
+        "width": 528,
+        "height": 562,
+        "count": 177995,
+        "left": 0,
+        "right": 552
+      }
+    },
+    {
+      "cell": 2,
+      "scale": 0.7667779257578498,
+      "tx": -384.8036923882062,
+      "ty": -18.302350690847675,
+      "sourceBounds": {
+        "x0": 559,
+        "x1": 1095,
+        "y0": 67,
+        "y1": 649,
+        "width": 536,
+        "height": 582,
+        "count": 180920,
+        "left": 552,
+        "right": 1098
+      }
+    },
+    {
+      "cell": 3,
+      "scale": 0.7667779257578498,
+      "tx": -803.1293331101049,
+      "ty": -18.302350690847675,
+      "sourceBounds": {
+        "x0": 1102,
+        "x1": 1631,
+        "y0": 72,
+        "y1": 649,
+        "width": 529,
+        "height": 577,
+        "count": 179837,
+        "left": 1098,
+        "right": 1635
+      }
+    }
+  ],
+  "frameBounds": [
+    {
+      "x0": 22,
+      "x1": 481,
+      "y0": 33,
+      "y1": 479,
+      "width": 459,
+      "height": 446,
+      "count": 121014
+    },
+    {
+      "x0": 49,
+      "x1": 454,
+      "y0": 48,
+      "y1": 479,
+      "width": 405,
+      "height": 431,
+      "count": 104740
+    },
+    {
+      "x0": 44,
+      "x1": 455,
+      "y0": 33,
+      "y1": 479,
+      "width": 411,
+      "height": 446,
+      "count": 106389
+    },
+    {
+      "x0": 42,
+      "x1": 447,
+      "y0": 37,
+      "y1": 479,
+      "width": 405,
+      "height": 442,
+      "count": 105816
+    }
+  ],
+  "decodedRgbaBytes": 4194304,
+  "sourceAlphaCleanup": {
+    "method": "four-largest-main-components-with-retained-edge-band",
+    "alphaThreshold": 96,
+    "componentConnectivity": 4,
+    "retainedEdgeBandPixels": 1,
+    "dilationNeighborhood": "8-neighbor square",
+    "sourcePixelsPreservedWithinMask": true,
+    "rawSourceUnchanged": true,
+    "suitableMainComponents": true,
+    "mainComponents": [
+      {
+        "id": 3,
+        "pixels": 175609,
+        "bounds": {
+          "x0": 18,
+          "y0": 88,
+          "x1": 544,
+          "y1": 648
+        }
+      },
+      {
+        "id": 1,
+        "pixels": 178461,
+        "bounds": {
+          "x0": 560,
+          "y0": 68,
+          "x1": 1094,
+          "y1": 648
+        }
+      },
+      {
+        "id": 2,
+        "pixels": 177377,
+        "bounds": {
+          "x0": 1103,
+          "y0": 73,
+          "x1": 1630,
+          "y1": 648
+        }
+      },
+      {
+        "id": 4,
+        "pixels": 172858,
+        "bounds": {
+          "x0": 1641,
+          "y0": 90,
+          "x1": 2163,
+          "y1": 648
+        }
+      }
+    ],
+    "discardedComponentCount": 4,
+    "removedPixels": 68338,
+    "removedOpaquePixels": 0,
+    "removedNearWhitePixels": 13010,
+    "retainedPixels": 716061
+  },
+  "removedSpecks": [
+    {
+      "cell": 1,
+      "removedPixels": 0
+    },
+    {
+      "cell": 2,
+      "removedPixels": 0
+    },
+    {
+      "cell": 3,
+      "removedPixels": 0
+    }
+  ],
+  "cellChecks": [
+    {
+      "cell": 0,
+      "nonzeroAlphaPixels": 126942,
+      "edgeAlphaPixels": 0,
+      "clearedFaintEdgePixels": 1,
+      "nonempty": true,
+      "clearEdges": true
+    },
+    {
+      "cell": 1,
+      "nonzeroAlphaPixels": 105379,
+      "edgeAlphaPixels": 0,
+      "clearedFaintEdgePixels": 0,
+      "nonempty": true,
+      "clearEdges": true
+    },
+    {
+      "cell": 2,
+      "nonzeroAlphaPixels": 107008,
+      "edgeAlphaPixels": 0,
+      "clearedFaintEdgePixels": 0,
+      "nonempty": true,
+      "clearEdges": true
+    },
+    {
+      "cell": 3,
+      "nonzeroAlphaPixels": 106440,
+      "edgeAlphaPixels": 0,
+      "clearedFaintEdgePixels": 0,
+      "nonempty": true,
+      "clearEdges": true
+    }
+  ],
+  "retainedOriginalPaws": {
+    "method": "feathered-semantic-paw-region",
+    "units": "final 512px cell coordinates",
+    "left": 215.04,
+    "right": 445.44,
+    "featherX": 12.8,
+    "blendStartY": 457.02328548644334,
+    "fullWeightFromY": 472.64255183413076,
+    "fullyPreservedPawPixels": 23985,
+    "mismatchedFullyPreservedPixels": 0,
+    "feetBaselineY": 479.3365231259968,
+    "tailAndSideHaunchExcluded": true
+  },
+  "checks": {
+    "fourNonemptyCells": true,
+    "clearCellEdges": true,
+    "sourcePosesSeparated": true,
+    "sharedScale": true,
+    "originalIdleInCellZero": true,
+    "pawMaskMatchesOriginal": true,
+    "noBroadLowerBodyReplacement": true
+  },
+  "note": "Deterministic file checks; motion, alpha and identity require visual review.",
+  "encodedSha256": "6e79c819446cf043ca5897d52a85d37293ae50fc6ce05ce1ef9b3567ced9e67b",
+  "visualReview": {
+    "date": "2026-11-02",
+    "method": "Manual review of final four-cell atlases composited over light and dark backgrounds",
+    "contactSheets": [
+      ".artifacts/character-paw-review/four-final-atlases-on-dark.png",
+      ".artifacts/character-paw-review/four-final-atlases-on-light.png"
+    ],
+    "horizontalSeam": "pass; broad y=.77 body replacement removed",
+    "tailAndSideHaunch": "pass; no horizontal chopping or ghost side haunch seen",
+    "alphaEdges": "pass; earlier white stippling absent",
+    "limits": "Static artwork review only; native playback, animated transitions and device performance not verified by this review."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "compositionId": "story-map.trail",
+  "version": 2,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "documentSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "reference": "word/media/image2.png / center Story Map, plus existing enchanted-atlas.png",
+  "generationMode": "built-in image_gen",
+  "assets": [
+    {
+      "name": "story-trail-portrait.png",
+      "bytes": 3091354,
+      "width": 1024,
+      "height": 1536,
+      "colorType": 2,
+      "sha256": "7a98d22d04825eaf19bc2447ab0badbd34d3dae5d0d80fc42a879c9faf7c41aa",
+      "assetId": "story-map.trail.first",
+      "file": "assets/story-map/story-trail-portrait.png",
+      "intendedLayer": "static bounded scenery behind measured native circular story buttons and live plaques",
+      "alpha": false,
+      "decodedRgbaBytes": 6291456,
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16944-194d-7dc3-beed-b4b12c81da64/exec-93d48177-e72a-41c4-a475-507683b196bf.png",
+      "prompt": "Use case: illustration-story. Asset type: clean scenic environment plate for Moonlit Tales scrolling Story Map. Direct STYLE references: first image is UX proposal sheet, use center Story Map panel's richly detailed dimensional 2.5D illustrated fantasy valley; second is existing app map painting for palette and continuity. Match polished painted/soft 3D detail, indigo/violet shadows, emerald foliage, turquoise water, warm gold lantern light, layered miniature storybook depth. New artwork only, no text or interface. Native circular story destinations and native title plaques will be drawn separately. Do not paint circles, characters, portals, labels, buttons, title text, UI frames, letters, numbers, watermark or golden winding paths into this image. Generate portrait 1024x1536. An enchanting moonlit valley matching the reference: crescent moon and glowing distant fairy castle high on the RIGHT, deep violet starry sky top20%, lantern-lit treehouses in foliage LEFTmidground, layered cliffs and narrow waterfalls in centraldistance, arched bridge crossing blue river below, mossy flowered riverbanks in bottom35%. Keep three generous lowcontrast places among the scenery for left upper, right middle, left lower overlaid destinations, without drawing placeholder shapes. A sense of wandering down the valley. Rich illustrated detail mostly around scene perimeter; no sharp light patches behind the top center title region. Bottomedge fades into dark teal forest and flowing blue water for continuation.",
+      "review": "Compared with proposal: crescent/castle upper right, warm treehouses, teal river/waterfalls, gold light, no native labels baked. Uses cover crop and overlay; no character/action anchors in scenery.",
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "Original production measurements and prompts retained below."
+      }
+    },
+    {
+      "name": "story-trail-continuation.png",
+      "bytes": 3184269,
+      "width": 1024,
+      "height": 1536,
+      "colorType": 2,
+      "sha256": "fb46043890861c437c6cb355fe72e734fa2e8d3a1651d181dbb2e1805ebcbbec",
+      "assetId": "story-map.trail.continuation",
+      "file": "assets/story-map/story-trail-continuation.png",
+      "intendedLayer": "static bounded scenery behind measured native circular story buttons and live plaques",
+      "alpha": false,
+      "decodedRgbaBytes": 6291456,
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16944-194d-7dc3-beed-b4b12c81da64/exec-70795504-129a-4b6e-b694-d2e67a3328f8.png",
+      "prompt": "Use case: illustration-story. Asset type: clean scenic environment plate for Moonlit Tales scrolling Story Map. Direct STYLE references: first image is UX proposal sheet, use center Story Map panel's richly detailed dimensional 2.5D illustrated fantasy valley; second is existing app map painting for palette and continuity. Match polished painted/soft 3D detail, indigo/violet shadows, emerald foliage, turquoise water, warm gold lantern light, layered miniature storybook depth. New artwork only, no text or interface. Native circular story destinations and native title plaques will be drawn separately. Do not paint circles, characters, portals, labels, buttons, title text, UI frames, letters, numbers, watermark or golden winding paths into this image. Generate portrait1024x1536. This is a repeatable MIDDLE SECTION of the same night valley, below the sky: no skyline, no horizon, no sky, no moon, no castle. Downward view through a lush moonlit forest ravine, softly dimensional massive mossy tree trunks at left/right edges, lantern-lit small treehouses nestled among leaves, river wandering diagonally through meadows, low stone bridges, smooth rock ledges with tiny waterfalls, floweringmoss and warm lanterns. The entire image is lush forest scenery and river. Muted indigo/teal depth, goldlight mostly edges, open lowcontrast garden/riverside clearings left upper/rightmiddle/leftlower for separate native story buttons (do not draw placeholders). Both top and bottomedge are dark teal foliage, darkblue flowing water and soft forest haze, visually repeatable with a dissolve. No graphical path; a gold path is drawn later in code.",
+      "review": "Continuation avoids repeated sky/castle. Dark teal foliage/water edges blend via procedural edge fades; planted meadows and waterfalls preserve world style. No baked path; live measured spline owns alignment.",
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "Original production measurements and prompts retained below."
+      }
+    }
+  ],
+  "budget": "Each source plate decodes to6MiBRGBA. Shared story-map covers remain768x512=1.5MiB each. FlatList mounts nearby bounded three-story sections; native image caches/texture reuse still require device measurement.",
+  "unverified": [
+    "native image cache/texture uploads and device frame pacing",
+    "physical fold layouts",
+    "installed offline device run",
+    "family/design acceptance"
+  ],
+  "readiness": "Retired on 2026-10-30; both portrait trail scenery files removed. Exact generation prompts, hashes, and original review remain historical provenance.",
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [
+      "assets/story-map/story-trail-portrait.png",
+      "assets/story-map/story-trail-continuation.png"
+    ],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "bibi": {
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "frameSize": [
+      512,
+      512
+    ],
+    "frames": 13,
+    "order": [
+      "idle",
+      "idle-to-blink:1..4",
+      "idle-to-hello:5..8",
+      "idle-to-cozy:9..12"
+    ],
+    "sourceBounds": [
+      {
+        "x0": 31,
+        "y0": 101,
+        "x1": 517,
+        "y1": 646,
+        "anchorX": 285.4690575625712,
+        "baseline": 646,
+        "left": 0,
+        "right": 532
+      },
+      {
+        "x0": 547,
+        "y0": 112,
+        "x1": 1043,
+        "y1": 646,
+        "anchorX": 823.004541141463,
+        "baseline": 646,
+        "left": 532,
+        "right": 1073
+      },
+      {
+        "x0": 1107,
+        "y0": 88,
+        "x1": 1620,
+        "y1": 646,
+        "anchorX": 1361.6065440815437,
+        "baseline": 646,
+        "left": 1073,
+        "right": 1635
+      },
+      {
+        "x0": 1651,
+        "y0": 99,
+        "x1": 2140,
+        "y1": 646,
+        "anchorX": 1914.9192820764338,
+        "baseline": 646,
+        "left": 1635,
+        "right": 2172
+      }
+    ],
+    "sharedScale": 0.8064516129032258,
+    "baseline": 478,
+    "pivot": [
+      0.5,
+      0.93359375
+    ],
+    "unusedCells": [
+      13,
+      14,
+      15
+    ],
+    "transparency": "Generated alpha retained; alpha below 10 removed as fringe noise."
+  },
+  "bella": {
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "frameSize": [
+      512,
+      512
+    ],
+    "frames": 13,
+    "order": [
+      "idle",
+      "idle-to-blink:1..4",
+      "idle-to-hello:5..8",
+      "idle-to-cozy:9..12"
+    ],
+    "sourceBounds": [
+      {
+        "x0": 66,
+        "y0": 178,
+        "x1": 554,
+        "y1": 647,
+        "anchorX": 313.9180877359864,
+        "baseline": 647,
+        "left": 0,
+        "right": 574
+      },
+      {
+        "x0": 595,
+        "y0": 194,
+        "x1": 1083,
+        "y1": 645,
+        "anchorX": 831.5628825089964,
+        "baseline": 645,
+        "left": 574,
+        "right": 1097
+      },
+      {
+        "x0": 1111,
+        "y0": 119,
+        "x1": 1643,
+        "y1": 648,
+        "anchorX": 1372.6950760008476,
+        "baseline": 648,
+        "left": 1097,
+        "right": 1647
+      },
+      {
+        "x0": 1653,
+        "y0": 214,
+        "x1": 2135,
+        "y1": 647,
+        "anchorX": 1883.78813766884,
+        "baseline": 647,
+        "left": 1647,
+        "right": 2172
+      }
+    ],
+    "sharedScale": 0.8506616257088847,
+    "baseline": 478,
+    "pivot": [
+      0.5,
+      0.93359375
+    ],
+    "unusedCells": [
+      13,
+      14,
+      15
+    ],
+    "transparency": "Generated alpha retained; alpha below 10 removed as fringe noise."
+  }
+}

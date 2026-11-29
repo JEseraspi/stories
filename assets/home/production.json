@@ -1,0 +1,185 @@
+{
+  "compositionId": "home.moonlit-valley",
+  "version": 2,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    "word/media/image1.png",
+    "word/media/image2.png"
+  ],
+  "generationMode": "built-in image_gen",
+  "status": "Home motion integrated and browser frame-verified; native visual/performance acceptance unverified",
+  "assets": [
+    {
+      "assetId": "home.valley.wide",
+      "path": "assets/home/moonlit-valley-wide.png",
+      "prompt": "Use case: illustration-story. Asset type: production WIDE LANDSCAPE background for Moonlit Tales Home; companion to the supplied portrait valley. Supporting input 1 is the generated portrait valley; input 2 is the original proposal Home at left of sheet. Match their exact richly painted 2.5D fairy-tale style, deep indigo/teal night palette, detailed soft cinematic shading, glowing gold star lanterns, huge warm moon, purple distant castle, luminous river, tiny bridge and waterfalls, layered lush foliage. Produce ONE full-bleed LANDSCAPE 1536x1024 background of the SAME place with extended scenery across the width. IMPORTANT compose moon upper left third, distant castle center rear, winding luminous river down center, with broad lush mossy grounded foreground along BOTTOM LEFT HALF for separate fox/owl sprites. Rightmost 40 percent should be darker and less detailed to accommodate a native title and button panel overlaid later. Trees and hanging star lanterns frame top corners. No characters, no fox, no owl, no text, no words, no UI, no panels, no buttons, no borders, no phone mockup, no watermark. Fully painted to all edges, preserve gorgeous high detail, materials and lighting from references, not simple vector. This must be wide landscape, not portrait.",
+      "role": "background",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "39c571e59d701053e423ffa7ae05708c3c62716b8c05534766ba3ff695b81657",
+      "readiness": "preserved source/reference plate; superseded at runtime by the motion clean plate"
+    },
+    {
+      "assetId": "home.valley",
+      "path": "assets/home/moonlit-valley.png",
+      "prompt": "Use case: illustration-story. Asset type: production background layer for the Moonlit Tales native Home screen. Reference image is the proposal sheet: match specifically the LEFT Home illustration's exact richly detailed painted 2.5D fairy-tale finish, indigo/teal night palette, warm gold illumination, soft cinematic moonlight, detailed foliage, luminous river, far castle and waterfalls. Create a SINGLE full-bleed portrait background illustration, ideally 1024x1536. Huge softly glowing moon in upper center behind thin violet clouds; distant fairy-tale castle toward right middle; winding river and tiny bridge in middle; trees and hanging gold star lanterns frame upper outer edges; lush mossy forest floor across bottom 25 percent. Central upper 12-35 percent and central middle 40-70 percent should be relatively quiet/dark with enough clear space for live title and stacked native buttons. Bottom ground must leave room for separately overlaid fox at bottom left and owl bottom right. Render all the way to canvas edges, no frame, no phone mockup. NO characters, NO fox, NO owl, NO text, NO letters, NO words, NO title, NO buttons, NO panels, NO symbols resembling interface controls, NO watermarks. Preserve luxurious detailed rendering, depth, and beautiful gold/blue lighting of source, not flat vector or simple cartoon. Final only one background asset.",
+      "role": "background",
+      "width": 1024,
+      "height": 1536,
+      "alpha": false,
+      "sha256": "6c1c9aa8c1234039a970b07ce11dc31b07af07831c541c233fbaff42d6d1aecd",
+      "readiness": "Retired on 2026-10-30; file removed. Historical generation prompt, measurements, and review are retained for provenance.",
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "preserved source/reference plate; superseded at runtime by the motion clean plate"
+      }
+    },
+    {
+      "assetId": "home.fox.idle",
+      "characterId": "fox",
+      "path": "assets/home/fox-idle.png",
+      "prompt": "Use case: illustration-story. Asset type: transparent native game character idle sprite. Input image is STYLE AND CHARACTER IDENTITY REFERENCE: match the little seated orange fox in the bottom LEFT of the Home illustration in the left half of the sheet. Produce only that single fox, full body sitting, three-quarter view facing slightly right toward the center of the app. Same original identity: adorable dimensional rendered orange red fox, huge glossy warm brown eyes, fluffy white cheeks and chest, dark ear tips, dark little paws, big lush orange tail curving out left with creamy white tip. Mouth gently smiling. Softly rendered detailed plush fur, deep blue moonlight and warm golden rim light, EXACT high quality 2.5D storybook style of reference. NOT flat or vector. No clothes or accessories because Home fox in reference has none. Composition single centered character full body including tail and ears, bottom paws aligned at about 92 percent of canvas, generous transparent padding, square canvas. Truly transparent background, no floor, no scenery, no text, no buttons, no other characters, no contact sheet. This is a single idle pose, not a wave.",
+      "role": "idle",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "sha256": "94d5fbe921d5bef61fecf88dba2b66aef81b23e4e90eaa65da8d045881218522"
+    },
+    {
+      "assetId": "home.owl.idle",
+      "characterId": "owl",
+      "path": "assets/home/owl-idle.png",
+      "prompt": "Use case: illustration-story. Asset type: transparent native game character idle sprite. Input image is STYLE AND CHARACTER IDENTITY REFERENCE: match the little brown owl in the bottom RIGHT of the Home illustration in the left half of the sheet. Produce only that single owl, full body sitting, three-quarter view facing slightly left toward the center of the app. Same original identity: adorable dimensional rendered small rounded brown owl, huge glossy amber brown eyes, pale cream facial discs and belly, little golden beak and golden talons, layered rich brown feathers and tiny tufted brow. Both wings resting folded at sides. Softly rendered detailed plush feathers, cool deep blue moonlight with warm golden rim light, EXACT high quality 2.5D storybook style of reference. NOT flat or vector. Single centered character full body including talons and head, bottom feet aligned at about 92 percent canvas, generous transparent padding, square canvas. Truly transparent background, no floor, no scenery, no books, no text, no buttons, no other characters, no contact sheet. This is a single idle pose.",
+      "role": "idle",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "sha256": "46ca7767b81c51ac95d2659f160bd9840e977f850a222e6ff0ccb89bcdf4a47f"
+    },
+    {
+      "assetId": "home.fox.blink",
+      "characterId": "fox",
+      "path": "assets/home/fox-blink.png",
+      "role": "closed eyelid source; runtime clips to eyes",
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Edit target: first image, the existing transparent Moonlit Tales fox sprite. Second image: original proposal STYLE reference. Make a precisely aligned animation BLINK frame of the existing sprite: change ONLY the two eyes to softly CLOSED lids with natural curved dark lash lines, orange eyelid fur replacing visible eyeballs. Preserve every other detail: exact same head position and size, silhouette, ears, tail, smile, chest, paws, lighting, colors, fur texture, body pose, camera, canvas and transparent padding. The sprite should be registered at the same pixel positions as input, on the same square canvas. Keep paws at the same baseline. Do NOT redraw the character into a different pose or change facial proportions. Closed eyes must look gentle and happy, no visible irises. Single full-body fox closed-eye frame, same scale and dimensions as source, actual alpha transparency. No scenery, no text, no extra objects.",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "87d4948828fd59cc8e0428ef4abc488fe178528f2541dd6a2602811385d46d0f",
+      "readiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+    },
+    {
+      "assetId": "home.owl.blink",
+      "characterId": "owl",
+      "path": "assets/home/owl-blink.png",
+      "role": "closed eyelid source; runtime clips to eyes",
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Edit target: first image, the existing transparent Moonlit Tales owl sprite. Second image: original proposal STYLE reference. Make a precisely aligned animation BLINK frame of the existing sprite: change ONLY both eyes to softly CLOSED lids with curved dark lash lines and cream/tan feathered eyelids replacing visible eyeballs. Preserve every other pixel detail as closely as possible: exact same head position/tilt/size, body, silhouette, beak, talons, folded wings, feathers, colors, lighting, camera, canvas and transparent padding. Keep talons at identical baseline. Do NOT change the pose or face proportions. Closed eyes should be a gentle smiling blink with NO visible irises. Single full-body owl closed-eye frame, same scale and square dimensions as source, actual alpha transparency. No scenery, no text, no extra objects.",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7590182301c182c0de6b6e963c80b4edd6388d5a3bb4273618249470e37651b9",
+      "readiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+    },
+    {
+      "assetId": "home.fox.greeting",
+      "characterId": "fox",
+      "reactionId": "home.fox.greeting",
+      "path": "assets/home/fox-greeting.png",
+      "role": "one-shot raised paw greeting",
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Edit target first image, the existing transparent Moonlit Tales fox idle sprite; second image is original proposal style reference. Produce ONE aligned greeting animation pose. Keep the exact seated fox identity, camera, head position, smile, expressive amber eyes, ears, torso, tail, orange/white/dark fur, warm gold rim light and cool moonlight. Keep seated hind feet and body at their original positions and scale on the same square canvas with the same transparent padding. Change only the front paw on the VIEWER'S RIGHT: lift and bend that foreleg so the little paw is raised beside the right side of the chest, palm/paw facing the viewer in a friendly hello. Keep the other front paw grounded. Whole lifted paw must remain inside canvas. This is a brief greeting paw-raise pose, not jumping or standing. Single full-body character frame; no contact sheet, no scenery, no lettering. Preserve genuine alpha transparency. It must align with the source so we can crossfade idle to greeting with stable feet/head.",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1a5193a0a9c2a8e98c1394d7dcac6c8d397a81a5371aad2d2cef381d96abd720",
+      "readiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+    },
+    {
+      "assetId": "home.valley.motion",
+      "path": "assets/home/moonlit-valley-motion.png",
+      "role": "compact background clean plate",
+      "alpha": false,
+      "prompt": "Use case: precise-object-edit. Edit the supplied PORTRAIT Moonlit Tales valley background. Remove ONLY ALL hanging star-shaped golden lanterns and their suspension chains from the trees/sky. Carefully fill their former positions with matching nearby dark leaves, tree bark, or sky. Preserve the rest of the composition and painting exactly: same portrait dimensions 1024x1536, same huge moon, clouds, castle, bridge, river, waterfalls, rocks, plants, flowers, lower-right standing lantern and lighting. This is a clean background plate for separately animated lantern sprites. Do not add any hanging stars, chains, characters, text, controls or other objects. Retain actual tiny distant stars/fireflies, not hanging star-shaped lanterns. Do not reinterpret/recompose the landscape. Final ONE full-bleed opaque portrait clean plate.",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "e026a2ba331f0de78923f224975fc4d4b1413240494f87f6aaa9d7e5d24de210",
+      "readiness": "Retired on 2026-10-30; file removed. Historical generation prompt, measurements, and review are retained for provenance.",
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+      }
+    },
+    {
+      "assetId": "home.valley.wide.motion",
+      "path": "assets/home/moonlit-valley-wide-motion.png",
+      "role": "wide background clean plate",
+      "alpha": false,
+      "prompt": "Use case: precise-object-edit. Edit the supplied LANDSCAPE Moonlit Tales valley background. Remove ONLY ALL hanging star-shaped golden lanterns and their suspension chains from the trees/sky at upper-left and upper-right corners. Fill their former locations naturally with nearby dark foliage, tree bark, or sky. Preserve everything else exactly: same landscape 1536x1024 dimensions, moon at upper-left, existing cloud shapes, castle/bridge/river/waterfalls/rocks/flowers, bottom-left standing lantern, and dark right panel space. Clean plate for separately animated lantern sprites. Do not add hanging star lanterns, chains, characters, text or UI. Retain the tiny actual night-sky stars/fireflies. Do not recompose or repaint unaffected scenery. Final ONE opaque full-bleed landscape clean plate.",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8b799eee49d4f3f3706082fc90dd62373966e69be1191137f85799309b324160",
+      "readiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+    },
+    {
+      "assetId": "home.star-lantern",
+      "path": "assets/home/star-lantern.png",
+      "role": "suspended lantern",
+      "pivot": [
+        0.5,
+        0
+      ],
+      "alpha": true,
+      "prompt": "Use case: illustration-story. Asset type: a single transparent suspended star lantern sprite for the Moonlit Tales Home scene. Reference image is original UX proposal; match specifically the little warm gold star-shaped hanging lamps around the upper Home forest corners on LEFT HALF. One five-point softly rounded luminous star lantern, beautiful golden dimensional beveled metal/glass rim, ivory bright interior, gentle restrained gold halo. A fine golden linked suspension chain extends vertically from TOP CENTER of canvas to a small hoop at star's top. Portrait narrow canvas about 384x768; top chain at x50percent y0; star centered x50percent around y72percent; star width about70percent canvas, leaving padding for glow. Render to exact richly painted 2.5D material/shading/detail of reference. Background ACTUALLY transparent, isolated lamp plus chain only, no tree, no scenery, no letters, no buttons, no contact sheet. Do not include a baked black or white background.",
+      "width": 887,
+      "height": 1774,
+      "sha256": "4bb01aa018d3e410cb7c8ef338c34c7f1b9817d887f74a8c5d8c1d68778c4482",
+      "readiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+    },
+    {
+      "assetId": "home.cloud",
+      "path": "assets/home/cloud-drift.png",
+      "role": "drifting cloud bank",
+      "alpha": true,
+      "prompt": "Use case: illustration-story. Asset type: transparent drifting cloud foreground overlay for the supplied Moonlit Tales night sky. Match EXACT painted detail, indigo/violet/soft lavender silver moonlit edge colors and soft 2.5D fairy tale shading of the reference background's clouds. Render ONLY one long horizontal bank of thin soft semi-transparent wispy violet clouds, delicate scalloped upper surfaces, uneven wispy lower edges, subtly rim-lit by warm moonlight. Landscape composition about1536x512, clouds occupy middle40percent vertically with generous genuinely transparent space above and below, fade out softly toward BOTH horizontal ends so the layer can drift without hard edges. No sky backdrop, NO moon, no stars, no trees, no scenery, no text, no UI, no other objects. Truly transparent alpha background and translucent edges; NOT solid white or black or painted checkerboard.",
+      "width": 2172,
+      "height": 724,
+      "sha256": "ce2c502f1b58eb7f2edcdbcab461ccff05f83b21a01bc5ff7541347a986ca18a",
+      "readiness": "generated, inspected, integrated; browser motion verified; native acceptance pending"
+    }
+  ],
+  "runtimeDecodedMiBEstimate": 48,
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [
+      "assets/home/moonlit-valley.png",
+      "assets/home/moonlit-valley-motion.png"
+    ],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

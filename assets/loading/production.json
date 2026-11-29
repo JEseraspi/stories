@@ -1,0 +1,54 @@
+{
+  "compositionId": "shared.loading.storybook",
+  "version": 1,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    "word/media/image1.png"
+  ],
+  "userReference": "Loading UX image attached on 2026-10-30; authoritative landscape composition.",
+  "generationMode": "built-in image_gen",
+  "assets": [
+    {
+      "assetId": "loading.storybook.wide",
+      "path": "assets/loading/fox-storybook-wide.png",
+      "role": "opaque static scenery; fox/book at left, quiet dark forest at right for native UI",
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "sha256": "8b750a94199157119f677879cfc860126c22ccd10dd91fff620a5f0a796aa606",
+      "decodedBytes": 6293248,
+      "units": "Source pixels; protected bounds are normalized 0–1; runtime uses cover crop with native UI in logical units.",
+      "protectedBounds": {
+        "foxFace": [
+          0.1,
+          0.3,
+          0.28,
+          0.56
+        ],
+        "openBook": [
+          0.15,
+          0.57,
+          0.45,
+          0.82
+        ],
+        "nativeCopyRegion": [
+          0.6,
+          0.18,
+          0.95,
+          0.78
+        ]
+      },
+      "generationFile": "exec-2dece86b-6d5f-4efa-872b-3f3e039a4c9d.png",
+      "referenceImages": [
+        "user-attached loading UX",
+        ".artifacts/proposal-style-references/image1.png",
+        "assets/brand/moonlit-tales-logo.png"
+      ],
+      "prompt": "Use case: precise-object-edit / illustration-story. Produce one production background plate for the Moonlit Tales loading screen. Input image 1 (user's attached loading UX) is the authoritative composition reference: cute orange baby fox wearing a midnight-blue star cape, reading an enormous open emerald-green gold-embossed magical book in the LEFT foreground; warm luminous crescent and sparks rise from the book, hanging brass lanterns, dark teal lush forest foliage and tiny purple/white flowers framing all edges; indigo starry night sky, warm crescent moon upper center, purple fairy-tale castle, cozy glowing village lights, stone bridge and luminous waterfalls winding through the center. Input image 2 is original Moonlit Tales proposal sheet, styling reference only. Input image 3 is shared logo, do NOT include its letters. EDIT input image 1 into a clean LANDSCAPE 16:10 background plate, ideally 1536x960: preserve the detailed 2.5D painted children's-book finish, fox identity/pose and incredible warmth and scenic depth. Remove ALL text, logo, lettering, horizontal ornaments, loading bar, progress stars, and interface completely. Reconstruct their former areas naturally as deep dark navy forest/sky. RIGHT 40 percent from x60% to 94%, y20% to 78% must be dark, quiet, low contrast space for separately rendered live logo/copy/progress UI; no bright objects in that area. Preserve bottom-right glowing brass lantern, distant castle and central water, foreground flowers, detailed leaves and hanging lanterns at upper corners. Recompose fox/book slightly within left 52 percent with safe crop margin: fox face around x20% y48%, open book around x32% y73%, keep both within y25% to88% so shallow landscape cropping retains them. Opaque full-bleed richly painted plate, not transparent, no UI, no words, no letters, no typography, no frames, no watermark. One cohesive landscape painting, no contact sheet. Exact supplied reference lighting, rich gold/indigo/teal palette, soft dimensional fur and book materials.",
+      "readiness": "generated with built-in image_gen, visually compared against supplied reference, integrated and reviewed in Chrome at four landscape sizes; web and Android/iOS Hermes exports passed; native device acceptance unverified"
+    }
+  ],
+  "motion": "Scenery is a single static plate. Only the separately rendered native/SVG progress bar moves; no character acting or water animation claimed.",
+  "runtime": "Bundled offline image; logo reused from brand registry, functional text and progress kept live. No audio generated or modified."
+}

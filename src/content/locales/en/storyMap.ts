@@ -1,0 +1,105 @@
+import type { StoryMapText } from '@/game/storyCatalog';
+
+export const storyMapCopy = {
+  overline: 'YOUR LITTLE LIBRARY',
+  title: 'My Storybooks',
+  subtitle: 'Play with Bibi & Bella, or peek inside a story',
+  backHome: 'Back to Home',
+  back: 'Back',
+  exploreStory: 'Explore story',
+  exploreStoryLabel: (title: string) => `Explore ${title}`,
+  settings: 'Settings',
+  previousBooks: 'Previous books',
+  nextBooks: 'Next books',
+  previousPage: 'Previous',
+  nextPage: 'Next',
+  collectionPage: (page: number, total: number) => `Page ${page} of ${total}`,
+  previewAction: 'Preview',
+  shelfHint: 'Slide along the shelf',
+  shelfPosition: (first: number, last: number, total: number) => `${first}–${last} of ${total} storybooks`,
+  previous: 'Previous map',
+  next: 'Next map',
+  mapPage: (page: number, total: number) => `Map ${page} of ${total}`,
+  storyCount: (count: number) => `${count} ${count === 1 ? 'story' : 'stories'} to explore`,
+  previewLabel: 'Story preview',
+  backToMap: 'Back to collection',
+  setting: 'Our little world',
+  characters: 'Meet your friends',
+  excerptLabel: 'Once upon a time…',
+  startStory: 'Start story',
+  estimatedLength: (minutes: number) => `About ${minutes} minutes`,
+  readingEstimate: 'Estimated read-together time',
+  emptyTitle: 'A little room for wonder',
+  emptyMessage: 'New storybooks will find a home on these shelves.',
+} as const;
+
+/** Supplied manuscript titles and opening excerpts, with map-specific summaries.
+ * Localized prose stays separate from catalog identity and future scene logic. */
+export const storyMapStories: Readonly<Record<string, StoryMapText>> = {
+  bibiBella: {
+    title: 'Bibi Bee and Bella Butterfly’s Goodnight Promise', shortTitle: 'Bibi & Bella',
+    description: 'A fuzzy bee and a blue butterfly discover that friendship stays close, even when it is time to say goodnight.',
+    excerpt: 'Bibi was a little bee with a fuzzy tummy and a very gentle buzz. Bella was a little butterfly with blue wings and tiny white spots.',
+    setting: 'A daisy garden at dusk', characters: ['Bibi Bee', 'Bella Butterfly'],
+  },
+  camiCamel: {
+    title: 'Cami Camel and the Evening Star', shortTitle: 'Cami Camel',
+    description: 'Walk beside Cami and Mama through the golden dunes, watching for the first little light in the evening sky.',
+    excerpt: 'The afternoon sun was sinking over the desert. The sand looked golden, and long shadows stretched beside the dunes.',
+    setting: 'Golden dunes and a sleepy oasis', characters: ['Cami Camel', 'Mama Camel', 'Little Bird'],
+  },
+  cocoFern: {
+    title: 'Coco Crocodile and Fern’s Goodnight Gift', shortTitle: 'Coco & Fern',
+    description: 'Beside a peaceful river, two friends find a small and thoughtful way to wish each other sweet dreams.',
+    excerpt: 'Beside a quiet river lived a baby crocodile named Coco. He had a bumpy back, a long tail, and a friend named Fern.',
+    setting: 'A willow tree by the river', characters: ['Coco Crocodile', 'Fern the Deer'],
+  },
+  daisyDolphin: {
+    title: 'Daisy Dolphin and the Ocean’s Goodnight', shortTitle: 'Daisy Dolphin',
+    description: 'Swim with Daisy and Mama to discover the soft, sleepy ways the ocean says goodnight.',
+    excerpt: 'The evening sun spread golden light across the ocean. Beneath the waves, Daisy the baby dolphin swam beside Mama.',
+    setting: 'A shimmering twilight ocean', characters: ['Daisy Dolphin', 'Mama Dolphin', 'Turtle', 'Crab'],
+  },
+  ellieEagle: {
+    title: 'Ellie Eagle’s First Little Glide', shortTitle: 'Ellie Eagle',
+    description: 'With Dad nearby, Ellie discovers that a little glide can be a lovely place to begin.',
+    excerpt: 'High in a tall tree, Ellie Eagle watched Dad sweep across the sky. He spread his broad wings.',
+    setting: 'A cosy nest high in the treetops', characters: ['Ellie Eagle', 'Dad Eagle'],
+  },
+  leoGarage: {
+    title: 'Leo and Dad’s Garage Helpers', shortTitle: 'Leo & Dad',
+    description: 'A yellow cloth, a little teamwork, and a humming tune turn tidying the garage into a warm afternoon together.',
+    excerpt: 'One afternoon, Leo heard a soft humming sound from the garage. It wasn’t the car. It was Dad.',
+    setting: 'A warm, tidy family garage', characters: ['Leo', 'Dad'],
+  },
+  mimiKitten: {
+    title: 'Mimi Kitten and the Nighttime Noises', shortTitle: 'Mimi Kitten',
+    description: 'Snuggle beside Mimi and Mama Cat as they listen closely and discover the familiar sounds of home.',
+    excerpt: 'Mimi Kitten had soft grey fur, tiny pink paws, and a favourite sleeping basket. Every evening, Mama Cat tucked a blue blanket around her.',
+    setting: 'A cosy room on a rainy night', characters: ['Mimi Kitten', 'Mama Cat'],
+  },
+  nellieElephant: {
+    title: 'Nellie Elephant and the Jungle Lullaby', shortTitle: 'Nellie Elephant',
+    description: 'Follow Nellie beneath the mango tree, where her jungle friends help her find a gentle bedtime song.',
+    excerpt: 'Deep in the jungle, where wide green leaves shaded the paths, lived a baby elephant named Nellie. She had flapping ears, round feet, and a little trunk that sometimes surprised her.',
+    setting: 'A leafy jungle beneath the stars', characters: ['Nellie Elephant', 'Mama Elephant', 'Monkey', 'Parrot'],
+  },
+  poppyPig: {
+    title: 'Poppy Pig’s Little Helping Hooves', shortTitle: 'Poppy Pig',
+    description: 'Join Poppy and Mama for small, kind jobs around the farm, one little helping hoof at a time.',
+    excerpt: 'One sunny morning, Poppy Pig peeked out of the farmhouse window. Mama Pig was getting ready for a busy day.',
+    setting: 'A friendly farm and vegetable garden', characters: ['Poppy Pig', 'Mama Pig', 'Hen', 'Ducklings'],
+  },
+  sunnyPuppy: {
+    title: 'Sunny Puppy and the Little Wooden Bridge', shortTitle: 'Sunny Puppy',
+    description: 'A meadow walk brings Sunny to a little bridge, a little duckling, and a gentle chance to help.',
+    excerpt: 'Sunny was a baby golden retriever with floppy ears, honey-coloured fur, and paws that seemed a little too big for him.',
+    setting: 'A meadow bridge over a shallow stream', characters: ['Sunny Puppy', 'Mama Dog', 'Duckling'],
+  },
+  moonsGoodnight: {
+    title: 'The Moon’s Missing Goodnight', shortTitle: 'Pip & the Moon',
+    description: 'Wrap up in a blanket and follow Pip on a quiet visit to find the moon’s missing goodnight.',
+    excerpt: 'The sky was turning purple, and the first stars were peeping out. Pip the little rabbit had brushed his teeth, washed his paws, and put on his favourite soft pyjamas.',
+    setting: 'A moonlit garden and blackberry woods', characters: ['Pip the Rabbit', 'Owl', 'Bear', 'The Moon'],
+  },
+};

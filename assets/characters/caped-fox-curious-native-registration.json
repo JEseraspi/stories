@@ -1,0 +1,22 @@
+{
+  "inputPath": "assets/characters/caped-fox-curious.png",
+  "outputPath": "assets/characters/caped-fox-curious-native.png",
+  "width": 1024,
+  "height": 1024,
+  "cellSize": 256,
+  "columns": 4,
+  "rows": 4,
+  "frames": 13,
+  "unusedTransparentCells": 3,
+  "decodedRgbaBytes": 4194304,
+  "interpolation": "linear premultiplied RGBA, four steps between each authored pose",
+  "sourceSha256": "814ff60f0ef34250636153a886e12710c4cdbfb7ff9578e159cb9f6887bd01ee",
+  "encodedSha256": "7467251da9f72a5254552058f1878a2311dfd2c085b1e0e9829695cf9cfa3f35",
+  "checks": {
+    "opaqueOverlapPreserved": true,
+    "checkedOpaquePixels": 209,
+    "alphaWithinSourceBounds": true,
+    "checkedAlphaPixels": 851968
+  },
+  "note": "Select one baked frame at full opacity; no native source-over image crossfade."
+}

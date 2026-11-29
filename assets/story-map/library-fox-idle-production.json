@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-11-06",
+  "compositionIds": [
+    "story-library"
+  ],
+  "characterId": "fox",
+  "scope": "Six local idle frames for the enlarged story-library companion. Uses the requested Pets sprite-production workflow for this idle row only.",
+  "assetId": "character.caped-fox.library-idle",
+  "sourceProposal": {
+    "path": "Bedtime_Story_UX_Proposal (1).docx",
+    "sha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+    "embeddedEntry": "word/media/image2.png",
+    "inspectedReference": ".artifacts/proposal-style-references/image2.png",
+    "referenceSha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31"
+  },
+  "canonicalReference": {
+    "path": "assets/name/fox-idle-v2.png",
+    "sha256": "f8692d20c864fa8ac711028601d485d64b6421d9468baaaddcfc9db2c55d400b"
+  },
+  "artBible": "Seated orange-and-cream baby fox with expressive amber eyes, detailed dimensional fur, a blue-violet cape with gold stars and a gold clasp, warm rim light and cool shadows. Preserve this existing Moonlit Tales identity and the inspected proposal finish.",
+  "generation": {
+    "tool": "built-in image_gen.imagegen",
+    "firstGeneration": {
+      "transparent_background": true,
+      "prompt": "Use case: illustration-story. Asset type: a production idle-animation sprite strip for Moonlit Tales' storybook-library fox. Reference image 1 is the exact character identity: preserve the seated orange-and-cream baby fox, huge amber eyes, fluffy tail, blue-violet cape with gold stars and crescent clasp, warm rim light, detailed dimensional fur and original right-facing three-quarter camera. Reference image 2 supplies the painted Moonlit Tales finish only. Make ONE wide horizontal row containing exactly SIX separated, complete full-body fox poses on REAL TRANSPARENT background. Same apparent scale, fixed seated paws and body baseline, fixed camera, stable torso/clasp/paws; generous empty space between poses and no clipping. Six subtle connected moments of a calm looping idle: 1 neutral friendly pose matching the reference; 2 tail tip gently sways upward, ears perk slightly; 3 a small curious head tilt toward viewer's left with tail gently following; 4 head settles through center, eyes softly blink closed, tail easing back; 5 eyes open, small head tilt toward viewer's right, tail tip lowered; 6 almost-neutral head and relaxed tail ready to return to frame 1. Motion must be visible in head, ears and tail while paws stay planted. Preserve exact character identity and soft 2.5D rendering; no walking, jumping or paw wave. The whole fox including ears, tail and cape appears in every pose. No shadows, detached effects, motion lines, labels, text, numbers, guide marks, scenery, UI or additional figures. This is six consistent full fox drawings in one horizontal sprite strip, not a multi-row contact sheet.",
+      "references": [
+        "assets/name/fox-idle-v2.png",
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "result": ".artifacts/library-fox-sprites/decoded/idle-rejected-alpha.png",
+      "decision": "Rejected: visible white/gray haze surrounding silhouettes."
+    },
+    "acceptedCleanup": {
+      "transparent_background": false,
+      "prompt": "Edit target is image 1, a strip of SIX seated caped fox idle poses. Preserve all six complete fox drawings, identity, sequence, size and fixed paw baseline. REMOVE the entire off-white/gray haze and glow around and between the characters. Replace EVERYTHING outside each fox silhouette with uniform flat pure green #00FF00 chroma background, including all gaps and outer margins. No white fringe, aura, mist, light halo, ground shadow, checkerboard or scenery. Preserve cream muzzle/chest/tail fur INSIDE each fox. Keep the same detailed fur and blue-violet star cape. Image 2 is the canonical identity reference; image 3 supplies the Moonlit Tales finish only. Image 4 is spacing guidance only; NEVER draw guide boxes/lines. Exactly six separate full fox poses in a single horizontal row, no extra character or text. Same calm head/ear/tail idle changes and the fourth-pose closed-eye blink. The pure green must meet cleanly with the fur edge. Complete ears, cape, paws and tail in every pose with safe green margins. This is a sprite-production cleanup, not a new composition.",
+      "references": [
+        ".artifacts/library-fox-sprites/decoded/idle-rejected-alpha.png",
+        "assets/name/fox-idle-v2.png",
+        ".artifacts/proposal-style-references/image2.png",
+        ".artifacts/library-fox-sprites/references/layout-guides/idle.png"
+      ],
+      "source": "C:/Users/jeser/.codex/generated_images/01a1b13b-6070-76d1-bdab-e502dc7ed682/exec-44e1c4d4-40be-431a-bb9e-20e0d76370bc.png",
+      "decision": "Six complete separated poses; flat green background supplied for pet-script extraction."
+    }
+  },
+  "sourceStrip": {
+    "path": "assets/story-map/library-fox-idle/source-green.png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "a7a8a5f531f9302cd55054688b0a5104697c6db4acdea75ce76d1db7f06a6dfb",
+    "chromaKey": "#00FF00",
+    "role": "Generated source and provenance only; not imported at runtime."
+  },
+  "preparation": {
+    "python": "3.14.7",
+    "pillow": "13.0.0",
+    "bundledTools": [
+      {
+        "path": "C:\\Users\\jeser\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\create-pet\\scripts\\prepare_pet_run.py",
+        "sha256": "cf806ef4bed67b6ca0a568fdc3a47b178272a82d1ce5949ebc2b3c59e4f253d9"
+      },
+      {
+        "path": "C:\\Users\\jeser\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\create-pet\\scripts\\extract_strip_frames.py",
+        "sha256": "af2cfea385189df30674c91f4658a49e5b51e58471057fbca0b3319cf932c75e"
+      },
+      {
+        "path": "C:\\Users\\jeser\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\create-pet\\scripts\\inspect_frames.py",
+        "sha256": "d8a43f01970c511c74f77d256c2c81d41e70cfb7ec234f5bbd76b60b3ebbdfe4"
+      },
+      {
+        "path": "C:\\Users\\jeser\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\create-pet\\scripts\\despill_chroma_edges.py",
+        "sha256": "dc93a5e752f4100e55010205462a8e7272bac451ee7e29b525abd6157a7fe309"
+      }
+    ],
+    "extraction": "extract_strip_frames.py --decoded-dir .artifacts/library-fox-sprites/decoded --output-dir .artifacts/library-fox-sprites/qa/extracted --states idle --method components",
+    "extractionMethod": "Connected complete pose groups, one shared row-wide scale and baseline; no assumed equal-slot slicing or per-pose resizing.",
+    "cleanup": "despill_chroma_edges.py applied exactly once to each extracted frame with --chroma-key #00FF00. All six reports preserve alpha.",
+    "registration": "Integer x translation only after cleanup, to bring lowest-eight-row paw contact means within 0.6 pixels. No scaling, clipping or pixel invention.",
+    "registrationTranslations": [
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "previewComposition": "Pillow composites the prepared pixels onto light/dark backgrounds and encodes GIFs; it does not draw or replace the fox."
+  },
+  "animationHandoff": {
+    "cellWidth": 192,
+    "cellHeight": 208,
+    "frameCount": 6,
+    "unionAlphaBounds": [
+      5,
+      5,
+      186,
+      203
+    ],
+    "pawBaselineY": 202,
+    "contactCenterX": 130.03,
+    "frameDurationsMs": [
+      1700,
+      650,
+      650,
+      140,
+      650,
+      1410
+    ],
+    "cycleMs": 5200,
+    "frames": [
+      {
+        "frame": 0,
+        "path": "assets/story-map/library-fox-idle/00.png",
+        "width": 192,
+        "height": 208,
+        "alphaBounds": [
+          6,
+          12,
+          184,
+          203
+        ],
+        "pawBaselineY": 202,
+        "contactCenterX": 130.02,
+        "registrationTranslation": [
+          -1,
+          0
+        ],
+        "contactMeasurement": "Mean x of alpha>128 pixels in lowest eight visible rows; source pixel coordinates.",
+        "sha256": "4d30196d7965d052791853beea993721f87b918c34a32c5e1de68ac0646636c6",
+        "encodedBytes": 61926,
+        "decodedRgbaBytes": 159744
+      },
+      {
+        "frame": 1,
+        "path": "assets/story-map/library-fox-idle/01.png",
+        "width": 192,
+        "height": 208,
+        "alphaBounds": [
+          9,
+          7,
+          184,
+          203
+        ],
+        "pawBaselineY": 202,
+        "contactCenterX": 130.39,
+        "registrationTranslation": [
+          1,
+          0
+        ],
+        "contactMeasurement": "Mean x of alpha>128 pixels in lowest eight visible rows; source pixel coordinates.",
+        "sha256": "06882d7d64d7b06be7eaaaf6e0bab3ca9e6ec3ed96d29115d363b922d8c0ad29",
+        "encodedBytes": 63833,
+        "decodedRgbaBytes": 159744
+      },
+      {
+        "frame": 2,
+        "path": "assets/story-map/library-fox-idle/02.png",
+        "width": 192,
+        "height": 208,
+        "alphaBounds": [
+          7,
+          5,
+          183,
+          203
+        ],
+        "pawBaselineY": 202,
+        "contactCenterX": 130.13,
+        "registrationTranslation": [
+          -1,
+          0
+        ],
+        "contactMeasurement": "Mean x of alpha>128 pixels in lowest eight visible rows; source pixel coordinates.",
+        "sha256": "3283b3e7d4869f89880cdbb13ec4d7e7ce03edbddf24e2d8b7eb3d8a34eaff5f",
+        "encodedBytes": 64629,
+        "decodedRgbaBytes": 159744
+      },
+      {
+        "frame": 3,
+        "path": "assets/story-map/library-fox-idle/03.png",
+        "width": 192,
+        "height": 208,
+        "alphaBounds": [
+          5,
+          9,
+          183,
+          203
+        ],
+        "pawBaselineY": 202,
+        "contactCenterX": 129.83,
+        "registrationTranslation": [
+          -2,
+          0
+        ],
+        "contactMeasurement": "Mean x of alpha>128 pixels in lowest eight visible rows; source pixel coordinates.",
+        "sha256": "584f82ffc9a64f92699b0d322f4ba8f44a5d20ecb0f561aa9fd83a27ee53840c",
+        "encodedBytes": 61920,
+        "decodedRgbaBytes": 159744
+      },
+      {
+        "frame": 4,
+        "path": "assets/story-map/library-fox-idle/04.png",
+        "width": 192,
+        "height": 208,
+        "alphaBounds": [
+          10,
+          7,
+          186,
+          203
+        ],
+        "pawBaselineY": 202,
+        "contactCenterX": 130.0,
+        "registrationTranslation": [
+          2,
+          0
+        ],
+        "contactMeasurement": "Mean x of alpha>128 pixels in lowest eight visible rows; source pixel coordinates.",
+        "sha256": "3cf86a6fbcbded1aa4840569489cbdbc2fd0b76a2a3cbf60cd5a1dc253f5c78b",
+        "encodedBytes": 61081,
+        "decodedRgbaBytes": 159744
+      },
+      {
+        "frame": 5,
+        "path": "assets/story-map/library-fox-idle/05.png",
+        "width": 192,
+        "height": 208,
+        "alphaBounds": [
+          8,
+          11,
+          186,
+          203
+        ],
+        "pawBaselineY": 202,
+        "contactCenterX": 129.8,
+        "registrationTranslation": [
+          1,
+          0
+        ],
+        "contactMeasurement": "Mean x of alpha>128 pixels in lowest eight visible rows; source pixel coordinates.",
+        "sha256": "205cc490435fe2dab4850065bf5c25457d0d0eaed1bca75c556b6995d81209a4",
+        "encodedBytes": 62172,
+        "decodedRgbaBytes": 159744
+      }
+    ],
+    "decodedRgbaBytesTotal": 958464,
+    "units": "Source cell pixels; alpha bounds are [left, top, right, bottom] with exclusive right/bottom.",
+    "pivot": [
+      0.6772395833333333,
+      0.9711538461538461
+    ],
+    "headAnchor": {
+      "x": 133,
+      "y": 105,
+      "units": "cell pixels",
+      "accuracy": "Approximate neck/head pivot from visual inspection; frames are whole sprites, so runtime need not transform this anchor."
+    },
+    "headProtectionBounds": [
+      72,
+      5,
+      186,
+      114
+    ],
+    "semantics": [
+      "neutral open eyes",
+      "tail and ears lift slightly",
+      "gentle curious head tilt",
+      "soft closed-eye blink",
+      "eyes open and tail eases down",
+      "near-neutral return"
+    ],
+    "reducedMotion": "Frame 00, still and full opacity.",
+    "runtimeLifetime": "Pause for preview modal, inactive/backgrounded route, Gentle motion off and OS reduced motion. No audio or session ownership."
+  },
+  "verification": {
+    "bundledExtractionReview": {
+      "ok": true,
+      "frames_root": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted",
+      "states": [
+        "idle"
+      ],
+      "errors": [],
+      "warnings": [],
+      "rows": [
+        {
+          "state": "idle",
+          "expected_frames": 6,
+          "actual_frames": 6,
+          "extraction_method": "components",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "frames": [
+            {
+              "index": 0,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted\\idle\\00.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 21791,
+              "bbox": [
+                7,
+                12,
+                185,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 254
+            },
+            {
+              "index": 1,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted\\idle\\01.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 22576,
+              "bbox": [
+                8,
+                7,
+                183,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 282
+            },
+            {
+              "index": 2,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted\\idle\\02.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 23066,
+              "bbox": [
+                8,
+                5,
+                184,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 242
+            },
+            {
+              "index": 3,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted\\idle\\03.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 22086,
+              "bbox": [
+                7,
+                9,
+                185,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 258
+            },
+            {
+              "index": 4,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted\\idle\\04.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 21624,
+              "bbox": [
+                8,
+                7,
+                184,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 246
+            },
+            {
+              "index": 5,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\extracted\\idle\\05.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 21896,
+              "bbox": [
+                7,
+                11,
+                185,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 267
+            }
+          ]
+        }
+      ]
+    },
+    "bundledFinalFrameReview": {
+      "ok": true,
+      "frames_root": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered",
+      "states": [
+        "idle"
+      ],
+      "errors": [],
+      "warnings": [],
+      "rows": [
+        {
+          "state": "idle",
+          "expected_frames": 6,
+          "actual_frames": 6,
+          "extraction_method": "components",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "frames": [
+            {
+              "index": 0,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered\\idle\\00.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 21791,
+              "bbox": [
+                6,
+                12,
+                184,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 1
+            },
+            {
+              "index": 1,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered\\idle\\01.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 22576,
+              "bbox": [
+                9,
+                7,
+                184,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 0
+            },
+            {
+              "index": 2,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered\\idle\\02.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 23066,
+              "bbox": [
+                7,
+                5,
+                183,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 0
+            },
+            {
+              "index": 3,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered\\idle\\03.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 22086,
+              "bbox": [
+                5,
+                9,
+                183,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 0
+            },
+            {
+              "index": 4,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered\\idle\\04.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 21624,
+              "bbox": [
+                10,
+                7,
+                186,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 0
+            },
+            {
+              "index": 5,
+              "file": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\bedtime-stories\\.artifacts\\library-fox-sprites\\qa\\registered\\idle\\05.png",
+              "width": 192,
+              "height": 208,
+              "nontransparent_pixels": 21896,
+              "bbox": [
+                8,
+                11,
+                186,
+                203
+              ],
+              "edge_pixels": 0,
+              "chroma_adjacent_pixels": 0
+            }
+          ]
+        }
+      ]
+    },
+    "despillSummary": [
+      {
+        "frame": 0,
+        "ok": true,
+        "changedPixels": 1828,
+        "alphaPreserved": true,
+        "passesApplied": 1
+      },
+      {
+        "frame": 1,
+        "ok": true,
+        "changedPixels": 1880,
+        "alphaPreserved": true,
+        "passesApplied": 1
+      },
+      {
+        "frame": 2,
+        "ok": true,
+        "changedPixels": 1862,
+        "alphaPreserved": true,
+        "passesApplied": 1
+      },
+      {
+        "frame": 3,
+        "ok": true,
+        "changedPixels": 1817,
+        "alphaPreserved": true,
+        "passesApplied": 1
+      },
+      {
+        "frame": 4,
+        "ok": true,
+        "changedPixels": 1829,
+        "alphaPreserved": true,
+        "passesApplied": 1
+      },
+      {
+        "frame": 5,
+        "ok": true,
+        "changedPixels": 1805,
+        "alphaPreserved": true,
+        "passesApplied": 1
+      }
+    ],
+    "spriteContactVisualReview": {
+      "path": ".artifacts/library-fox-sprites/qa/contact-light-dark.png",
+      "inspected": true,
+      "observations": "All six whole foxes remain within their cells on light and dark backgrounds, with stable planted paws, readable head/ear/tail variations and a brief closed-eye pose. No visible green fringe, haze, detached effects or clipped ears/cape/tail."
+    },
+    "contactCenterSpreadPx": 0.59,
+    "frameDifferences": [
+      {
+        "from": 0,
+        "to": 1,
+        "meanAbsoluteRgbDifference": 20.837
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "meanAbsoluteRgbDifference": 26.578
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "meanAbsoluteRgbDifference": 27.075
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "meanAbsoluteRgbDifference": 25.212
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "meanAbsoluteRgbDifference": 16.833
+      },
+      {
+        "from": 5,
+        "to": 0,
+        "meanAbsoluteRgbDifference": 14.62
+      }
+    ],
+    "gifPreviews": [
+      {
+        "path": ".artifacts/library-fox-sprites/qa/idle-dark.gif",
+        "frames": 6,
+        "durationsMs": [
+          1700,
+          650,
+          650,
+          140,
+          650,
+          1410
+        ],
+        "loop": 0,
+        "sha256": "44b58e159a161a87611632f3cadeef83db80f62545b755720dddb926a9267f15"
+      },
+      {
+        "path": ".artifacts/library-fox-sprites/qa/idle-light.gif",
+        "frames": 6,
+        "durationsMs": [
+          1700,
+          650,
+          650,
+          140,
+          650,
+          1410
+        ],
+        "loop": 0,
+        "sha256": "89a48fefe9cd1499ad1273343802b6d73fe794595fca2283d5c3a5973a5c1a1b"
+      },
+      {
+        "path": ".artifacts/library-fox-sprites/qa/idle-inward.gif",
+        "frames": 6,
+        "durationsMs": [
+          1700,
+          650,
+          650,
+          140,
+          650,
+          1410
+        ],
+        "cycleMs": 5200,
+        "loop": 0,
+        "background": "#142238",
+        "orientation": "Horizontally mirrored final sprites, matching the inward-facing app fox.",
+        "sha256": "67342a5362c551da2e04071e234cd6077f5cbb8b0def574bb55e5c5644fa6eb3"
+      }
+    ],
+    "gifStatus": "Both looping GIFs encoded and decoded with six frames and the intended timing. Contact storyboard inspected; live GIF playback and in-app motion require visual review.",
+    "petAtlasValidation": "Not applicable: this deliverable is a scoped local app idle row, not a complete v2 ChatGPT Pet atlas.",
+    "unverified": [
+      "Final in-app appearance and animation playback",
+      "Native image compositing and device frame pacing",
+      "Device reduced-motion/accessibility behavior",
+      "Family/design acceptance"
+    ],
+    "audio": "No audio requested or produced."
+  }
+}

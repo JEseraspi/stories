@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Story Gameplay"
+  short_description: "Build guarded story choices, narration, and recovery"
+  default_prompt: "Use $build-story-gameplay to implement the requested story interactions and recovery using the shared production contract."

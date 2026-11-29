@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Animation"
+  short_description: "Animate story scenes with Skia and reduced motion"
+  default_prompt: "Use $animate-story-scene to implement the requested scene animation using the shared production contract and supplied assets."

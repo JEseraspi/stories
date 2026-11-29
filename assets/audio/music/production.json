@@ -1,0 +1,100 @@
+{
+  "assetId": "shared.name-home.music-box",
+  "title": "A Little Light at Home",
+  "category": "music",
+  "storyId": null,
+  "sceneId": null,
+  "readiness": "superseded music-box draft; retained authoring/reference asset; not registered at runtime",
+  "productionDate": "2026-10-21",
+  "provenance": {
+    "method": "original composition and local modal synthesis",
+    "source": "tools/audio/compose-music-box.cjs",
+    "tool": "v22.16.0 / Node.js standard library",
+    "samples": "none",
+    "referenceUse": "title/context only; recording not auditioned, sampled, or transcribed",
+    "referenceUrl": "https://www.youtube.com/watch?v=9mJImkJh7m0"
+  },
+  "format": {
+    "container": "RIFF/WAVE",
+    "encoding": "PCM signed 16-bit little endian",
+    "sampleRateHz": 44100,
+    "channels": 2,
+    "bitDepth": 16
+  },
+  "composition": {
+    "bpm": 64,
+    "meter": "3/4",
+    "bars": 32,
+    "key": "D major / B minor",
+    "noteEvents": 207
+  },
+  "loop": {
+    "startSample": 0,
+    "endSampleExclusive": 3969000,
+    "sampleRateHz": 44100,
+    "startSeconds": 0,
+    "endSecondsExclusive": 90,
+    "construction": "circular note and room tails; no codec padding or loop crossfade",
+    "audibleSeamReview": "unverified"
+  },
+  "files": [
+    {
+      "path": "assets/audio/music/a-little-light-at-home-loop.wav",
+      "fileBytes": 15876044,
+      "sha256": "3e7ef626163bde2225213734545396f28743abc356ae9e39052a986f54dbef1f"
+    },
+    {
+      "path": ".artifacts/music-box/a-little-light-at-home-preview.wav",
+      "fileBytes": 15876044,
+      "sha256": "d1f35286ae10c64fc179808199a152b0a046e1a47b88f5f66020a979143c9b66"
+    },
+    {
+      "path": ".artifacts/music-box/a-little-light-at-home-melody.wav",
+      "fileBytes": 15876044,
+      "sha256": "f16b709847b25f7fc1a2c413e482834f4e71489375fc753b7a9f69acf4e6b5ac"
+    },
+    {
+      "path": ".artifacts/music-box/a-little-light-at-home-accompaniment.wav",
+      "fileBytes": 15876044,
+      "sha256": "7fd49d06e620656036bfead19d0893720cd1ff6a7bf22344f439185d1d001949"
+    }
+  ],
+  "verification": {
+    "metadata": "passed: RIFF chunks and PCM decoded independently",
+    "report": ".artifacts/music-box/verification.json",
+    "checksPassed": 25,
+    "clipping": "zero clipped samples in all four exports",
+    "samplePeakDbfs": -8.000117030469568,
+    "rmsDbfsByChannel": [
+      -21.505096801355418,
+      -21.053841529088402
+    ],
+    "loopBoundaryJumpPcm16ByChannel": [
+      4,
+      20
+    ],
+    "stemReconstructionMaximumErrorPcm16": 1,
+    "browserDecode": "all four exports and seam excerpt file decoded silently in Headless Chrome 155",
+    "listening": "unverified; no audible assessment",
+    "devicePlayback": "unverified",
+    "truePeakAndLoudness": "unmeasured"
+  },
+  "integration": {
+    "registry": "src/content/welcomeMusic.ts",
+    "owner": "src/providers/WelcomeMusicProvider.tsx",
+    "coordinator": "src/services/welcomeMusicCoordinator.ts",
+    "pages": [
+      "Name",
+      "Home"
+    ],
+    "behavior": [
+      "continuous Name-to-Home playback",
+      "session-only mute and explicit resume",
+      "1.2-second fade-in",
+      "1.5-second Goodnight fade-out",
+      "pause on route/background/interruption with no automatic return playback"
+    ],
+    "nativeDeviceAcceptance": "unverified"
+  },
+  "supersededBy": "shared.name-home.instrumental"
+}

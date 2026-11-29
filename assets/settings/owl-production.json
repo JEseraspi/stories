@@ -1,0 +1,257 @@
+{
+  "compositionId": "settings.moonlit-room",
+  "version": 1,
+  "productionDate": "2026-10-23",
+  "scope": "Independent owl breathing/blink media and aligned local background restoration; no story content, narration or gameplay authored.",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    {
+      "archiveEntry": "word/media/image2.png",
+      "extractedPath": ".artifacts/proposal-style-references/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "inspectedRegion": "Right third Settings; owl identity, soft feathers, 2.5D rendering and warm-gold/cool-indigo lighting."
+    }
+  ],
+  "generationMode": "built-in image_gen; generated PNG bytes copied without resampling",
+  "status": "Generated, visually inspected and integrated on 2026-10-24. Browser captures confirmed breathing and closed-eye blinks, responsive placement and static reduced-motion output. Native device rendering and performance remain unverified.",
+  "units": "All pixel bounds are inclusive unless otherwise stated. Source coordinates are image pixels. Sprite normalized anchors/ellipses use full1254x1254 canvas [0,1], not trimmed-alpha bounds. Feet and eye anchors are visual estimates; alpha bounds/dimensions/hashes are measured.",
+  "artBible": "Reuse existing Settings brown/cream baby owl identity, large amber eyes, tiny gold beak and talons, pale markings on brown wings, soft warm side light, cool rim, same peaceful posture. Clean plates retain scene/window/lamp/books layout. UI remains native.",
+  "assets": [
+    {
+      "assetId": "settings.moonlit-room.compact-clean",
+      "path": "assets/settings/moonlit-room-clean.png",
+      "role": "opaque portrait background without owl; preferably composite only near removed owl",
+      "format": "PNG RGB",
+      "width": 887,
+      "height": 1774,
+      "alpha": false,
+      "bytes": 2097194,
+      "sha256": "fdb8ccbc44a030c10104d6c626d9ffccefd60620316a91aeedabc51ab93711ee",
+      "generationFile": "exec-7d175089-44a8-491e-a029-8b9f106ea341.png",
+      "referencePaths": [
+        "assets/settings/moonlit-room-borderless.png",
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "prompt": "Use case: precise-object-edit.\nAsset type: aligned clean background plate for the Moonlit Tales Settings scene.\nInput images: Image 1 is the EDIT TARGET, the existing 887x1774 portrait room artwork. Image 2 is the supporting Word proposal style reference only; do not copy its panels, text, borders or layout.\nPrimary request: Remove ONLY the small owl sitting on the two books near the lower right of image 1, including its head, body, wings, tail, both feet and talons and owl-specific contact shadow. Inpaint the small hole behind its silhouette with continuation of the existing star-patterned pillows and bedding and window scenery; reconstruct the thin intact top surface and straight edge of the top book where the feet stood. Deliver one opaque full portrait room cleanplate in precisely the original 887x1774 canvas, same framing, with no owl anywhere.\nInvariants: Keep the exact camera, crop, moon/window frame geometry and woodland background, curtain, flowers and hanging lights, star lamp, mug, both books, foreground blanket, palette, exposure and detailed dimensional painted 2.5D style of image 1 unchanged. Modify the minimum local area occupied by the owl; do not repaint or regenerate unrelated objects or introduce any new objects. No ghost owl silhouette, feathers, eyes, talons or owl shadow. Keep the two books themselves: do not remove, relocate, enlarge or replace them. No text, UI, borders, rounded corners, watermark, transparency or vignette. Image 2 defines the same rich warm-gold/deep-indigo painted finish; source image 1 controls all composition.",
+      "originalOwlBounds": [
+        515,
+        1270,
+        815,
+        1562
+      ],
+      "originalFeetAnchor": [
+        625,
+        1558
+      ],
+      "suggestedLocalRestorationBounds": [
+        500,
+        1240,
+        845,
+        1585
+      ],
+      "readiness": "Retired on 2026-10-30; file removed. Historical generation prompt, measurements, and review are retained for provenance.",
+      "decodedRgbaBytes": 6294152,
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "Generated; source dimensions exact; owl/talons removed, background/pillow/book reconstructed; small exposed cover details interpreted. Slight global generated texture/color drift, so unrelated source pixels are not exact invariants."
+      }
+    },
+    {
+      "assetId": "settings.moonlit-room.wide-clean",
+      "path": "assets/settings/moonlit-room-wide-clean.png",
+      "role": "opaque landscape background without owl; preferably composite only near removed owl",
+      "format": "PNG RGB",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "bytes": 2383610,
+      "sha256": "32748cd1c5de27c73408d9c883cfab08d3475eeb5bd31bf4d555b761e6d7f5a2",
+      "generationFile": "exec-c3b649c5-e76d-4e2c-83c1-026e02dcedcf.png",
+      "referencePaths": [
+        "assets/settings/moonlit-room-wide.png",
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "prompt": "Use case: precise-object-edit.\nAsset type: aligned clean background plate for the Moonlit Tales Settings scene.\nInput images: Image 1 is the EDIT TARGET, the existing 1672x941 landscape room artwork. Image 2 is the supporting Word proposal style reference only; do not copy its panels, text, borders or layout.\nPrimary request: Remove ONLY the small owl sitting on the two books in the lower-right part of image 1, including its head, body, wings, tail, both feet and talons and owl-specific contact shadow. Inpaint the small hole behind its silhouette with continuation of the existing star-patterned pillows and bedding, dark woodland visible through the window, and any straight window sill/frame edge occluded by the owl; reconstruct the thin intact top surface and straight edge of the top book where feet stood. Deliver one opaque full landscape room cleanplate in precisely the original 1672x941 canvas, same framing, with no owl anywhere.\nInvariants: Keep the exact camera, crop, moon/window frame geometry and woodland background, curtain, flowers and hanging lights, shelves, star lamp, mug, both books, foreground blanket, palette, exposure and detailed dimensional painted 2.5D style of image 1 unchanged. Modify only the minimum local area occupied by the owl; do not repaint or regenerate unrelated objects or introduce any new objects. No ghost owl silhouette, feathers, eyes, talons or owl shadow. Keep the two books themselves: do not remove, relocate, enlarge or replace them. No text, UI, borders, rounded corners, watermark, transparency or vignette. Image 2 defines the same rich warm-gold/deep-indigo painted finish; source image 1 controls all composition.",
+      "originalOwlBounds": [
+        1215,
+        526,
+        1461,
+        762
+      ],
+      "originalFeetAnchor": [
+        1315,
+        758
+      ],
+      "suggestedLocalRestorationBounds": [
+        1190,
+        505,
+        1490,
+        780
+      ],
+      "readiness": "Generated; source dimensions exact; owl/talons removed, background/pillow/book reconstructed; small exposed cover details interpreted. Slight global generated texture/color drift, so unrelated source pixels are not exact invariants.",
+      "decodedRgbaBytes": 6293408
+    },
+    {
+      "assetId": "settings.owl.idle",
+      "characterId": "owl",
+      "path": "assets/settings/owl-idle.png",
+      "role": "transparent independent full-body open-eye owl",
+      "state": "idle",
+      "format": "PNG RGBA",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "bytes": 1210885,
+      "sha256": "dddd271f9b3be310740bc92914acdc4176cc4162c95a73be121c93c010d05702",
+      "generationFile": "exec-7e7255d9-0c11-416f-a9cd-2a398ea4e872.png",
+      "referencePaths": [
+        "assets/settings/moonlit-room-borderless.png",
+        "assets/settings/moonlit-room-wide.png",
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "prompt": "Use case: background-extraction / identity-preserve.\nAsset type: ONE independent transparent owl sprite for subtle breathing and blinking in Moonlit Tales Settings.\nInput 1 is the exact current portrait Settings room. Input 2 is its wide version showing the SAME owl. Input 3 is original Word proposal sheet, supporting rendering/style reference only at rightmost Settings panel; do not copy UI.\nPrimary request: EXTRACT the original full-bodied little owl from input 1 as a cutout on TRUE alpha transparency. Preserve its actual painted appearance, full silhouette, head angle, body pose, expression, proportions, soft brown/cream feathers, huge OPEN amber eyes with black pupils and catchlights, tiny gold beak, wings with cream feather markings and little gold talons. The owl faces a little toward viewer left, seated in same posture. It is not a new character design. Keep original soft cinematic warm golden rimlight from left against gentle cool blue edge on right.\nCanvas: one SQUARE image around1024x1024. Leave minimum10% true transparent space on every side of feather/talon silhouette. Owl should occupy centered x20-80% and y12-88%; entire owl and every talon visible. Grounded feet baseline near y86%, body center near x50%. Sharp feather wisps with natural antialias alpha, no opaque rectangular background, no white/cream halo. It must be a single sprite, not a sheet.\nRemove EVERYTHING except the owl. No books under feet, no platform, no floor, no cast shadow, no pillow, no forest, no lamps or stars, no mug, no scenery, no writing, no text, no UI/frame. Talons belong to owl and remain, with underside alpha directly below feet. Preserve the original owl exactly rather than painting new proportions. No extra characters or variants.\nOutput genuine transparent alpha PNG.",
+      "alpha16Bounds": [
+        195,
+        189,
+        1125,
+        1104
+      ],
+      "alphaInspection": {
+        "fullyTransparentPixels": 907062,
+        "fullyOpaquePixels": 108,
+        "partiallyTransparentPixels": 665346
+      },
+      "feetPivot": [
+        0.42503987240829344,
+        0.8668261562998405
+      ],
+      "eyeEllipses": [
+        {
+          "eye": "viewer-left",
+          "center": [
+            0.30303030303030304,
+            0.38596491228070173
+          ],
+          "radius": [
+            0.06778309409888357,
+            0.08771929824561403
+          ]
+        },
+        {
+          "eye": "viewer-right",
+          "center": [
+            0.5318979266347688,
+            0.39473684210526316
+          ],
+          "radius": [
+            0.09170653907496013,
+            0.08931419457735247
+          ]
+        }
+      ],
+      "readiness": "Generated; full owl, feet and feather tips visible with true transparent padding; no book/platform/scenery. Character proportions are a generated extraction/interpretation rather than original source pixels.",
+      "decodedRgbaBytes": 6290064
+    },
+    {
+      "assetId": "settings.owl.blink",
+      "characterId": "owl",
+      "reactionId": "settings.owl.blink",
+      "path": "assets/settings/owl-blink.png",
+      "role": "aligned closed-eye donor image; composite eye patches only over idle",
+      "state": "eyes-closed",
+      "format": "PNG RGBA",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "bytes": 1185887,
+      "sha256": "ad3c52f417efc7e740f75ad079552b9ce3b50b38179fb855de8c4bef120a69d1",
+      "generationFile": "exec-924282a7-4475-4450-a997-2e55bce77892.png",
+      "referencePaths": [
+        "assets/settings/owl-idle.png"
+      ],
+      "prompt": "Use case: precise-object-edit / identity-preserve.\nAsset type: ONE aligned closed-eye blink frame on transparent alpha for the supplied owl sprite.\nInput image1 is the EDIT TARGET, a single transparent open-eye owl cutout. Make only one tiny anatomical change: both eyes close peacefully into gently curved, thin brown eyelid lines with soft cream/gold eyelid feather shading inside the original eye sockets. Natural restful blink, not laughing/squinting; no black open iris remains.\nCRITICAL ALIGNMENT: retain EXACT same 1280x1280 square canvas, identical owl position, scale, head outline, beak, feather tufts, wing/tail silhouette, torso, all feet and talons, alpha boundary and lighting as image1. Everything outside the two original eye sockets must remain unchanged. Do not shift or rotate the head. Do not move eye centers. Do not redraw body feathers. This is a matching animation frame; not a new pose or design.\nOriginal eye sockets occupy approximately x25-36% y31-46% for viewer-left eye and x45-60% y32-47% for viewer-right eye. Change only those eye areas and the immediately surrounding feather edge within each socket. Keep eyebrows and facial identity stable. The smaller viewer-left eye remains same perspective size as original.\nOutput one transparent PNG matching input exactly in resolution and framing. Genuine transparent alpha background. No scenery, book, props, backdrop, shadow, text, UI, frame, extra character, contact sheet, or other changes.",
+      "alpha16Bounds": [
+        196,
+        186,
+        1127,
+        1106
+      ],
+      "alphaInspection": {
+        "fullyTransparentPixels": 903708,
+        "fullyOpaquePixels": 73,
+        "partiallyTransparentPixels": 668735
+      },
+      "readiness": "Generated; same1254-square canvas, visually aligned eye centers and calm closed eyelids. Body/alpha pixels differ slightly, so whole-image swapping is unsuitable; use only clipped eye regions.",
+      "decodedRgbaBytes": 6290064
+    }
+  ],
+  "integrationHandoff": {
+    "historicalOriginals": [
+      "assets/settings/moonlit-room-borderless.png",
+      "assets/settings/moonlit-room-wide.png",
+      "assets/settings/production.json"
+    ],
+    "originalsPreserved": [
+      "assets/settings/moonlit-room-wide.png",
+      "assets/settings/production.json"
+    ],
+    "sourceAlignment": "Clean plates exactly match original pixel dimensions; camera/window/lamp/books visually aligned. Use original source art beyond local owl restoration to retain invariant lighting/landmarks.",
+    "spritePlacement": "Use one shared idle/blink pair, align alpha-visible silhouette width with the landscape original owl (~246px) and feet pivot with top book. Anchor estimates require assembled visual check. Avoid resizing whole canvas to just original owl bounds without accounting for transparent padding.",
+    "blinkComposition": "Keep idle body visible and replace/overlay only two eye ellipse regions from blink at same canvas transform; preserve idle silhouette and feather pixels during blinks.",
+    "motion": "Breathing amplitude, grounded pivot, schedule, focus/app/reduced-motion gating belong to runtime implementation; assets alone do not establish those behaviors."
+  },
+  "verification": {
+    "fileChecks": "Historical before portrait retirement: all four PNG files existed/opened; dimensions/format/size/hash measured; sprites true alpha with clear padding and anti-aliased edge values; originals hashes unchanged. The portrait clean plate and portrait original have since been removed.",
+    "styleReview": "Compared source rooms, generated cutout/blink and Word Settings reference. Owl identity and rich dimensional feather rendering consistent. Cleanplate owl removal reviewed with no remaining feathers/talons/ghost silhouette. Global pixels not identical and tiny book-cover details newly visible after removal.",
+    "cleanplateSampling": {
+      "method": "Read-only8px grid mean absolute RGB channel delta outside visual owl region",
+      "portrait": {
+        "excludedBounds": [
+          510,
+          1250,
+          840,
+          1580
+        ],
+        "samples": 22961,
+        "meanAbsoluteChannelDelta": 3.4646
+      },
+      "wide": {
+        "excludedBounds": [
+          1195,
+          515,
+          1475,
+          775
+        ],
+        "samples": 23542,
+        "meanAbsoluteChannelDelta": 5.8431
+      },
+      "interpretation": "Landmark positions appear visually stable but slight global generated texture/color differences remain."
+    },
+    "blinkSampling": {
+      "changedPixels": 666541,
+      "alphaChangedPixels": 213228,
+      "changedOutsideFaceBandY330to680": 397332,
+      "maximumDifferenceOutsideFaceBand": 255,
+      "interpretation": "Even visually matching body is not pixel-exact; enforce eye-only runtime patching."
+    },
+    "decodedTextureCost": "Approximately24MiB combined for allfour new RGBA-decoded image surfaces before renderer overhead; actual resident GPU memory and original-room fallback residency unmeasured.",
+    "unverified": [
+      "Final assembled native/browser placement",
+      "Eye patch seam appearance at target scale",
+      "Breathing and blink timing/lifecycle/reduced-motion behavior",
+      "Android/iOS GPU rendering, texture memory and performance",
+      "Native accessibility and device rotation"
+    ]
+  },
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [
+      "assets/settings/moonlit-room-clean.png"
+    ],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "compositionId": "story-map.library",
+  "version": 3,
+  "created": "2026-10-30",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "documentSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "reference": {
+    "documentEntry": "word/media/image2.png",
+    "extractedFile": ".artifacts/proposal-style-references/image2.png",
+    "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+    "userReference": "Landscape My Storybooks bookshelf UX image attached by the user on 2026-10-30. Inspected in conversation.",
+    "parentProductionRecord": "assets/story-map/library-reference-v2-production.json",
+    "directEditReference": "assets/story-map/story-library-reference-v2.png"
+  },
+  "artDirection": "Retain v2's furnished walnut library, richly dimensional 2.5D rendering, jewel indigo/teal moonlight and amber golden stars. Lower only main display shelf to support native book cover feet at normalized y=.63.",
+  "generationMode": "built-in image_gen",
+  "assets": [
+    {
+      "assetId": "story-map.library.reference-v3",
+      "file": "assets/story-map/story-library-reference-v3.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a18c75-1c35-71a2-8a99-2a03d759c523/exec-0f866100-ec77-4cda-80c7-a0f2bc79e255.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2388081,
+      "colorType": 2,
+      "sha256": "f28bdf06d1c6c10e5100c0cb6e4484839ddab46c2145240ffe50ade05fe1ad83",
+      "transparency": false,
+      "decodedRgbaBytes": 6291456,
+      "intendedLayer": "Final landscape static decorative library room behind independent native live book controls and parchment panel; foreground fox remains separate.",
+      "prompt": "Use case: precise-object-edit. Asset type: production decorative landscape library backdrop.\nEdit target: the supplied 1536×1024 magical treehouse library painting.\nChange ONE thing only: lower the large EMPTY main wooden display shelf by approximately 100 pixels (10% of canvas height). It is currently located with tabletop y=520–575 and front lip y=575–622. Move the entire main display shelf downward so its horizontal tabletop surface spans y=625–650 pixels (61%–63.5% of canvas height) and its front lip spans y=650–681 (63.5%–66.5%). Native book covers will stand at y=645, so this placement is critical. Extend the dark recessed wall/background books directly above it to fill the former shelf area. Reduce the height of the lower recessed bookcase below the main shelf accordingly; its bottom remains near y=820. Maintain shelf depth and dimensional perspective, no floating extra shelves, no duplicate main shelf. Keep main shelf absolutely EMPTY so live native book covers can be overlaid.\nEverything else unchanged: exact image dimensions, camera, warm 2.5D style, all flowers and ivy, all star lamps and lanterns, massive crescent-and-castle window, rug, mug, floorboards, quilt, and nighttime amber/indigo palette. Do not change the upper background shelves. Retain character-free and text-free environment. No UI, fox, animals, foreground book covers, parchment panels, labels, words, device borders or watermarks. Preserve all details outside the moved central shelf and immediately adjoining lower bookcase. Output landscape 1536×1024.",
+      "anchors": {
+        "units": "normalized source image coordinates 0–1",
+        "mainShelfSurfaceTop": 0.595,
+        "mainShelfSurfaceBottom": 0.645,
+        "mainShelfFrontLipBottom": 0.69,
+        "mainShelfLeft": 0.1,
+        "mainShelfRight": 0.89,
+        "recommendedBookFeetY": 0.63,
+        "foxFloorRegion": {
+          "x": 0.18,
+          "y": 0.76,
+          "width": 0.3,
+          "height": 0.21
+        },
+        "window": {
+          "x": 0.61,
+          "y": 0,
+          "width": 0.29,
+          "height": 0.46
+        }
+      },
+      "review": "Opened v3 result at full output size. Main shelf lowered from v2 and lower bookcase shortened; normalized y=.63 is now inside the actual shelf surface. New surface visually spans approximately y=.595–.645 and front lip extends to y=.69, slightly taller than requested. Window, flowers, ivy, floor rug/mug/quilt and gold lights retain identity/style. No fox, functional labels, parchment panel or live UI is baked into scene. Native overlay alignment must use the actual image anchors above.",
+      "readiness": "Generated file present, visually inspected, and handed to integration owner. Assembled similarity and native/device validation remain unverified.",
+      "unverified": [
+        "Assembled screenshot similarity percentage",
+        "Native texture/cache/GPU memory and frame pacing",
+        "Installed offline build",
+        "Device cropping, safe areas and larger text",
+        "Family/design acceptance"
+      ]
+    }
+  ],
+  "audio": "No audio produced or changed; existing shared music ownership remains unchanged."
+}

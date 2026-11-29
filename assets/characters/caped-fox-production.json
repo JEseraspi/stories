@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-10-31",
+  "compositionIds": ["name.treehouse", "story-library"],
+  "characterId": "fox",
+  "scope": "Grounded curiosity poses for the existing caped Name and Story Map fox; existing greeting and masked blink retained. No gameplay or audio added.",
+  "sourceProposal": {
+    "path": "Bedtime_Story_UX_Proposal (1).docx",
+    "sha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+    "embeddedEntry": "word/media/image2.png",
+    "inspectedReference": ".artifacts/proposal-style-references/image2.png",
+    "referenceSha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31"
+  },
+  "artBible": "Preserve seated orange/cream baby fox, large amber eyes, blue-violet cape with gold stars and crescent clasp, soft dimensional detailed fur, golden rim light and cool shaded fur/cape. Proposal image2 was inspected and directly supplied with the existing idle character.",
+  "assets": [
+    {
+      "assetId": "character.caped-fox.curious.source",
+      "path": "assets/characters/caped-fox-curious-source.png",
+      "role": "Generated source row; four separated full-body poses, not a runtime atlas",
+      "width": 2172,
+      "height": 724,
+      "alpha": true,
+      "sha256": "40b457205f47bcd50e0f7e53323b88759f30608fb2761932e3a3936cbf7fd43c",
+      "decodedRgbaBytes": 6290112,
+      "fullyTransparentPixelRatio": 0.4640387961295443,
+      "provider": "built-in image_gen",
+      "generationFile": "C:/Users/jeser/.codex/generated_images/01a191dd-4504-7ab3-a20d-23adbad370f2/exec-2936c699-c852-4565-886e-316d4fa60342.png",
+      "referencePaths": ["assets/name/fox-idle-v2.png", ".artifacts/proposal-style-references/image2.png"],
+      "prompt": "Create ONE production animation sprite strip, four full-body poses left-to-right in a single horizontal row on REAL TRANSPARENT background. Reference 1 is the exact canonical Moonlit Tales caped baby fox; preserve this character identity, seated anatomy, huge amber eyes, orange/cream fur, blue-violet gold-star cape and crescent clasp, golden rim lighting, soft detailed dimensional fur finish. Reference 2 supplies the Moonlit Tales painted 2.5D style only; do not include its UI/scenery/text. Output wide 4:1 strip with FOUR equally sized square cells, each containing the COMPLETE SAME fox at identical scale, fixed seated feet at the same baseline and identical body/cape registration, ample transparent padding, no overlap between cells. Pose 1: reference neutral cheerful seated fox. Pose 2: small natural curious head tilt toward viewer's left, ears gently following, tail tip slightly lifted. Pose 3: head gently tilted toward viewer's right, one ear subtly perked, tail tip settling. Pose 4: head returned almost to neutral, relaxed friendly smile, tail resting. Keep the original camera and rightward three-quarter face, small motions only. Body torso, clasp, grounded paws and base of cape remain fixed in every pose; NO paw lift, NO walking, NO jumping, no new props, no effects, no ground shadow. No labels, numbers, borders, guide marks, scenery, UI, contact sheet layout or extra figures. Four consistent separate full fox poses in a single row; transparent empty background and edges.",
+      "readiness": "Generated and visually inspected; actual transparent alpha measured. Four complete consistent seated foxes with subtle head/ear/tail changes. Output is 3:1 despite requested 4:1; deterministic connected-group registration required before runtime use. Small isolated alpha specks near pose gaps must be excluded during extraction.",
+      "sourcePoseGeometry": {
+        "units": "Source pixels, inclusive bounds; main projection counts columns with more than five pixels above alpha32",
+        "mainPoseXRanges": [[17, 541], [552, 1072], [1095, 1604], [1620, 2131]],
+        "pawBaselineY": 645
+      }
+    }
+  ],
+  "reusedAssets": [
+    {"assetId": "name.fox.idle", "path": "assets/name/fox-idle-v2.png", "width": 1254, "height": 1254, "alpha": true, "sha256": "f8692d20c864fa8ac711028601d485d64b6421d9468baaaddcfc9db2c55d400b"},
+    {"assetId": "name.fox.blink", "path": "assets/story-map/fox-blink-v2.png", "width": 1254, "height": 1254, "alpha": true, "sha256": "195d244e4077500239aa37f03b8c6d998269073036f09820c98d76b025288184"}
+  ],
+  "animationHandoff": {
+    "units": "Original source pixels except normalized pivot",
+    "logicalSourceSize": 1254,
+    "pawBaselineY": 1171,
+    "pivot": [0.5, 0.9338118022328549],
+    "eyeMasks": [{"cx": 758, "cy": 469, "rx": 85, "ry": 74}, {"cx": 955, "cy": 402, "rx": 57, "ry": 68}],
+    "blinkRule": "Reuse the aligned closed eyes only during exact original resting pose; hide overlay during authored head movement.",
+    "greetingRule": "Existing raised-paw welcome/invitation takes visual priority; no change to navigation or save ownership.",
+    "motionOff": "Exact original open-eye idle, no animated curiosity, greeting, leaning or breathing.",
+    "loop": "Shared characterPoseAt long-rest 16-second loop; smooth crossfades through 0,1,2,3,2,1,0."
+  },
+  "verification": {
+    "sourceVisualInspection": true,
+    "alphaMeasured": true,
+    "unverified": ["Final atlas assembly and motion preview are recorded by the integration owner", "Native rendering and texture memory", "Device frame pacing", "Family/design acceptance"],
+    "audio": "No audio requested or produced."
+  }
+}

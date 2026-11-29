@@ -1,0 +1,58 @@
+{
+  "productionDate": "2026-10-31",
+  "compositionId": "home.moonlit-valley",
+  "sourceDocument": {
+    "path": "Bedtime_Story_UX_Proposal (1).docx",
+    "sha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+    "inspectedEntries": [
+      "word/media/image1.png"
+    ],
+    "extractedReference": ".artifacts/proposal-style-references/image1.png"
+  },
+  "generationMode": "built-in image_gen",
+  "artBible": "Preserve approved Home fox and owl identities, finely rendered soft fur/feathers, dimensional storybook finish, warm gold lighting and cool indigo rim. User requested calm character motion throughout existing pages.",
+  "assets": [
+    {
+      "assetId": "home.fox.curiosity.source",
+      "characterId": "fox",
+      "path": "assets/characters/home-fox-curious-source.png",
+      "referencePaths": [
+        "assets/home/fox-idle.png",
+        ".artifacts/proposal-style-references/image1.png"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: Moonlit Tales Home fox four-pose animation strip. Input image 1 is the exact approved transparent fox identity and neutral pose; input image 2 is the Word proposal style reference only. Generate one horizontal row of exactly FOUR separated whole-body poses of that SAME orange baby fox, no cape. Fixed three-quarter facing screen-right, same camera, same seated torso and paws, same golden eyes, white chest and tail tip, rich dimensional soft fur and warm gold/cool indigo rim lighting. All four poses have EXACT same body size, paw baseline and chest position; feet do not move. Pose order left-to-right: 1 neutral original; 2 tiny curious head tilt toward screen-left and ears perk; 3 a little further head tilt (about 5 degrees total) with relaxed attentive open eyes, small tail tip uncurl; 4 gentle head returning halfway toward neutral, ears settle. Use natural head/ear/tail articulation rather than rotate or resize the whole fox. Keep eyes open in every pose. Each pose full and intact inside its own generously separated equal-width square cell, invisible grid, at same scale and baseline. Actual transparent alpha background, no scenery, ground, shadow, effects, text, numbering, labels or guide lines. Match image 1 identity precisely, proposal controls finish only. Four poses ONLY in a wide 4:1 strip, no second row.",
+      "readiness": "Generated source inspected; registered four-cell runtime atlas integrated with original idle fallback, breathing and masked blinks. Focused Home animation behavior tests pass; native and in-app visual acceptance remain unverified.",
+      "width": 2172,
+      "height": 724,
+      "alpha": true,
+      "bytes": 1742548,
+      "sha256": "d7cc2a941c830fc2d32fbed6c479b159667a55352e69f1fbc85000585750debe",
+      "decodedRgbaBytes": 6290112,
+      "runtimeAtlas": "assets/characters/home-fox-curious.png"
+    },
+    {
+      "assetId": "home.owl.curiosity.source",
+      "characterId": "owl",
+      "path": "assets/characters/home-owl-curious-source.png",
+      "referencePaths": [
+        "assets/home/owl-idle.png",
+        ".artifacts/proposal-style-references/image1.png"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: Moonlit Tales Home owl four-pose animation strip. Input image 1 is the exact approved transparent owl identity and neutral pose; input image 2 is the Word proposal style reference only. Create one horizontal row of exactly FOUR separated whole-body poses of the SAME plump brown/cream baby owl, golden amber eyes, small golden beak and talons, fluffy white chest, soft layered brown feathers. Fixed seated camera, same complete body size and foot baseline, same torso/wings/feet registration. Pose order left-to-right: 1 neutral original with tilted head; 2 head gently tips 3 degrees toward screen-right, feather tufts follow; 3 head curiously tips a further 3 degrees toward screen-right, pupils attentive with both eyes OPEN; 4 head relaxes halfway toward original. Rotate only the head naturally at neck, not the entire owl; do not change beak expression or eye design. Keep body and feet steady, wings folded. Rich dimensional painted soft feathers, warm gold side light and cool indigo rim exactly from source. Each whole pose inside its own generously separated equal-width invisible square cell, at the same scale, no touching or clipped feathers or talons. FOUR poses only, one wide 4:1 row. Actual transparent alpha background, no scenery, ground, shadow, effects, text, labels, numbering, or guides. Image 1 controls identity; proposal style only, do not copy UI.",
+      "readiness": "Generated source inspected; registered four-cell runtime atlas integrated with original idle fallback, breathing and masked blinks. Focused Home animation behavior tests pass; native and in-app visual acceptance remain unverified.",
+      "width": 2172,
+      "height": 724,
+      "alpha": true,
+      "bytes": 2026515,
+      "sha256": "4479b607d2bab0e40de2f7bd6689df0acc6851409f2517ad52862c486a6577c2",
+      "decodedRgbaBytes": 6290112,
+      "runtimeAtlas": "assets/characters/home-owl-curious.png"
+    }
+  ],
+  "unverified": [
+    "Native rendering",
+    "Device frame pacing",
+    "Final in-app motion quality pending registered atlas review"
+  ],
+  "units": "Source PNG dimensions measured separately; runtime atlas is four equal square cells with normalized pivots. Original paw/talon baseline must be preserved."
+}

@@ -1,0 +1,171 @@
+{
+  "compositionId": "name.treehouse",
+  "version": 2,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    {
+      "archiveEntry": "word/media/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "inspectedRegion": "Left third: Name entry fox, decorative title and overall materials/lighting"
+    }
+  ],
+  "generationMode": "built-in image_gen",
+  "status": "Generated and locally inspected; integration owned by Name screen implementation; native acceptance unverified",
+  "units": "Image source pixels. alpha16Bounds are inclusive measured pixels. Pivots use normalized image coordinates.",
+  "artBible": {
+    "character": "Young rounded orange fox, white muzzle/chest/cheek tufts, large brown eyes, tiny dark nose, fluffy left tail; dimensional fur and a navy/violet cape with round gold moon clasp restore the source Name sample's character silhouette.",
+    "lighting": "Soft warm golden rim light and blue moonlight with sculpted but soft 2.5D storybook shading.",
+    "brand": "Closely stacked gold calligraphic serif Moonlit/Tales wordmark, crescent above left and violet castle above right; live tagline remains outside image.",
+    "fidelity": "Compared side by side with original sample. New caped silhouette and gold logo move the composition closer to reference. Artwork is a generated interpretation, not an exact pixel reproduction."
+  },
+  "assets": [
+    {
+      "assetId": "name.fox.welcome.v2",
+      "characterId": "fox",
+      "reactionId": "name.fox.welcome",
+      "path": "assets/name/fox-welcome-v2.png",
+      "role": "authored seated caped fox invitation pose",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "alpha16Bounds": [
+        39,
+        60,
+        1233,
+        1170
+      ],
+      "pivot": [
+        0.5,
+        0.9330143540669856
+      ],
+      "sha256": "628f03fa1737c05a2e8daf0fddf4d0475e911a8025795eedbdca456b4001ef3e",
+      "alphaCheck": {
+        "zeroAlphaPixels": 806219,
+        "partialAlphaPixels": 766175,
+        "opaquePixels": 122,
+        "alpha16VisibleBorderPixels": 0
+      },
+      "generationFile": "exec-f367a75c-857f-44cc-b267-bf385db6b6a1.png",
+      "referencePaths": [
+        ".artifacts/proposal-style-references/image2.png",
+        "assets/home/fox-greeting.png"
+      ],
+      "prompt": "Use case: illustration-story. Asset type: single isolated transparent character sprite for the Moonlit Tales Name entry screen. Input image 1 is the actual UX proposal, match the FOX specifically in the LEFT NAME PANEL: the orange fox wearing a flowing deep navy-blue and violet cape fastened by a round golden moon medallion, inviting the viewer into the valley with an outstretched paw. Input image 2 is the current fox identity reference; keep large luminous warm brown eyes, fluffy orange fur, white cheek tufts, chest and muzzle, tiny black nose, expressive friendly smile, large pointed ears, rounded young proportions, detailed softly painted dimensional fur. Generate a finished full-body seated fox, 3/4 facing viewer-right with viewer-right forepaw held out invitingly, the other forepaw grounded. Tail fluffy and curled to viewer-left, cape draped gracefully to viewer-left/back with subtle tiny golden star embroidery and a gold clasp. Make the pose and cape look essentially like the fox in the first reference. Soft warm golden edge light and gentle blue moonlight, exact rich 2.5D illustrated storybook finish of the proposal, not flat vector art or photorealism. COMPOSITION: square 1024 canvas, whole silhouette fits comfortably, ear tips near y.09, bottom paws near baseline y.92, tail leftmost x.04, raised paw rightmost x.94, friendly face center about x.58 y.36. Actual transparent alpha background, transparent padding, no scene, no floor, no shadow, no flowers or props, no text, no UI, no duplicate foxes, no character sheet. Single complete sprite."
+    },
+    {
+      "assetId": "name.fox.idle.v2",
+      "characterId": "fox",
+      "path": "assets/name/fox-idle-v2.png",
+      "role": "aligned seated caped fox idle pose",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "alpha16Bounds": [
+        38,
+        59,
+        1093,
+        1171
+      ],
+      "pivot": [
+        0.5,
+        0.9330143540669856
+      ],
+      "sha256": "f8692d20c864fa8ac711028601d485d64b6421d9468baaaddcfc9db2c55d400b",
+      "alphaCheck": {
+        "zeroAlphaPixels": 825381,
+        "partialAlphaPixels": 746657,
+        "opaquePixels": 478,
+        "alpha16VisibleBorderPixels": 0
+      },
+      "generationFile": "exec-38989ca5-35d1-43c9-9ca7-33dc1c11224a.png",
+      "referencePaths": [
+        "assets/name/fox-welcome-v2.png"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: second aligned idle frame for a 2-frame caped fox sprite. Edit the supplied fox image. Change ONLY the viewer-right raised forepaw: lower that forepaw into a natural seated resting pose beside the other grounded forepaw. Preserve absolutely everything else: same exact young orange fox face/expression/eyes, same head angle and position, same ear shape and locations, same tail silhouette on left, same navy violet cape with golden star embroidery and round moon medallion, same lighting/materials/fur finish, same body proportions, same 1254x1254 square logical canvas and transparent padding, same camera and character scale. Do not zoom, crop, shift or recenter. Grounded front paws baseline remains y1170 of1254, feet/head and tail registration unchanged. The lowered viewer-right forepaw should simply rest naturally, while fox keeps friendly open-eyed smile looking toward viewer-right. No extra fox, no scene, no floor, no shadows, no props, no text. Genuine transparent alpha background. This is one runtime idle pose, not a contact sheet."
+    },
+    {
+      "assetId": "brand.moonlit-tales.logo",
+      "path": "assets/brand/moonlit-tales-logo.png",
+      "role": "decorative two-line gold title wordmark with crescent and castle",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "alpha16Bounds": [
+        234,
+        87,
+        1344,
+        869
+      ],
+      "sha256": "b3c936a30c74dce9b2465035e788561368abd3a3fde2444a870dac075e178c30",
+      "alphaCheck": {
+        "zeroAlphaPixels": 1193115,
+        "partialAlphaPixels": 379749,
+        "opaquePixels": 0,
+        "alpha16VisibleBorderPixels": 0
+      },
+      "generationFile": "exec-cd2edafc-e04d-478c-894c-dea106a1694c.png",
+      "referencePaths": [
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "prompt": "Use case: logo-brand. Asset type: transparent decorative wordmark image for the Moonlit Tales bedtime app, matching the UX proposal. The provided image is the original reference, look ONLY at the golden Moonlit Tales brand logo in the upper part of the LEFT NAME PANEL. Generate only that complete logo as a separate genuine-alpha transparent PNG asset. EXACT TEXT, in 2 lines: first line \"Moonlit\" (capital M, lowercase o o n l i t), second line \"Tales\" (capital T, lowercase a l e s). Beautiful whimsical high-contrast storybook serif letters with graceful calligraphic terminals, softly sculpted warm pale-gold bevels, subtle darker amber depth on lower letter edges. The two lines centered and closely stacked like reference: Moonlit wider than Tales. Gold crescent moon floating above left side, tiny muted violet fairytale castle silhouette above right side of Moonlit, a few small gold diamond stars left/right of Tales, matching exactly the reference ornament size relationships. Crisp readable letters at 220px screen width. Composition landscape about 1536 wide by1024 high, complete logo and ornaments all inside generous transparent outer padding. Palette pale warm gold letter faces and softly glowing amber edges, no garish orange. NO tagline, no extra words, no buttons, no picture frame, no scene/background, no duplicate concepts or logo sheet, no mockup, no watermark. Background must be true transparent alpha. Preserve the title style, spelling, line breaks and romantic fairytale identity of reference as closely as possible."
+    }
+  ],
+  "frameOrder": [
+    "name.fox.idle.v2",
+    "name.fox.welcome.v2",
+    "name.fox.idle.v2"
+  ],
+  "alignment": {
+    "canvas": [
+      1254,
+      1254
+    ],
+    "groundedBaselineY": 1170,
+    "normalizedBaseline": 0.9330143540669856,
+    "observedRegistration": "Ear/head positions and grounded paw baseline agree to approximately one source pixel in alpha-bound review. Poses generated as direct edit pair, no trimming or rescaling applied.",
+    "note": "Do not mix old uncapped Home idle/blink frames with these caped Name poses. No aligned closed-eye pose produced."
+  },
+  "anchors": {
+    "foxFaceApproximate": [
+      0.72,
+      0.36
+    ],
+    "welcomePawApproximate": [
+      0.92,
+      0.51
+    ],
+    "logoVisibleWidthFraction": 0.7233072916666666,
+    "logoVisibleHeightFraction": 0.7646484375
+  },
+  "runtimeDecodedMiBEstimate": {
+    "foxWelcome": 5.9986724853515625,
+    "foxIdle": 5.9986724853515625,
+    "logo": 6,
+    "total": 17.997344970703125,
+    "note": "RGBA source estimate, excludes GPU and duplicated texture overhead. Both backgrounds and other overlays are additional."
+  },
+  "audioHandoff": {
+    "producedClips": [],
+    "status": "No audio requested or produced.",
+    "possibleCueIds": [
+      "name.fox.welcome",
+      "name.start"
+    ],
+    "note": "Cue suggestions only; not registered narration or audio assets."
+  },
+  "verification": {
+    "filesOpen": true,
+    "dimensionAndSha256Checks": true,
+    "realAlphaAndUnclippedBounds": true,
+    "visualReview": "Opened original embedded Name design and each generated image. Reviewed both fox poses and gold logo over cream and dark indigo via Chrome HTML. Evidence .artifacts/name-reference-assets-review.png. No pixel edits after generation.",
+    "reviewedOn": "2026-10-21",
+    "unverified": [
+      "Native rendering and memory/performance",
+      "In-app final composition and pose crossfade after integration",
+      "Device frame pacing and motion preference behavior",
+      "Family visual acceptance",
+      "Audio"
+    ]
+  }
+}

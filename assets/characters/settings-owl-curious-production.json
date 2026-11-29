@@ -1,0 +1,73 @@
+{
+  "compositionId": "settings.moonlit-room",
+  "characterId": "owl",
+  "reactionId": "owl.curious-idle",
+  "createdOn": "2026-10-31",
+  "generationMode": "built-in image_gen",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "inspectedReferences": [
+    {
+      "path": "assets/settings/owl-idle.png",
+      "role": "identity/camera/lighting source"
+    },
+    {
+      "path": ".artifacts/proposal-style-references/image2.png",
+      "archiveEntry": "word/media/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "role": "Settings owl visual styling"
+    }
+  ],
+  "artBible": "Existing brown-and-cream seated Settings owl: rounded head and body, large amber eyes, gold beak/talons, pale wing markings, warm screen-left light and cool purple rim, detailed dimensional soft feathers. Small curious head inclinations only.",
+  "assets": [
+    {
+      "assetId": "settings.owl.curious.source",
+      "path": "assets/characters/settings-owl-curious-source.png",
+      "format": "PNG RGBA",
+      "width": 2172,
+      "height": 724,
+      "decodedRgbaBytes": 6290112,
+      "sha256": "2818e279904dd858a052764f00526f428fb5011fdc5de9fc60aa9c1d5f927071",
+      "readiness": "Generated source strip. First three complete pose groups approved for deterministic registration; fourth pose rejected because its tail meets the right image edge.",
+      "alpha": "659656 fully transparent pixels; dominant body alpha253/254. Preserve generated alpha.",
+      "poseBoundsAtAlphaGreaterThan32": [
+        {
+          "left": 26,
+          "right": 556,
+          "top": 107,
+          "bottom": 642
+        },
+        {
+          "left": 574,
+          "right": 1097,
+          "top": 109,
+          "bottom": 642
+        },
+        {
+          "left": 1116,
+          "right": 1640,
+          "top": 112,
+          "bottom": 642
+        },
+        {
+          "left": 1659,
+          "right": 2171,
+          "top": 108,
+          "bottom": 642,
+          "rejected": "right-edge clipping"
+        }
+      ]
+    }
+  ],
+  "units": "Source bounds are inclusive image pixels. Runtime frames use normalized original 1254-square canvas; Settings feet pivot remains (533/1254,1087/1254). Parent assembly records final atlas measurements.",
+  "prompt": "Use case: identity-preserve. Asset type: production animation source strip, four full-body transparent poses in one horizontal row. Image 1 is the exact identity/camera/lighting reference for the existing Moonlit Tales Settings baby owl. Image 2 is the Word proposal style reference only. Create FOUR separated instances of exactly image 1's brown-and-cream baby owl in a single horizontal row, left to right: (1) original neutral seated pose; (2) head tipped 3 degrees toward screen-left, curious eyes remaining warm and focused; (3) head tipped 6 degrees toward screen-left with a tiny natural feather/wing settle; (4) head eased back to a 3-degree screen-left tip. The torso, wings, golden talons and ground baseline remain identical and in exactly the same relative position in every pose; animate only a gentle head/neck inclination and small feather follow-through. All eyes stay open. Preserve exact rounded head and body proportions, amber eyes, tiny golden beak, white heart-shaped face, pale wing markings, soft detailed dimensional feathers, gold light from screen-left and cool purple rim light. Each complete owl has the same scale, evenly separated with transparent gutters and no overlap, ears/head/wingtips/feet wholly visible. All four feet align on one shared horizontal baseline. Horizontal wide strip with four equally spaced complete owls, real alpha transparency, no scenery, no shadows, no book, no symbols, no text, no labels, no frame lines. This is an animation pose family, so keep feather pattern, identity and material consistent between poses.",
+  "generationFile": "exec-fba7343a-66d3-427b-8a6e-833e1f46eec9.png",
+  "runtime": "Optional atlas replaces idle only when decoded; original idle remains fallback. Feet-anchored breathing group and existing room cleanplate/contact shadows retained. Existing eyelid overlay is suppressed during authored curiosity poses. Curiosity clock uses shared motion.characterCuriosity and existing owl visibility/motion gate.",
+  "checks": {
+    "sourceVisual": "Inspected source plus extracted proposal reference. First three pose groups are whole and recognizable; fourth rejected. Shared-frame registration and runtime preview are parent-owned.",
+    "nativeDevices": "unverified",
+    "performance": "unverified",
+    "accessibility": "decorative only; native settings controls unchanged",
+    "audio": "no audio changes"
+  }
+}

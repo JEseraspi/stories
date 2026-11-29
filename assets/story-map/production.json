@@ -1,0 +1,544 @@
+{
+  "compositionId": "story-map.destinations",
+  "version": 1,
+  "generationMode": "built-in image_gen",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    {
+      "entry": "word/media/image2.png",
+      "path": ".artifacts/proposal-style-references/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "role": "mandatory Story Map and character finish"
+    },
+    {
+      "entry": "word/media/image1.png",
+      "path": ".artifacts/proposal-style-references/image1.png",
+      "sha256": "339475f1e747f65c69c9caa6207dd960c565fd3618ffa6318e8258ae2fa060bf",
+      "role": "visually inspected Home/gameplay; not passed directly to these generation calls"
+    },
+    {
+      "path": "assets/home/moonlit-valley-wide.png",
+      "sha256": "39c571e59d701053e423ffa7ae05708c3c62716b8c05534766ba3ff695b81657",
+      "role": "direct second reference, existing Home lighting/environment finish"
+    }
+  ],
+  "processing": "Original opaque 1536×1024 outputs preserved at sourceFile. Final 768×512 RGB24 PNGs downsampled using Windows System.Drawing high-quality bicubic with TileFlipXY edge sampling. No generative transformations after source production.",
+  "status": "11 of 11 destination illustrations bundled; visual/file review complete; no gameplay scene layers/poses/audio authored",
+  "assets": [
+    {
+      "assetId": "story-map.bibi-bella",
+      "storyId": "bibi-bella",
+      "characterIds": [
+        "bibi",
+        "bella"
+      ],
+      "compositionId": "story-map.bibi-bella.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/bibi-bella.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-5ddb8aa3-0a6a-4737-b119-dcd60f1ee762.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Bibi Bee and Bella Butterfly’s Goodnight Promise",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Bibi Bee and Bella Butterfly’s Goodnight Promise.txt",
+        "sha256": "5941cde9825f87dccd4b05aec542b40bd4cc56f2e5eaaef00fe453c0def4b1dc"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1122584,
+      "sha256": "dc9ff6dbc3d4b67714a2d413b503b74727b42a3acc0af819d4748634a875e0ab",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is the mandatory UX proposal STYLE reference, specifically its middle Story Map and softly dimensional animal characters; reference image 2 is the existing Home environment finish. Match their richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed complete environment with prominent friendly story characters grouped within central 65% width and central 70% height to survive landscape or round map-node crop. Keep all faces large, appealing, uncut, warmly reassuring for ages 4-7. No UI, no panels, no frame, no border, no labels, no text, no letters, no logo, no watermarks. This is one cohesive destination illustration, never a collage/contact sheet. Story: Bibi Bee and Bella Butterfly’s Goodnight Promise. Show Bibi, a small fuzzy golden-black bee with gentle glossy eyes, together with Bella, an adorable BLUE butterfly whose BLUE wings have tiny WHITE spots, both resting side by side on the broad leaf beside a gigantic white-petaled yellow-centred daisy. Both faces visible. A gleaming single dewdrop on the leaf reflects warm golden sunset. Sleepy garden pink flowers, climbing vine and a distant cosy hive, purple twilight sky and first stars. Macro garden perspective, cute friends saying a tender goodnight. Preserve correct blue-white wing colors.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "117eefc613996395f9c0f68e261589c7b9c5edb991e88a3772dd9961a9a0943b",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.cami-camel",
+      "storyId": "cami-camel",
+      "characterIds": [
+        "cami",
+        "cami-mama",
+        "little-bird"
+      ],
+      "compositionId": "story-map.cami-camel.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/cami-camel.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-a599f9d9-280c-4d28-921d-25fca6e134aa.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Cami Camel and the Evening Star",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Cami Camel and the Evening Star.txt",
+        "sha256": "5da8c2bdf12ddf548fca860c56c1e121c04cb1468d4421ecbee5fd6df6bf90b7"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1103550,
+      "sha256": "8fd92b91802088d04d319d423414eda673b1367223c027fd7745e74d5a886990",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is the mandatory UX proposal STYLE reference, specifically its middle Story Map and softly dimensional animal characters; reference image 2 is the existing Home environment finish. Match their richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed complete environment with prominent friendly story characters grouped within central 65% width and central 70% height to survive landscape or round map-node crop. Keep all faces large, appealing, uncut, warmly reassuring for ages 4-7. No UI, no panels, no frame, no border, no labels, no text, no letters, no logo, no watermarks. This is one cohesive destination illustration, never a collage/contact sheet. Story: Cami Camel and the Evening Star. A cute baby camel Cami, soft sand-colored fur, little rounded ears and long eyelashes, folded comfortably beside her gently protective larger Mama camel at a calm oasis. Cami looks upwards with wonder at the FIRST bright evening star above a palm. Show both camel faces large and central, their bodies cozily nestled. Golden dunes layered in distance, dark palm silhouettes, smooth reflecting pool, small sleepy brown bird on low palm branch, deep blue-violet twilight with golden horizon. Peaceful desert destination, no saddles or costumes.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "38efce396fe0c0249b2eab1603126aee67fdd96529ac5d5289d0b9a5e19b1556",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.coco-fern",
+      "storyId": "coco-fern",
+      "characterIds": [
+        "coco",
+        "fern"
+      ],
+      "compositionId": "story-map.coco-fern.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/coco-fern.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-3f75af0f-2112-4f8c-8ef1-c885a218da69.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Coco Crocodile and Fern’s Goodnight Gift",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Coco Crocodile and Fern’s Goodnight Gift.txt",
+        "sha256": "89e386f8bf2f2c990973da5cf4eb04ad14438f574f9bbbf78d47b1d2c68a8027"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1109509,
+      "sha256": "c39d4089ec8eb5d1e3618321a30ada9c6a4aed590f4699df6697b940e7904f2f",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is the mandatory UX proposal STYLE reference, specifically its middle Story Map and softly dimensional animal characters; reference image 2 is the existing Home environment finish. Match their richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed complete environment with prominent friendly story characters grouped within central 65% width and central 70% height to survive landscape or round map-node crop. Keep all faces large, appealing, uncut, warmly reassuring for ages 4-7. No UI, no panels, no frame, no border, no labels, no text, no letters, no logo, no watermarks. This is one cohesive destination illustration, never a collage/contact sheet. Story: Coco Crocodile and Fern’s Goodnight Gift. Show Coco, an adorable SMALL baby GREEN crocodile with rounded snout, bumpy back, long tail and friendly expressive eyes, sitting beside his best friend Fern, a young chestnut DEER with SOFT EARS and little WHITE SPOTS. They are close friends at a quiet riverbank UNDER A WILLOW TREE, sharing a gentle smile. In front sits a smooth round pebble tucked into a fresh GREEN LEAF like a blanket, plus one little YELLOW flower with butterfly nearby. Lush reeds, willow tendrils, softly gleaming evening river, indigo teal dusk and warm gold reflected light. No threatening teeth.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "bd79af16f267f47d9c52c0bcc92eacb6db471a44dfb73179a5d16e18867041eb",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.daisy-dolphin",
+      "storyId": "daisy-dolphin",
+      "characterIds": [
+        "daisy",
+        "daisy-mama",
+        "turtle",
+        "little-crab"
+      ],
+      "compositionId": "story-map.daisy-dolphin.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/daisy-dolphin.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-fd286b3b-c7a0-4d1d-bec5-f8fd8117efc6.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Daisy Dolphin and the Ocean’s Goodnight",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Daisy Dolphin and the Ocean’s Goodnight.txt",
+        "sha256": "4898bb28eebc6e71b5c86e738ddde8d08536e100390c6fe34c1142cfefe1f43c"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1123082,
+      "sha256": "a1c44518e92f9da8b53c94f2aa9a4dbe27c5243c2a55fc517d6bdac41278cf40",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is mandatory UX proposal STYLE reference, specifically middle Story Map and softly dimensional animal characters; reference image 2 existing Home environment finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed complete STORY-SPECIFIC environment with prominent friendly story characters grouped central 65% width and central 70% height to survive landscape or round map-node crop. All faces large, appealing, uncut, warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Daisy Dolphin and the Ocean’s Goodnight. Two adorable friendly smooth grey-blue DOLPHINS, a small baby Daisy and larger Mama, swimming close together with faces toward camera and gentle smiles near the surface of a moonlit tropical sea. Dolphin features must read clearly: long beaklike snouts, curved dorsal fins, flippers and horizontal tail flukes. A peaceful small green sea turtle glides nearby, a tiny orange crab on sandy seabed beneath. Composition beautiful underwater view, rippled water surface above catches magical GOLD MOONLIGHT, distant full moon glimpsed through water, waving turquoise seagrass, delicate colorful coral and shells framing bottom corners. Deep royal blue and teal water, luminescent warm gold highlights. Keep dolphin faces central, not small in scenery; no castles or land forests.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "967b2abefef7eb4a6fe7df746e2c43845ae9113fdf91c0497a73e2afcd38617d",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.ellie-eagle",
+      "storyId": "ellie-eagle",
+      "characterIds": [
+        "ellie",
+        "ellie-dad"
+      ],
+      "compositionId": "story-map.ellie-eagle.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/ellie-eagle.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-f463946f-7be4-4a09-8d6a-03f4d04ccf8a.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Ellie Eagle’s First Little Glide",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Ellie Eagle’s First Little Glide.txt",
+        "sha256": "6c2cb3ad7bb53bcc46b5e8fcd7e2ff35eb202212ab276d5aa71b2765eb2e6d86"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1078328,
+      "sha256": "3654bade3148f9eeb063f929b23ce4bbe5c5d5fcbe79cd1e7b811f35b8ce78b6",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is mandatory UX proposal STYLE reference, specifically middle Story Map and softly dimensional animal characters; reference image 2 existing Home environment finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed complete STORY-SPECIFIC environment with prominent friendly story characters grouped central 65% width and central 70% height to survive landscape or round map-node crop. All faces large, appealing, uncut, warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Ellie Eagle’s First Little Glide. A lovable young EAGLE Ellie, softly dimensional brown-and-cream FEATHERS, broad feathered wings partly stretched with visible strong flight feathers, large gentle amber eyes, yellow hooked beak and talons, balanced on a thick safe tree branch directly beside a cosy woven twig NEST. Her protective larger Dad eagle sits immediately beside her, wings folded, looking proud and gentle. This is a young fledgling eagle with grown feathers, NOT an owl or chick, no ear tufts. Tall leafy tree canopy with layered branches, distant green valley below, evening pink-violet sky and first golden star. Intimate view at branch height, golden edge lighting, soft blue dusk. Central both faces, wings inside canvas; low safe short glide context, no alarming heights or precipice.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "500687fb8278537179b5f1b7ddd9c3a684cd3d5ca80ffeb0a648c03e92b829d2",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.leo-garage",
+      "storyId": "leo-garage",
+      "characterIds": [
+        "leo",
+        "leo-dad"
+      ],
+      "compositionId": "story-map.leo-garage.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/leo-garage.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-a9595bbe-3acb-4979-8a85-943c51b33ae4.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Leo and Dad’s Garage Helpers",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Leo and Dad’s Garage Helpers.txt",
+        "sha256": "279c79e3d75c81ad665f9705064726377c68fea4f3466147ea55773c9f417289"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1061240,
+      "sha256": "8bc66646ab5f253d9bac129d1fe4ca7c5f89929ab0306dfeaa1aedc4dfc37f3b",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is mandatory UX proposal STYLE reference, specifically middle Story Map and softly dimensional animal characters; reference image 2 existing Home environment finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed complete STORY-SPECIFIC environment with prominent friendly story characters grouped central 65% width and central 70% height to survive landscape or round map-node crop. All faces large, appealing, uncut, warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Leo and Dad’s Garage Helpers. Leo is a HUMAN boy age about 5, warm medium brown skin, dark gently tousled hair, huge kind expressive brown eyes, mustard yellow shirt and blue dungarees. Dad is HUMAN with matching warm medium brown skin, short dark hair and kind smile, teal casual shirt. Both are HUMAN with rounded human ears, five-fingered hands, NO animal ears/tails/muzzles. Leo and Dad are kneeling side by side sorting neatly folded BLUE, YELLOW and GREEN cloths in a small wicker basket beside a low shelf in their cosy tidy GARAGE at evening. Leo holds soft YELLOW cloth. Parked blue car far behind, engine off, tools stored in CLOSED cupboard, keys on hook, unobstructed clean floor. Warm worklamp golden pools contrast violet-indigo blue dusk through open garage doorway, peach horizon and garden outside. Cute softly rendered 3D human storybook proportions matching proposal's detailed dimensional animal-world lighting/materials, plush friendly faces. No tools in child's hands, no car work, no driving, no flames.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "e4116a09729a5fb2b6ceacc65806970d62a5b709cd1004249441e0825a385887",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.mimi-kitten",
+      "storyId": "mimi-kitten",
+      "characterIds": [
+        "mimi",
+        "mimi-mama"
+      ],
+      "compositionId": "story-map.mimi-kitten.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/mimi-kitten.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-dacf03d1-a053-4533-8d77-3cf7c7a82ae1.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Mimi Kitten and the Nighttime Noises",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Mimi Kitten and the Nighttime Noises.txt",
+        "sha256": "46bee324cfe05436005728faf19038726e34a902f0f26479976e47094762dfdd"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1091869,
+      "sha256": "5ac045ff4c6b3ceb3a99e2ba69d6ec0a08bf03ebe1a06b29b630684fc8e4ad89",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is mandatory UX proposal STYLE reference, especially its middle Story Map and softly dimensional characters; reference image 2 is existing Home finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/skin/material detail, layered scenic depth, indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed STORY-SPECIFIC environment, prominent friendly story characters grouped central 65% width and central 70% height, faces large and clear for a round crop. Warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Mimi Kitten and the Nighttime Noises. Mimi is a tiny GREY kitten with soft detailed grey fur, tiny pink paws, big glossy gentle eyes, nestled under a BLUE BLANKET in her favourite WICKER SLEEPING BASKET. Her larger protective GREY Mama Cat sits closely beside the basket, nuzzling her gently, both faces prominent and central. Cosy storybook home interior with honey-coloured wood floor, a small warm glowing bedside lamp, closed window with RAIN DROPS on glass and dark blue moonlit garden outside, wooden chair with a soft RED SCARF draped over it, properly closed cottage door. Mimi feels safe and sleepy, not frightened. Little lamplight pool, deep blue-violet rainy night contrasted warm gold cosy room; no castles inside, no scary shadows, no human furniture size mismatches.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "c56b75c6ac36b81845dc6d72663ebbb02fe81a999eb346c4ccbb2de8afa6e8ba",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.nellie-elephant",
+      "storyId": "nellie-elephant",
+      "characterIds": [
+        "nellie",
+        "monkey",
+        "parrot",
+        "nellie-mama"
+      ],
+      "compositionId": "story-map.nellie-elephant.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/nellie-elephant.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-4ffda284-1691-494d-8b9d-918bfd4581dc.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Nellie Elephant and the Jungle Lullaby",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Nellie Elephant and the Jungle Lullaby.txt",
+        "sha256": "44502cd5d534fe524ebf9c2f757ef48c8f2a67b4f5faa841135a6661a64a67ec"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1120054,
+      "sha256": "06d00c37dcc9c8480c92e202c0d9530b7c144cddff28bbf8411583b90470243a",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is mandatory UX proposal STYLE reference, especially its middle Story Map and softly dimensional characters; reference image 2 is existing Home finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/skin/material detail, layered scenic depth, indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed STORY-SPECIFIC environment, prominent friendly story characters grouped central 65% width and central 70% height, faces large and clear for a round crop. Warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Nellie Elephant and the Jungle Lullaby. Nellie is an adorable baby ELEPHANT with soft lavender-grey skin, large flapping rounded ears, round feet, tiny curved trunk, big gentle glossy eyes. She sits on lush jungle grass UNDER A LARGE MANGO TREE beside her small friendly brown MONKEY friend, with a brilliant red-blue-green PARROT perched on low branch close by. Nellie and Monkey faces large central; parrot clearly visible. In front of Nellie's feet THREE fallen LEAVES are carefully arranged side by side, one large, one small, one curled, as her wordless song map; one yellow mango nearby. Mama Elephant slightly behind in protective soft silhouette. Layered tropical jungle with broad green leaves, rich teal shadows and violet evening sky beyond canopy, warm gold rim light/fireflies, sleepy musical calm. No instruments, no musical-note symbols, no letters or drawing on leaves.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "003150bf763ec70f2bca9ef0849dedf40fd3e029a7c67f45ba10c9d4cabb0467",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.poppy-pig",
+      "storyId": "poppy-pig",
+      "characterIds": [
+        "poppy",
+        "poppy-mama",
+        "hen",
+        "ducklings"
+      ],
+      "compositionId": "story-map.poppy-pig.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/poppy-pig.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-7fe33d45-6959-4a56-bca0-4ff5e8ff2e29.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Poppy Pig’s Little Helping Hooves",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Poppy Pig’s Little Helping Hooves.txt",
+        "sha256": "3ff1869b8412532c971d39930528b96a38ea827ca1845248a1a8c1f59348929f"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1116406,
+      "sha256": "c8db98c1f3b52d161edc76d337297d2db7c88ecf8155293830d0ca6b09e10da2",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 is mandatory UX proposal STYLE reference, especially its middle Story Map and softly dimensional characters; reference image 2 is existing Home finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/skin/material detail, layered scenic depth, indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed STORY-SPECIFIC environment, prominent friendly story characters grouped central 65% width and central 70% height, faces large and clear for a round crop. Warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Poppy Pig’s Little Helping Hooves. Poppy is an adorable small pink PIGLET, curly tail and round little snout, large kind glossy eyes, wearing simple blue dungarees for garden work, holding a SMALL WICKER BASKET with THREE bright orange CARROTS and leafy tops. Her larger pink Mama Pig in a warm simple apron kneels close beside her with a gentle proud smile. Both faces prominent central. Cosy FARM vegetable garden at evening: rich carrot patch, small WATERING CAN, hen and three tiny yellow ducklings near a little pond farther back, warm lit farmhouse and hen coop, rolling fields under peach-to-indigo starry twilight. Soft detailed skin/materials, cosy golden farm lanterns, lush green foliage, restful completed work. Distinct pig snouts/hooves, no canine features, no human hands.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "7f387392d7d7fec27fe44551fecd7f01c1be8583a788db82e1f467f3e631b5f9",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.sunny-puppy",
+      "storyId": "sunny-puppy",
+      "characterIds": [
+        "sunny",
+        "sunny-mama",
+        "duckling"
+      ],
+      "compositionId": "story-map.sunny-puppy.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/sunny-puppy.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-42f6c963-634b-4cde-ad4f-252b1f3891fd.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "Sunny Puppy and the Little Wooden Bridge",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# Sunny Puppy and the Little Wooden Bridge.txt",
+        "sha256": "d3a3b74e5f3692aabad4a40c6a03f1aaa7b4d42bfb8e23e13437135208028420"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1121220,
+      "sha256": "8e01ee2a0cfe05352a69d37a206af6ff2edec4ccb21354724f6b67df6a8ecbcf",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 mandatory UX proposal STYLE reference, especially its middle Story Map and dimensional characters; image 2 existing Home finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed STORY-SPECIFIC environment, prominent friendly story characters grouped central 65% width and central 70% height; faces large clear within central 60% for round crop. Warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: Sunny Puppy and the Little Wooden Bridge. SUNNY is an adorable baby GOLDEN RETRIEVER puppy with HONEY-GOLD fluffy fur, FLOPPY ears, a rounded snout, paws a little too big for his body, huge glossy kind brown eyes. NOT a fox, no pointed ears. He stands next to a tiny FLUFFY YELLOW DUCKLING on a LITTLE WOODEN BRIDGE over a SHALLOW GENTLE STREAM. They carefully carry a single LONG GREEN LEAF together, one end loosely in Sunny's mouth and other end held by duckling, showing friendship. Sunny's larger Mama golden retriever stands protectively close behind them on bridge. Main puppy and duckling faces central, Mama visible. Broad wooden bridge boards, low safe railing, bubbling water below, reeds/duckling nest beside bank, meadow flowers and green leafy trees, peach-gold horizon turning violet evening sky and first stars. Sunny expression pleased and calm, no fear, no rushing.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "b6f6180cd2392119bcc37747c35fdff43c8a2f0a9bdcdcbf50c16ea9b938909e",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    },
+    {
+      "assetId": "story-map.moons-goodnight",
+      "storyId": "moons-goodnight",
+      "characterIds": [
+        "pip",
+        "owl",
+        "bear",
+        "moon"
+      ],
+      "compositionId": "story-map.moons-goodnight.preview",
+      "contentVersion": 1,
+      "path": "assets/story-map/moons-goodnight.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a16946-9762-74a2-8179-cae0030568f7/exec-2597abbb-ad84-4421-9672-a2a4a986a9d5.png",
+      "sourcePixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "sourceStory": {
+        "title": "The Moon’s Missing Goodnight",
+        "path": "C:\\Users\\jeser\\OneDrive\\Desktop\\Projects\\stories\\# The Moon’s Missing Goodnight.txt",
+        "sha256": "480681141f344543f03ddb62a23b247f7c4248239ad64a62e84e2935944ae7a5"
+      },
+      "role": "flattened landscape destination and initial cast design reference",
+      "state": "static",
+      "format": "PNG",
+      "width": 768,
+      "height": 512,
+      "alpha": false,
+      "bytes": 1089108,
+      "sha256": "be7696b75a0e7a5b6f0b577222b821b293af3687bd59463fd0aa703e3a9441b0",
+      "decodedRgbaMiB": 1.5,
+      "coordinateUnits": "normalized image coordinates (0–1); pixel sizes separately declared",
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "cropGuidance": "Use full 3:2 for preview. Central map crop protects hero face; secondary character edges/environment may crop. No scenic hit anchors.",
+      "baseline": null,
+      "pivot": null,
+      "frames": 1,
+      "readiness": "generated, visually inspected, downsampled and file-verified; runtime/native crop and performance acceptance tracked separately",
+      "provenance": "built-in image_gen; one distinct generation request per story; supplied stories are creative source; proposal images and existing Home artwork are direct style references",
+      "prompt": "Use case: illustration-story. Production single story-map destination illustration for Moonlit Tales, LANDSCAPE 3:2 1536x1024. Reference image 1 mandatory UX proposal STYLE reference, especially its middle Story Map and dimensional characters; image 2 existing Home finish. Match richly detailed polished 2.5D soft pre-rendered storybook look, expressive large glossy eyes, plush fur/feather/material detail, layered scenic depth, deep indigo/teal/violet evening shadows, luminous warm golden rim lights and restrained magical fireflies. Full-bleed STORY-SPECIFIC environment, prominent friendly story characters grouped central 65% width and central 70% height; faces large clear within central 60% for round crop. Warmly reassuring for ages 4-7. No UI, panels, frame, border, labels, text, letters, logo, watermarks. One cohesive destination illustration, never collage/contact sheet. Story: The Moon’s Missing Goodnight. PIP is an adorable small soft cream-grey RABBIT with long rounded ears and huge glossy gentle eyes, wearing soft BLUE PYJAMAS and a cosy BLUE BLANKET wrapped around his shoulders like a shawl. Pip stands in the central foreground looking up with delight toward a LARGE friendly SMILING FULL MOON high in the central sky. Moon has a SUBTLE KIND FACE with a closed-eye smile, the story's moon character, detailed softly golden moon craters, not emoji. Beside Pip sits his small rounded BROWN OWL friend with cream facial discs and amber eyes, and a friendly cuddly BROWN BEAR just behind them. Cosy GARDEN GATE and BLACKBERRY BUSH on forest edge, leafy bed/acorn beside Bear, warm tiny cottage window near edge, lush night woods and three bright stars. Group rabbit/owl/bear faces central and clear, warm gold moonlight, rich teal indigo night, quiet goodnight gathering. Preserve rabbit identity, no fox or kitten.",
+      "pixelFormat": "RGB24 (no alpha channel)",
+      "sourceSha256": "4de0662410e0fe35628755d7825fa43ffe0e46dfd538499ab5859929782fa61c",
+      "opaqueEdgeVerification": "Final RGB format has no alpha channel; mirrored sampling prevents transparent resize edges."
+    }
+  ],
+  "compressedBytes": 12136950,
+  "runtimeDecodedRgbaMiBEstimate": 16.5,
+  "budgetNotes": "One destination is 1.5MiB RGBA. A four-story map page is 6MiB, all 11 are16.5MiB; atlas background and platform caches are additional. Neither estimate is measured native GPU memory.",
+  "unverified": [
+    "Native device crop/readability/texture uploads and frame pacing",
+    "TalkBack/VoiceOver and native layout; owned by map integration",
+    "Family review of the new character designs and calmness",
+    "Authored gameplay adaptations, poses, scene layers and audio were outside this asset task"
+  ]
+}

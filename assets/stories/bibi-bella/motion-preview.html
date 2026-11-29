@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Bibi and Bella — authored frame review</title>
+<style>
+body{margin:0;background:#0c192f;color:#fff1d4;font:18px system-ui;text-align:center}h1{font-size:25px}
+.stage{position:relative;width:min(100vw,1100px);height:580px;margin:auto;overflow:hidden;background:center/cover url(garden-plate.png)}
+.friend{position:absolute;bottom:30px;width:370px;height:370px;overflow:hidden;transform-origin:50% 93.359375%}
+#bibi{left:13%}#bella{right:10%}.friend img{position:absolute;width:1480px;height:1480px;max-width:none}
+button,select{font:inherit;padding:10px 16px;margin:8px;border-radius:10px}p{max-width:900px;margin:15px auto;line-height:1.5}
+</style><h1>Bibi & Bella · painted pose and motion review</h1>
+<div class="stage"><div class="friend" id="bibi"><img src="bibi-poses.png" alt="Bibi authored poses"></div>
+<div class="friend" id="bella"><img src="bella-poses.png" alt="Bella authored poses"></div></div>
+<button id="pause">Pause</button><label>Pose <select id="mode"><option value="auto">Rest → blink → hello → cozy</option>
+<option value="rest">Rest</option><option value="blink">Blink</option><option value="hello">Hello</option><option value="cozy">Cozy</option></select></label>
+<label><input id="reduced" type="checkbox"> Reduced motion</label><p>Generated painted frames, registered to one grounded baseline and shared scale per character. Intermediate frames only blend original pixels. This review is an asset preview; it does not verify native frame rate, child comprehension, or device texture memory.</p>
+<script>
+let paused=false,time=0,last=performance.now();const pause=document.querySelector('#pause'),mode=document.querySelector('#mode'),reduced=document.querySelector('#reduced');
+pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Resume':'Pause'};
+function frame(t){const seg=t%12000;if(seg<3000)return 0;if(seg<3600){const p=(seg-3000)/600;return Math.round((1-Math.abs(p*2-1))*4)}
+if(seg<5000)return 0;if(seg<7400){const p=(seg-5000)/2400;const a=p<.2?p/.2:p<.7?1:(1-p)/.3;const s=Math.round(a*4);return s?4+s:0}
+if(seg<8200)return 0;const p=(seg-8200)/3800,s=Math.round(Math.min(1,p*3)*4);return s?8+s:0}
+function tick(now){if(!paused)time+=now-last;last=now;for(const [i,name]of ['bibi','bella'].entries()){const root=document.querySelector('#'+name),img=root.querySelector('img');let f=mode.value==='auto'?frame(time+(i?130:0)):({rest:0,blink:4,hello:8,cozy:12}[mode.value]);if(reduced.checked&&mode.value==='auto')f=0;img.style.transform=`translate(${-f%4*370}px,${-Math.floor(f/4)*370}px)`;root.style.transform=`scaleY(${reduced.checked?1:1+Math.sin(time/5200*Math.PI*2+i)*.008})`}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></html>

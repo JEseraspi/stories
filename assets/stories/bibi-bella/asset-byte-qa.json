@@ -1,0 +1,96 @@
+{
+  "scope": "Story-specific asset byte/alpha checks; not ChatGPT pet validation or device playback QA",
+  "assets": [
+    {
+      "name": "garden-plate",
+      "width": 1672,
+      "height": 940,
+      "bytes": 2909494,
+      "sha256": "1f0baf823af6239c4de8cf58ec40973e48e8ac92bac5572b5ad2fb98149c1408",
+      "transparentPixels": 0,
+      "occupiedPixels": 1571680
+    },
+    {
+      "name": "bibi-poses",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 3500094,
+      "sha256": "0fca852088c279088d1b7fd6243e7fbf73e3d32638476c125786fcc3d5e16a71",
+      "transparentPixels": 2653251,
+      "occupiedPixels": 1541053,
+      "cellCounts": [
+        110557,
+        119789,
+        119789,
+        119789,
+        108521,
+        122366,
+        122366,
+        122366,
+        114893,
+        121211,
+        121211,
+        121211,
+        116984,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bella-poses",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 4046943,
+      "sha256": "d83cf274c072bd13d42fc946d9330394397f99048733ff5a6446fe589ba58181",
+      "transparentPixels": 2491404,
+      "occupiedPixels": 1702900,
+      "cellCounts": [
+        127063,
+        131498,
+        131498,
+        131498,
+        122119,
+        142797,
+        142797,
+        142797,
+        128402,
+        132714,
+        132714,
+        132714,
+        104289,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bibi-idle",
+      "width": 512,
+      "height": 512,
+      "bytes": 256150,
+      "sha256": "97b769c82c64e55f6b692e02f49eb18ec1e3bd4bb039b866099f60d8e682642a",
+      "transparentPixels": 151587,
+      "occupiedPixels": 110557
+    },
+    {
+      "name": "bella-idle",
+      "width": 512,
+      "height": 512,
+      "bytes": 301060,
+      "sha256": "bcc7071b6d15ecfac333dfdf3a265012810db2f8cad0b72b3dc09df9621244e6",
+      "transparentPixels": 135081,
+      "occupiedPixels": 127063
+    },
+    {
+      "name": "leaf-cup",
+      "width": 512,
+      "height": 342,
+      "bytes": 246732,
+      "sha256": "746c3d6585883f115c9ea09f883e0fbbaad79b6281c990c8d83190a4ea3a0d35",
+      "transparentPixels": 126764,
+      "occupiedPixels": 48340
+    }
+  ],
+  "ok": true
+}

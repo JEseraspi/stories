@@ -1,0 +1,98 @@
+{
+  "assetId": "shared.name-home.instrumental",
+  "title": "A Little Light at Home — Instrumental",
+  "productionDate": "2026-10-22",
+  "category": "music",
+  "storyId": null,
+  "sceneId": null,
+  "readiness": "integrated instrumental draft; technical checks passed; listening/native acceptance unverified",
+  "source": "tools/audio/compose-instrumental.cjs",
+  "composition": {
+    "bpm": 64,
+    "meter": "4/4",
+    "bars": 24,
+    "durationSeconds": 90
+  },
+  "instrumentation": [
+    "sampled acoustic grand piano",
+    "restrained bowed string ensemble"
+  ],
+  "provenance": {
+    "renderer": "FluidSynth 2.6.1",
+    "rendererLicense": "LGPL-2.1-or-later (authoring tool, not shipped)",
+    "soundfont": "GeneralUser GS 2.0.3",
+    "soundfontSha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+    "soundfontLicense": "GeneralUser GS License 2.0 permits commercial music recordings; author discloses incomplete historical sample provenance",
+    "licenseUrl": "https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt",
+    "reference": "https://www.youtube.com/watch?v=9mJImkJh7m0",
+    "referenceUse": "title/context only; not auditioned, sampled, or transcribed"
+  },
+  "loop": {
+    "startSample": 0,
+    "endSampleExclusive": 3969000,
+    "sampleRateHz": 44100,
+    "construction": "rendered release and room tails folded onto the 90-second timeline"
+  },
+  "files": [
+    {
+      "path": "assets/audio/music/a-little-light-at-home-instrumental-loop.wav",
+      "fileBytes": 15876044,
+      "sha256": "c5dbeb3e64e041be0ab3280d48f8bfcc9842adb20854e0e2ee5394481613c9e7"
+    },
+    {
+      "path": ".artifacts/instrumental/a-little-light-at-home-instrumental-preview.wav",
+      "fileBytes": 15876044,
+      "sha256": "b1e141c18e85990ab9fee162e6d55f289d9943c4ef05baa5404a76a83aab45c5"
+    },
+    {
+      "path": ".artifacts/instrumental/a-little-light-at-home-instrumental-piano.wav",
+      "fileBytes": 15876044,
+      "sha256": "3d3f007a031f8ac8ce9feb5a4e1fc5f37a56c549cc38d8a2b0ff8831785f4b2d"
+    },
+    {
+      "path": ".artifacts/instrumental/a-little-light-at-home-instrumental-strings.wav",
+      "fileBytes": 15876044,
+      "sha256": "242a9b74a66baade8fc2f7930b3acf42226a59faa872fd45218ce5aa697a7bbd"
+    }
+  ],
+  "verification": {
+    "report": ".artifacts/instrumental/verification.json",
+    "checksPassed": 25,
+    "decodedIn": "Headless Chrome 155 / OfflineAudioContext",
+    "peakDbfs": -8.000117030469568,
+    "rmsDbfsByChannel": [
+      -23.142350563695963,
+      -23.689539300956817
+    ],
+    "seamJumpPcm16ByChannel": [
+      5,
+      51
+    ],
+    "clippedSamples": 0,
+    "stemMaximumReconstructionErrorPcm16": 1,
+    "listening": "unverified",
+    "nativePlayback": "unverified",
+    "browserRuntime": {
+      "report": ".artifacts/instrumental/runtime-verification.json",
+      "checks": 17,
+      "status": "passed",
+      "observations": "actual HTML media playback; OS output muted; no audible assessment"
+    },
+    "sourceChecks": {
+      "command": "EXPO_OFFLINE=1 npm run check",
+      "testSuites": 38,
+      "tests": 323,
+      "result": "passed; offline Expo compatibility warning applies"
+    },
+    "exports": "Android and iOS Hermes plus production web exports passed; not installed native binaries"
+  },
+  "integration": {
+    "registry": "src/content/welcomeMusic.ts",
+    "owner": "src/providers/WelcomeMusicProvider.tsx",
+    "pages": [
+      "Name",
+      "Home"
+    ],
+    "control": "icon only, 48 logical unit touch target in safe-area bottom-right dock"
+  }
+}

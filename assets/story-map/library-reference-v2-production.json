@@ -1,0 +1,65 @@
+{
+  "compositionId": "story-map.library",
+  "version": 2,
+  "created": "2026-10-30",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "documentSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "reference": {
+    "documentEntry": "word/media/image2.png",
+    "extractedFile": ".artifacts/proposal-style-references/image2.png",
+    "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+    "userReference": "Landscape My Storybooks bookshelf UX image attached by the user on 2026-10-30; inspected in conversation. Used for composition guidance in the authored prompt.",
+    "directGenerationReferences": [
+      ".artifacts/proposal-style-references/image2.png",
+      "assets/story-map/story-library-wide.png"
+    ]
+  },
+  "artDirection": "Rich dimensional 2.5D polished fairy-tale library. Saturated walnut, amber gold stars and illumination, indigo/teal moonlight, botanical flower borders, carved round crescent/castle window, recessed antique bookshelves. Main empty shelf supports independently rendered native book controls. Floor fox, labels, previews and controls remain independent.",
+  "generationMode": "built-in image_gen",
+  "assets": [
+    {
+      "assetId": "story-map.library.reference-v2",
+      "file": "assets/story-map/story-library-reference-v2.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a18c75-1c35-71a2-8a99-2a03d759c523/exec-cf90d7c0-7e75-4b5c-84b1-19a2b2ef4247.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2556126,
+      "colorType": 2,
+      "sha256": "46fdb1656a0d8a4015748dffc9eea3192d2c20a7596dda7b4af9ee15d3048f03",
+      "transparency": false,
+      "decodedRgbaBytes": 6291456,
+      "intendedLayer": "Landscape static decorative room behind native live bookshelf controls and parchment panel; foreground fox remains a separate reused animated layer.",
+      "prompt": "Use case: illustration-story. Asset type: production landscape scenery plate for Moonlit Tales My Storybooks page.\nPrimary request: Recreate the cozy richly illustrated magical treehouse library setting in the user's supplied bookshelf UI reference, with all interface, fox character, book covers and parchment preview removed so real native UI can be overlaid. The reference image has an intimate room full of warm bookshelves, ivy, golden stars and moonlight, NOT a large empty bare wooden wall.\nInput images: Image 1 (Word proposal sheet) is the mandatory direct visual-style reference for dimensional 2.5D fairy-tale finish, rich material details, jewel teal/indigo shadows, soft depth and warm gold illumination. Image 2 is the existing library backdrop, reference for continuity of room materials and ivy only; change its bare-wall layout into a convincing furnished library as specified.\nComposition: edge-to-edge landscape 1536x1024. Fixed frontal camera with a subtle view of wooden floor below. The shelf surface on which the interactive books will stand is one continuous substantial amber walnut plank at exactly 62 percent of image height, from x=4% through x=67%, continuing subtly behind the right third. It is EMPTY in front for three native upright book covers to overlay. Behind that shelf, from x=8% to 60%, are richly shaded recessed bookcase walls and small dark antique book spines, with two background horizontal shelves around 20% and 74% height. These background books are decorative distant spines, dark enough to serve as scenery under overlaid heading and covers. Ivy and small white five-petal blossoms hug the far left edge and top edge. A golden hanging lantern near x=3%, y=17%. Several small hanging gold star lights across the top at x=40%, 51%, 57%; star lamp upper right x=92%, y=8%. Large circular carved wooden window from x=61% to 88%, y=-3% to 34%, looking out at a luminous cream crescent moon, violet-blue clouds, dark pine silhouettes and distant warmly lit fairy-tale castle. Round window top crops naturally into image edge. Right third behind future preview remains detailed warmly lit room scenery, no panel.\nBottom 25 percent: warm walnut floorboards, a purple rug with gold stars across lower left to center, a large glowing golden star lamp at lower left (x=9%, y=89%) and a crescent-patterned navy ceramic mug, small books along lower shelf, delicate ivy and white blossoms at bottom corners, blue quilt with golden stars at lower right. Leave lower center-left x=18-40% clear enough for a separate seated fox overlay. Soft amber light pools on wood, rich indigo shadows, detailed 2.5D painted/soft-3D materials matching the proposal. Bright edge stars and botanical framing but calm readable middle.\nConstraints: environment only. No fox, no animals, no characters. No upright front-facing foreground book covers on main empty shelf. No UI, buttons, labels, titles, readable lettering, numerical progress, parchment panels, paper book panels, white outer margins, device borders, watermarks. Decorative background book spines have gold flourishes only and no words. Do not make the center a flat bare wooden wall. Keep foreground shelf exactly 62% from the top; live book UI depends on that placement.",
+      "review": "Full generated output opened and visually compared with the conversation reference, extracted proposal sheet and former background. Richer furnished shelves replace the former broad bare wall; crescent/castle window, hanging star lamps, amber walnut, floral ivy, star rug, lower-left lamp and mug, lower-right quilt are present. Main foreground shelf is empty and there are no characters or functional text/UI. Shelf surface generated at approximately 51.5–56.5% of image height with lip continuing to 61%, rather than the prompt's exact 62% shelf surface target. Composition must align overlay book bottoms to the actual image anchors.",
+      "anchors": {
+        "units": "normalized source image coordinates 0–1",
+        "mainShelfSurfaceTop": 0.515,
+        "mainShelfSurfaceBottom": 0.565,
+        "mainShelfFrontLipBottom": 0.61,
+        "mainShelfLeft": 0.1,
+        "mainShelfRight": 0.89,
+        "foxFloorRegion": {
+          "x": 0.18,
+          "y": 0.76,
+          "width": 0.3,
+          "height": 0.21
+        },
+        "window": {
+          "x": 0.61,
+          "y": 0,
+          "width": 0.29,
+          "height": 0.46
+        }
+      },
+      "readiness": "File present and visually reviewed; integration and assembled/native/device validation are owned by the UI task.",
+      "unverified": [
+        "Native texture uploads, caches, GPU memory and frame pacing",
+        "Installed offline build",
+        "Device cropping, safe areas and larger text",
+        "Assembled visual similarity percentage",
+        "Family/design acceptance"
+      ]
+    }
+  ],
+  "audio": "No audio assets requested or produced. Existing library music ownership remains unchanged. Decorative lamps and static environment do not introduce narration, animal-call or ambience clips."
+}

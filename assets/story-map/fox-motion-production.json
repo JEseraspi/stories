@@ -1,0 +1,104 @@
+{
+    "schemaVersion":  1,
+    "createdOn":  "2026-10-27",
+    "compositionId":  "story-library",
+    "characterId":  "fox",
+    "sourceProposal":  {
+                           "path":  "Bedtime_Story_UX_Proposal (1).docx",
+                           "sha256":  "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+                           "embeddedEntry":  "word/media/image2.png",
+                           "inspectedReference":  ".artifacts/proposal-style-references/image2.png",
+                           "referenceSha256":  "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31"
+                       },
+    "assets":  [
+                   {
+                       "assetId":  "story-library.fox.blink",
+                       "path":  "assets/story-map/fox-blink-v2.png",
+                       "role":  "closed-eye source; only masked eyelids composited over the unchanged idle sprite",
+                       "width":  1254,
+                       "height":  1254,
+                       "alpha":  true,
+                       "sha256":  "195d244e4077500239aa37f03b8c6d998269073036f09820c98d76b025288184",
+                       "decodedRgbaBytes":  6290064,
+                       "provider":  "built-in image_gen",
+                       "mode":  "precise-object-edit",
+                       "prompt":  "Use case: precise-object-edit. Asset type: one aligned closed-eye blink frame for the existing Moonlit Tales fox sprite. Input image 1 is the exact 1254 by 1254 transparent production sprite; input image 2 is the original UX proposal style reference, not content to redraw. Edit image 1 ONLY by gently closing BOTH eyes for a natural quick relaxed blink. Keep the identical head angle, face shape, smile, nose, ears, fur, body, tail, blue-and-gold cape, paws, lighting, silhouette, scale, camera, transparent padding, and exact pixel registration of image 1. Preserve the original orientation facing right; mirroring will happen in code. The closed eyelids should be warm pale peach fur that matches each existing eye socket, with delicate dark curved eyelash lines, relaxed and friendly. The eye sockets are approximately left/large eye x690..827,y406..527 and right/small eye x916..1007,y347..462 on the 1254 square source; alter only these eye areas and tiny surrounding fur. No eyebrows moved. No new pose, no standing-up redraw, no white background, no shadow, no extra scene, no UI, no text. Actual transparent alpha background, same square canvas. Exact richly detailed dimensional fur finish of the reference. Output the whole unchanged sprite with both eyes fully closed so only the two eye regions can be composited over the source without body drift.",
+                       "referencePaths":  [
+                                              "C:/Users/jeser/OneDrive/Desktop/Projects/bedtime-stories/assets/name/fox-idle-v2.png",
+                                              "C:/Users/jeser/OneDrive/Desktop/Projects/bedtime-stories/.artifacts/proposal-style-references/image2.png"
+                                          ],
+                       "generationFile":  "exec-55b425bc-86a8-4c8f-bad0-ae4a59ab5cff.png",
+                       "readiness":  "Generated, bundled, and browser-reviewed as eye-only composite over the original on light/dark backgrounds; native/device rendering unverified."
+                   }
+               ],
+    "reusedAssets":  [
+                         {
+                             "assetId":  "story-library.fox.idle",
+                             "path":  "assets/name/fox-idle-v2.png",
+                             "width":  1254,
+                             "height":  1254,
+                             "alpha":  true,
+                             "sha256":  "f8692d20c864fa8ac711028601d485d64b6421d9468baaaddcfc9db2c55d400b",
+                             "alphaBounds":  [
+                                                 38,
+                                                 59,
+                                                 1093,
+                                                 1171
+                                             ]
+                         }
+                     ],
+    "animationHandoff":  {
+                             "sourceSize":  1254,
+                             "horizontalFlip":  "runtime scaleX -1 on the fox only; lamps and ground shadow unflipped",
+                             "mirroredAlphaBounds":  [
+                                                         161,
+                                                         59,
+                                                         1216,
+                                                         1171
+                                                     ],
+                             "sourcePawBaselineY":  1171,
+                             "sourceBodySplitY":  1040,
+                             "breathing":  {
+                                               "durationMs":  5200,
+                                               "upperBodyScaleY":  [
+                                                                       1,
+                                                                       1.008
+                                                                   ],
+                                               "pivot":  "bottom of upper-body crop at source y1040",
+                                               "feet":  "separate static source crop, never scaled or translated by breathing"
+                                           },
+                             "blink":  {
+                                           "durationMs":  6800,
+                                           "closedTransitionMs":  180,
+                                           "eyeMasks":  [
+                                                            {
+                                                                "cx":  758,
+                                                                "cy":  469,
+                                                                "rx":  85,
+                                                                "ry":  74
+                                                            },
+                                                            {
+                                                                "cx":  955,
+                                                                "cy":  402,
+                                                                "rx":  57,
+                                                                "ry":  68
+                                                            }
+                                                        ],
+                                           "bodyRegistration":  "original idle source retained; generated pixels used only inside the two masks"
+                                       },
+                             "grounding":  "paws meet bounds.height -4; fixed broad and contact ellipses follow mirrored source footprints",
+                             "motionOff":  "static breathing scale1 and open eyes; clocks stopped by existing live scene gate"
+                         },
+    "verification":  {
+                         "sourceVisualInspection":  true,
+                         "generatedVisualInspection":  true,
+                         "browserComposition":  "Chrome 155: five viewport sizes, fixed mirrored paws and floor shadows, actual blink observed, upper-body breathing, preview pausing, pixel-identical reduced motion. Evidence .artifacts/fox-library-motion-review/.",
+                         "unverified":  [
+                                            "physical native rendering",
+                                            "device frame pacing",
+                                            "native texture memory",
+                                            "family/design acceptance"
+                                        ],
+                         "audio":  "No audio requested or produced."
+                     }
+}

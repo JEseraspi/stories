@@ -1,0 +1,21 @@
+{
+  "assetId": "home.fox.curiosity.source.v2",
+  "characterId": "fox",
+  "compositionId": "home.moonlit-valley",
+  "productionDate": "2026-10-31",
+  "path": "assets/characters/home-fox-curious-source-v2.png",
+  "generationMode": "built-in image_gen",
+  "width": 2172,
+  "height": 724,
+  "alpha": true,
+  "bytes": 1701458,
+  "sha256": "ca300d8bc5895d6859e20ae15f43660171da9a34027ad9121f5b2006b7a63d46",
+  "decodedRgbaBytes": 6290112,
+  "referencePaths": [
+    "assets/home/fox-idle.png",
+    ".artifacts/proposal-style-references/image1.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset type: four-pose transparent character animation strip for Moonlit Tales. Image 1 is the ONLY character identity reference: the existing seated orange baby fox, no cape. Image 2 is proposal STYLE reference only, never copy its backgrounds/UI. Produce exactly FOUR separated full-body fox poses in ONE horizontal row, each inside an equal invisible cell with LARGE transparent gutters (at least 15% of a cell between silhouettes), no overlapping fur. Same detailed dimensional fur, proportions, large ears, golden eyes, white chest and white-tipped tail, warm gold/cool-indigo lighting, same camera and feet baseline. Pose 1 neutral original; pose 2 tiny natural head tilt; pose 3 slightly more curious head tilt with a small tail-tip adjustment; pose 4 relaxed return. Eyes stay open. Keep torso and paws fixed, do not rotate or resize the whole fox. Critical cleanup: actual genuine transparent alpha background, absolutely NO white stippling, white matte, gray/white haze, floating fuzz, paint flecks, stray pixels or detached fur outside each connected silhouette. Fur edge strands must remain attached to the fox. Carefully clean around muzzle, right torso and both sides of tail. No shadow, floor, scenery, effects, lines, text, labels or guides. Preserve reference identity; only small head/ear/tail pose changes. Show four complete unclipped characters with generous clear empty alpha margins on every side.",
+  "readiness": "Rejected at visual QA as runtime source: repeated white stippled fringe/debris around muzzle, right torso and tail; identity and four-pose motion usable but alpha cleanup unresolved. No runtime asset replaced.",
+  "nextStep": "Deterministic alpha/connectivity analysis; no further generation after repeated defect."
+}

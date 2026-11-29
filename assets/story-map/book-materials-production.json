@@ -1,0 +1,63 @@
+{
+  "compositionId": "story-map.book-materials",
+  "version": 1,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "documentSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "reference": {
+    "documentEntry": "word/media/image2.png",
+    "extractedFile": ".artifacts/proposal-style-references/image2.png",
+    "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+    "assembledReference": ".artifacts/magic-book-review/phone-390x844.png"
+  },
+  "artDirection": "Tactile antique bookbinding leather and quiet warm ivory rag paper, supporting the inspected Moonlit Tales proposal's dimensional materials and warm gold / jewel-tone book presentation. These are uncolored or light material swatches rather than replacement story illustrations.",
+  "generationMode": "built-in image_gen",
+  "generationReferenceUse": "The proposal sheet and assembled book screen were visually inspected before generation. These new material swatches were generated from the recorded text prompts; no reference bitmap was passed as an image input or edited.",
+  "assets": [
+    {
+      "assetId": "story-map.book.leather-grain",
+      "file": "assets/story-map/book-leather-grain.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a17228-f033-7720-a1ff-ee7a1d0d998e/exec-62d7954a-0bfa-4877-997b-8b2e4262557c.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 4170447,
+      "colorType": 2,
+      "sha256": "1f6df196c6d8e8be8e2a3a68c39ea1a69dee263b94942927652e43460c8cef33",
+      "transparency": false,
+      "decodedRgbaBytes": 6290064,
+      "intendedLayer": "Static low-opacity microrelief overlay clipped to book leather, spine and decorative title material. The runtime base leather color remains separate.",
+      "prompt": "Use case: game-asset. Asset type: one reusable opaque material texture swatch for the leather bindings of Moonlit Tales storybooks. Rendering direction follows the inspected Moonlit Tales Word proposal's polished, richly dimensional storybook materials; this request is only a flat surface texture, not a book, scene, screenshot or UI. Produce an edge-to-edge square 1024x1024 grayscale fine-pebbled antique bookbinding leather surface, viewed straight-on orthographically in evenly diffuse neutral light. Natural small pores, branching fine grain, gently compressed creases, faint fiber variation and slightly polished high spots give tactile realistic leather. Medium-fine grain must still read when used on a 16-to-26-pixel spine or a 100-pixel name panel: distributed quiet microrelief, not microscopic uniform noise, not large reptile scales. Mostly medium neutral gray with modest dark crevices and subtle lighter raised pores; no colored tint. Uniform texture density and illumination across the whole image, no directional cast shadow or bright hotspot, no vignette or obvious tile seam. Uninterrupted material only. No book shape, covers, artwork, title, lettering, numbers, watermark, gold tooling, ornaments, stitching, borders, seams, fabric weave, animal hair, damage, mold, cracking into large plates, dramatic raking light, gradients or perspective. Keep it elegant and well cared for, suitable as a low-opacity grain overlay on jewel teal, blue, purple and brown book bindings. Opaque bitmap, no transparency.",
+      "review": "Generated output and final PNG opened. Neutral grayscale fine-pebbled leather with irregular pores, fine creases and polished high spots; distributed relief with no labels, seams, motifs, book shape or dramatic lighting. Density is suitable for native image cropping over narrow spines and small panels. Assembled opacity and clipping require renderer review.",
+      "readiness": "Bundled and visually reviewed in the assembled Chrome collection on phone and desktop; native/device behavior remains unverified."
+    },
+    {
+      "assetId": "story-map.book.paper-grain",
+      "file": "assets/story-map/book-paper-grain.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a17228-f033-7720-a1ff-ee7a1d0d998e/exec-3411cfb0-bd96-4f35-a4b9-36b6016ba9ec.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2900014,
+      "colorType": 2,
+      "sha256": "261af188490b413550ad5783dae35f1379f576d34ccd0b378269d92e364f1fc8",
+      "transparency": false,
+      "decodedRgbaBytes": 6290064,
+      "intendedLayer": "Static warm fiber texture clipped to page fore-edge and bottom page blocks, below live geometry and page-separation detail.",
+      "prompt": "Use case: game-asset. Asset type: one reusable opaque paper material texture swatch for the cream page edges of Moonlit Tales storybooks. Rendering direction follows the inspected Moonlit Tales Word proposal's warm, polished storybook materials; this request is only a flat surface texture, not a book, scene, screenshot or UI. Produce an edge-to-edge square 1024x1024 warm ivory uncoated rag paper surface, viewed straight-on orthographically in very even soft diffuse light. Fine natural interwoven cellulose fibers, delicate deckle-like pulp microstructure, sparse very faint warm flecks and gentle uneven fiber density give tactile realistic paper. Overall bright warm cream/ivory with restrained tonal variation; light enough to preserve luminous cream page blocks at 10-to-18-pixel fore-edge width. The grain should be softly visible at small size, not rough cardboard or coarse fabric. Uniform illumination and density across every edge, seamless-looking repeatable material, no border, vignette, central light spot, cast shadow or perspective. Uninterrupted material only. No page/book shape, writing, letters, numbers, watermarks, objects, fold, tear, mold, stains, foxing, yellow blotches, coffee, decorative motifs, page lines, gold or artwork. Opaque RGB-like finish, no transparency.",
+      "review": "Generated output and final PNG opened. Warm ivory fine rag-paper fiber relief with restrained flecks and quiet uneven density, no writing, stains, mold, page shape or large shadows. Slight creamy variation matches the warm material direction of the inspected proposal; assembled page-block application still requires review.",
+      "readiness": "Bundled and visually reviewed in the assembled Chrome page-edge and bottom-page clips; native/device behavior remains unverified."
+    }
+  ],
+  "requestedSourceSize": {
+    "width": 1024,
+    "height": 1024
+  },
+  "actualSourceSizeNote": "The built-in tool returned 1254 × 1254 PNGs for both requested square swatches. Final files preserve those generated pixel dimensions and original bytes.",
+  "placement": "Opaque material textures only. The renderer controls clipping, scale, opacity and jewel-tone base colors. No functional text, story faces, character identities, interaction anchors, pivots, articulated poses, reaction IDs or audio are baked into these files. No new story content or audio was requested.",
+  "budget": "Both textures total 7,070,461 compressed bytes. Each 1254-square source is 6,290,064 bytes decoded as RGBA (approximately 6 MiB); both total 12,580,128 bytes. Runtime can reuse the two shared texture sources across books, but actual native decoding, caches and GPU copies remain unmeasured.",
+  "unverified": [
+    "native texture opacity, scale, clipping and title/face legibility",
+    "native phones/tablets/folds, texture uploads/cache pressure and frame pacing",
+    "installed release-like offline loading",
+    "TalkBack/VoiceOver and large-text assembly",
+    "family/design acceptance"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "compositionId": "shared.loading.storybook",
+  "characterId": "fox",
+  "productionDate": "2026-10-31",
+  "generationMode": "built-in image_gen",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    "word/media/image2.png"
+  ],
+  "referencePaths": [
+    "assets/loading/fox-storybook-wide.png",
+    ".artifacts/proposal-style-references/image2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Asset type: aligned closed-eye blink frame for the Moonlit Tales landscape loading illustration. Input image 1 is the EDIT TARGET: preserve its exact landscape composition, entire scenery, storybook, existing caped baby fox's proportions, head angle, fur, smile, lighting and position. Input image 2 is a style reference from the project proposal only, not content to copy. Primary request: change ONLY the two small eye areas of the existing fox at the lower left to gently fully closed natural curved eyelids for a relaxed blink. Preserve all other pixels and objects as closely as possible. Keep exact source canvas aspect ratio and framing; no cropped edges. Fox eyes approximately source normalized x .182,y .484 and x .230,y .474. Do not move eyebrows, ears, nose, muzzle, head, paws, cape or book. No extra animals, no text or interface. Deliver the whole original opaque landscape illustration with both fox eyes closed, so only small clipped eyelid regions will be used over the source. Do not generate a sprite sheet or additional frames.",
+  "generationFile": "exec-49079676-fb41-4e77-868b-949d460f02a7.png",
+  "assets": [
+    {
+      "assetId": "loading.storybook.fox-blink",
+      "path": "assets/loading/fox-storybook-blink.png",
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "bytes": 2643072,
+      "sha256": "0fade6d173b3d0965f8d204de7d4008c66266aadac368580d8b4b91f50a6590f",
+      "decodedRgbaBytes": 6293248,
+      "role": "Two clipped eye overlays only; full generated scenery is never substituted"
+    }
+  ],
+  "eyeMasksSourcePixels": [
+    {
+      "cx": 284,
+      "cy": 480,
+      "rx": 37,
+      "ry": 32
+    },
+    {
+      "cx": 365,
+      "cy": 469,
+      "rx": 24,
+      "ry": 27
+    }
+  ],
+  "readiness": "Source and eye crops visually inspected; bundled; background-ready and motion gates behavior-tested; native playback unverified"
+}

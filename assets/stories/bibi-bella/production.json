@@ -1,0 +1,55 @@
+{
+  "storyId": "bibi-bella",
+  "contentVersion": 1,
+  "created": "2026-11-02",
+  "sourceProposal": {
+    "file": "Bedtime_Story_UX_Proposal (1).docx",
+    "sha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+    "inspectedEmbeddedImage": "word/media/image1.png",
+    "extractedReference": ".artifacts/proposal-style-references/image1.png",
+    "note": "Existing extraction original available and source hash verified; Python launchers unavailable for rerunning bundled extraction helper."
+  },
+  "identityReference": "assets/story-map/bibi-bella.png",
+  "artBible": "Rich dimensional painted 2.5D finish. Deep indigo/teal night, warm gold practical lighting, expressive large eyes, detailed soft fur, blue/navy white-spotted butterfly wings, golden/black fuzzy bee; lush dewy daisies and leaves with layered scenic depth.",
+  "authoring": {
+    "tool": "Built-in image_gen.imagegen",
+    "mode": "Referenced generation with existing Bibi/Bella thumbnail and inspected proposal sample",
+    "prompts": {
+      "garden": "Landscape 16:9 clean character-free garden plate: open broad green leaf stage, giant white daisies, pink bell flowers, quiet pond, friendly tree, subtle honeycomb/curled-leaf nooks, crescent moon and rich gold/teal night depth. No text/UI.",
+      "bibi": "Four separated Bibi poses on real transparency: idle open eyes, gentle blink, attached-hand hello, cozy eyes closed hands together. Golden fuzzy striped bee with amber eyes, two curved antennae, translucent wings. Shared camera scale and grounded baseline, face viewer-right. No scenery/text/effects.",
+      "bella": "Four separated Bella poses on real transparency: idle, gentle blink, attached-hand hello with wings slightly raised, cozy eyes closed. Baby blue fuzzy body, violet eyes, broad blue navy-edged white-spotted wings. Shared camera scale/baseline, face viewer-left. No scenery/text/effects.",
+      "leafCup": "Isolated little curled emerald leaf drinking cup with one clear dewdrop. Match dimensional painted garden finish, detailed veins and warm rim light, slightly above three-quarter view, transparent background. No characters/text."
+    },
+    "processing": "prepare-assets.cjs extracts four observed silhouette groups using alpha projection, applies one shared scale per character and feet-based baseline registration, preserves generated RGBA, then premultiplied blends original pixels into 13-frame 4x4 atlases. It does not generate character pixels."
+  },
+  "assets": [
+    { "assetId": "bibi-bella.garden", "file": "garden-plate.png", "sourcePixels": [1672, 940], "layer": "background", "status": "integrated", "alpha": false },
+    { "assetId": "bibi-bella.bibi.poses", "file": "bibi-poses.png", "sourcePixels": [2048, 2048], "characterId": "bibi", "layer": "character", "status": "integrated", "alpha": true },
+    { "assetId": "bibi-bella.bella.poses", "file": "bella-poses.png", "sourcePixels": [2048, 2048], "characterId": "bella", "layer": "character", "status": "integrated", "alpha": true },
+    { "assetId": "bibi-bella.bibi.idle", "file": "bibi-idle.png", "sourcePixels": [512, 512], "characterId": "bibi", "layer": "loading-fallback", "status": "integrated", "alpha": true },
+    { "assetId": "bibi-bella.bella.idle", "file": "bella-idle.png", "sourcePixels": [512, 512], "characterId": "bella", "layer": "loading-fallback", "status": "integrated", "alpha": true },
+    { "assetId": "bibi-bella.leaf-cup", "file": "leaf-cup.png", "sourcePixels": [512, 342], "layer": "selected-prop", "status": "integrated", "alpha": true }
+  ],
+  "composition": {
+    "units": "React Native logical viewport units, recalculated from measured scene pane",
+    "baseline": "0.90 × scene pane height; every registered pose baseline is pixel 478 of 512",
+    "pivots": { "bibi": [0.5, 0.93359375], "bella": [0.5, 0.93359375] },
+    "protectedBounds": "Entire character frames stay within the viewport; scenery can crop. Text and all action targets live outside scenery in native controls.",
+    "scenes": ["daisy-garden", "dewdrop", "evening-path", "goodnight-promise"],
+    "presentation": "Daisy garden: broad leaf stage; dewdrop: closer garden and visible droplet/selected leaf cup; evening path: closer blue-violet view; goodnight: wider separated friends and darker resting garden."
+  },
+  "animation": {
+    "frames": "0 idle; 1–4 idle→blink; 5–8 idle→hello; 9–12 idle→cozy; 13–15 transparent unused",
+    "loops": "5.2-second subtle anchored breath, staggered 8.2-second blinks, 1.8-second one-shot expressive hello feedback. Bella floats briefly for flutter; walking is a gentle companion lean, not a gait.",
+    "reducedMotion": "No clocks; static selected hello or final cozy pose. Story progress never waits for artwork.",
+    "petWorkflowUse": "Uses generated identity-preserving authored poses, actual alpha, stable shared scale/baseline, contact review and motion preview principles. This is an in-game character packet, not a ChatGPT v2 pet. No Pets upload/activation or v2 validation is claimed.",
+    "limitations": "No authored sip, cup handling, walking gait, lip kiss or separate final wave sequence. These branches use expressive acknowledgment/cozy poses and live response text."
+  },
+  "verification": {
+    "visual": "Generated plate and original four poses inspected against supplied thumbnail/proposal; registered poses inspected on both light cream and dark indigo backgrounds. No clipping; clear eyes/blink/hello/cozy states; alpha halos checked in contact sheets.",
+    "motionPreview": "motion-preview.html provides actual encoded-atlas rest/blink/hello/cozy playback with pause/static controls. App/browser playback verification is recorded by integration owner; file existence alone does not establish motion acceptance.",
+    "native": "Skia rendering, native text/control accessibility, release offline behavior, native texture memory and frame pacing remain unverified on devices.",
+    "decodedTextureEstimateMiB": 40.67,
+    "estimateNote": "RGBA plate plus two 2048² atlases, two 512² loading stills and 512×342 prop, excluding renderer/GPU copies; actual peak not measured."
+  }
+}

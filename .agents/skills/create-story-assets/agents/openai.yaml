@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Assets"
+  short_description: "Create story assets matching the proposal samples"
+  default_prompt: "Use $create-story-assets to design characters and scene assets from the provided story, matching the embedded samples in Bedtime_Story_UX_Proposal (1).docx."

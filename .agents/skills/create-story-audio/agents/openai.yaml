@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Audio"
+  short_description: "Create story music, animal sounds, ambience, and speech"
+  default_prompt: "Use $create-story-audio to create background music, animal sounds, ambience, and narration for the provided story."

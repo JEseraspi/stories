@@ -1,0 +1,106 @@
+{
+  "compositionId": "story-map.library",
+  "version": 1,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "documentSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "reference": {
+    "documentEntry": "word/media/image2.png",
+    "extractedFile": ".artifacts/proposal-style-references/image2.png",
+    "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+    "userReference": "My Storybooks bookshelf UX image attached to the implementation request on 2026-10-25"
+  },
+  "artDirection": "Cozy richly dimensional 2.5D walnut library, floral ivy perimeter, luminous gold star lanterns and crescent moon window. Polished painted/soft-3D materials, deep indigo/teal night palette and amber light match the inspected proposal; bookshelf composition follows the user's supplied reference.",
+  "generationMode": "built-in image_gen",
+  "assets": [
+    {
+      "assetId": "story-map.library.portrait",
+      "file": "assets/story-map/story-library-portrait.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a17195-17f8-72c0-b1e0-6a339098f2c8/exec-85678c25-0af3-4f48-aa96-a322595cb393.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2256110,
+      "colorType": 2,
+      "sha256": "2e331cdae262c4374a5c9659b98dbf3d18d82845742c8caabff48a3733581ede",
+      "transparency": false,
+      "decodedRgbaBytes": 6291456,
+      "intendedLayer": "Shared static decorative full-viewport portrait library backing, behind independently flowing native book covers and shelf rows.",
+      "prompt": "Use case: illustration-story. Asset type: clean decorative library interior backdrop for the Moonlit Tales responsive native Storybooks collection screen. Direct visual references: user's My Storybooks bookshelf UX image for warm wood, star lanterns, floral ivy, arched moon window; the inspected Word proposal Name/Story Map/Settings sheet for rich polished dimensional 2.5D fairy-tale rendering, soft depth, jewel teal/indigo shadows and warm golden illumination. Generate NEW environment art, not a UI screenshot. Empty cozy magical wooden treehouse library at bedtime, carved amber walnut frame at far outer edges, a little ivy and tiny white flowers framing left and right perimeter, warm hanging gold star lantern near upper-left edge, deep-blue moonlit arched window at far upper-right with crescent moon and pine silhouettes. Open central 75 percent of the composition is low-contrast dark warm walnut backing with subtle vertical grain and layered depth, reserved for separate native book covers and shelves overlaid later. No horizontal shelf planks or horizontal shelf edges crossing the central 75 percent: shelf positions are responsive and drawn later. A few small book spines can sit at extreme outer edges only, never in central reserved area. Keep center top behind heading dark and uncluttered, no bright lighting behind title. Richly detailed perimeter and dimensional painted/soft-3D materials consistent with supplied references. Edge-to-edge art. NO characters, fox, animals, front-facing books, covers, plaques, buttons, labels, lettering, numbers, text, UI, watermarks or outer device borders. FORMAT: portrait 1024x1536. Tall cozy enclosed wood library, window in upper-right 25 percent. Bottom fades to rich dark warm wood and discreet ivy at outer bottom corners.",
+      "review": "Viewed full output against the attached bookshelf reference and inspected proposal sheet. Amber wood, floral ivy, star lights, indigo crescent window and clear dark central backing are present. Decorative small books stay at side edges. No central shelf lines, functional labels, front-facing covers or characters are baked into the backdrop.",
+      "readiness": "Retired on 2026-10-30; file removed. Historical generation prompt, measurements, and review are retained for provenance.",
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "Bundled and visually reviewed in the assembled Chrome collection; native/device behavior remains unverified."
+      }
+    },
+    {
+      "assetId": "story-map.library.wide",
+      "file": "assets/story-map/story-library-wide.png",
+      "sourceFile": "C:/Users/jeser/.codex/generated_images/01a17195-17f8-72c0-b1e0-6a339098f2c8/exec-b559b053-13f6-47d1-99b7-82d02aaf3dc4.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2255246,
+      "colorType": 2,
+      "sha256": "d3686da0f36c4bc5501a2de5a073abcaf5717ef2f32ed067f5113c160ca6d256",
+      "transparency": false,
+      "decodedRgbaBytes": 6291456,
+      "intendedLayer": "Shared static decorative full-viewport landscape library backing, behind independently flowing native book covers and shelf rows.",
+      "prompt": "Use case: illustration-story. Asset type: clean decorative library interior backdrop for the Moonlit Tales responsive native Storybooks collection screen. Direct visual references: user's My Storybooks bookshelf UX image for warm wood, star lanterns, floral ivy, arched moon window; the inspected Word proposal Name/Story Map/Settings sheet for rich polished dimensional 2.5D fairy-tale rendering, soft depth, jewel teal/indigo shadows and warm golden illumination. Generate NEW environment art, not a UI screenshot. Empty cozy magical wooden treehouse library at bedtime, carved amber walnut frame at far outer edges, a little ivy and tiny white flowers framing left and right perimeter, warm hanging gold star lantern near upper-left edge, deep-blue moonlit arched window at far upper-right with crescent moon and pine silhouettes. Open central 75 percent of the composition is low-contrast dark warm walnut backing with subtle vertical grain and layered depth, reserved for separate native book covers and shelves overlaid later. No horizontal shelf planks or horizontal shelf edges crossing the central 75 percent: shelf positions are responsive and drawn later. A few small book spines can sit at extreme outer edges only, never in central reserved area. Keep center top behind heading dark and uncluttered, no bright lighting behind title. Richly detailed perimeter and dimensional painted/soft-3D materials consistent with supplied references. Edge-to-edge art. NO characters, fox, animals, front-facing books, covers, plaques, buttons, labels, lettering, numbers, text, UI, watermarks or outer device borders. FORMAT: landscape1536x1024. Wider cozy library interior, keep window small in far upper-right quarter, lantern at far upper-left. The central broad wall area remains clear, dark and quiet.",
+      "review": "Viewed full output against the attached bookshelf reference and inspected proposal sheet. Wide uncluttered walnut backing, side bookcases, floral ivy, gold lanterns and upper-right crescent window preserve the requested library environment. The center has no fixed shelf positions or interface; decorative side spines carry only incidental ornamental marks.",
+      "readiness": "Bundled and visually reviewed in the assembled Chrome collection; native/device behavior remains unverified."
+    }
+  ],
+  "reusedLayers": [
+    {
+      "assetId": "story-map.library.fox",
+      "file": "assets/name/fox-idle-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f8692d20c864fa8ac711028601d485d64b6421d9468baaaddcfc9db2c55d400b",
+      "transparency": true,
+      "decodedRgbaBytes": 6290064,
+      "visibleAlphaBoundsPixels": [
+        38,
+        59,
+        1093,
+        1171
+      ],
+      "normalizedPawBaseline": 0.9338118022328549,
+      "placement": "Mirrored caped fox outside the horizontal book list. Wide layouts share the lower floor between a larger right-side fox and controls to its left; short windows retain a side region. Paws/contact shadows stay fixed while the upper body breathes and masked eyes blink. Heading/shelf measurement excludes controls when fitting the fox.",
+      "readiness": "Existing bundled asset reused unchanged; assembled phone and desktop placement visually reviewed."
+    },
+    {
+      "assetId": "story-map.library.star-lamp",
+      "file": "assets/home/star-lantern.png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "4bb01aa018d3e410cb7c8ef338c34c7f1b9817d887f74a8c5d8c1d68778c4482",
+      "transparency": true,
+      "decodedRgbaBytes": 6294152,
+      "normalizedLightCenter": [
+        0.5,
+        0.71
+      ],
+      "placement": "Shared landscape footers and short-window side regions omit these extra fox-side lamps; painted-lamp glows remain mapped to the landscape cover crop. The transparent prop remains reused by other scenery.",
+      "readiness": "Existing bundled sprite reused unchanged; glow uses an eight-second Reanimated cycle and native SVG halo with a static reduced-motion fallback."
+    }
+  ],
+  "placement": "Cover-scaled full-viewport environment plates. All central title text, book bindings, cover illustrations, title plaques, buttons and shelves are separate native UI. The fox and two hanging star lamps are reused transparent layers. These decorations have no semantic interaction anchors, reaction IDs, articulated character poses or audio associations. No new audio requested.",
+  "budget": "The retained landscape library plate is 2,255,246 compressed bytes and an estimated 6 MiB at RGBA decode. Portrait library scenery has been removed. Actual native image caches, decoded copies and GPU uploads remain unmeasured. Existing eleven cover images are reused unchanged.",
+  "unverified": [
+    "assembled native crop and overlap with live cards",
+    "native phones/tablets/folds and texture/cache performance",
+    "installed release-like offline run",
+    "TalkBack/VoiceOver and large-text assembly",
+    "family/design acceptance"
+  ],
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [
+      "assets/story-map/story-library-portrait.png"
+    ],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "assetId": "story-map.background",
+  "file": "assets/story-map/enchanted-atlas.png",
+  "intendedLayer": "static decorative backdrop behind native story selection controls",
+  "readiness": "Retained landscape authoring reference; superseded in the current runtime by story-library-wide.png. Portrait trail files have been removed; their historical records remain in trail-production.json.",
+  "source": {
+    "kind": "generated",
+    "tool": "built-in image_gen",
+    "originalFile": "C:/Users/jeser/.codex/generated_images/01a16944-194d-7dc3-beed-b4b12c81da64/exec-f5c22605-0539-4089-8dd9-05069490c645.png",
+    "styleReference": "Bedtime_Story_UX_Proposal (1).docx / word/media/image2.png",
+    "documentSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+    "referenceSha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31"
+  },
+  "sourcePixelDimensions": {
+    "width": 1536,
+    "height": 1024
+  },
+  "transparency": false,
+  "decodedRgbaBytes": 6291456,
+  "composition": "Cover-scaled decorative backdrop; crop-safe scenery, no protected story character or interactive anchors. All titles, controls and destination illustrations are separate.",
+  "review": "Compared visually with proposal image2 Story Map: richly layered indigo/lilac valley, teal water, gold lit path, castle and crescent moon. No baked labels or interface. Character design not applicable to this empty environment plate.",
+  "prompt": "Use case: illustration-story. Asset type: clean scenic background plate for Moonlit Tales Story Map, no user interface. Use the center Story Map panel in the supplied UX proposal sheet as the direct STYLE reference only; match its lush polished dimensional painted 2.5D fairy-tale materials, indigo/violet night sky, teal water, warm gold moonlight, exquisite miniature forest scenery and soft depth. Generate one NEW clean background landscape, wide 1536x1024: a quiet magical valley under a crescent moon, distant tiny glowing castle on the far upper right, mossy tree clusters framing edges, lilac mist, river and small waterfalls, a gently winding golden-lit footpath running across rolling meadow ledges and small bridges. The map will have native story destination artwork overlaid in a responsive grid. Therefore keep the middle 75 percent low contrast, atmospheric and relatively open meadow and haze, decorative flowers/leaves at lower edges, scenery detail mostly perimeter. No characters (story characters are separate destination illustrations). No circles, labels, title ribbons, buttons, panels, text, letters, numbers, UI, watermark, or screenshot borders. Render the art itself edge-to-edge. The whole composition should stay calm and legible beneath a subtle indigo readability scrim.",
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

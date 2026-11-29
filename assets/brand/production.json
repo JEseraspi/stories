@@ -1,0 +1,39 @@
+{
+  "compositionId": "shared.brand",
+  "version": 1,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    {
+      "archiveEntry": "word/media/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "inspectedRegion": "Left Name panel, upper Moonlit Tales logo; also guided by the user's supplied close crop"
+    }
+  ],
+  "generationMode": "built-in image_gen",
+  "units": "Source dimensions and alpha bounds are pixels. Runtime sizing uses React Native logical units and preserves the image aspect ratio.",
+  "assets": [
+    {
+      "assetId": "brand.moonlit-tales.logo",
+      "path": "assets/brand/moonlit-tales-logo.png",
+      "role": "shared decorative branding; native accessibility header and live tagline provided separately",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "alpha16Bounds": [
+        234,
+        87,
+        1344,
+        869
+      ],
+      "decodedBytes": 6291456,
+      "generationFile": "exec-053c5fad-0ef4-4f3f-a298-b7bbcd036455.png",
+      "referencePaths": [
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "prompt": "Use case: background-extraction / logo-brand. Reference image 1 is the original Moonlit Tales UI design sheet. EDIT by extracting/recreating ONLY the precise logo from the top center of its LEFT Name panel. Treat the supplied design as authoritative, not inspiration. The exact logo is the small gold two-line words Moonlit over Tales, SMALL crescent above the left-middle, restrained thin purple castle spires behind the upper-right, and tiny individual gold stars. Preserve the reference's exact letter silhouettes, lettering weight and spacing, moon-to-word size ratio, and castle-to-word size ratio. Crescent height should be only about 24 percent of the combined two-line text height, as in the source, not a huge dominant moon. Match the source's elegant slim softly painted pale-gold serif letterforms, subtle honey shading, clean smooth edges; avoid chunky extruded 3D gold, orange outlines and oversized glints. Top line exact text 'Moonlit', bottom line exact text 'Tales'. Only those two words. Omit the tagline and the bottom star/rule decoration, which will be live app UI. Extract the integrated wordmark and its crescent/castle/tiny stars onto a genuinely transparent PNG with tight but safe 5 percent padding. Only discrete logo elements have alpha; completely clear pixels surround the silhouettes and in all letter counters. No overall diffuse haze, amber mist, giant radiating glow, black background, sky, clouds, trees, lanterns, flowers, characters, framing or UI. Preserve the source lettering faithfully and simply upscale cleanly. One landscape transparent logo asset, roughly 1200 x 780, not a sheet or mockup.",
+      "readiness": "generated, locally compared with the reference, alpha reviewed on dark/cream, and integrated on Name/Home; browser sizing passed; native visual acceptance unverified",
+      "sha256": "b3c936a30c74dce9b2465035e788561368abd3a3fde2444a870dac075e178c30"
+    }
+  ]
+}

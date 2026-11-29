@@ -1,0 +1,179 @@
+{
+  "compositionId": "settings.moonlit-room",
+  "version": 1,
+  "productionDate": "2026-10-23",
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    {
+      "archiveEntry": "word/media/image2.png",
+      "extractedPath": ".artifacts/proposal-style-references/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "inspectedRegion": "Right third: Settings"
+    }
+  ],
+  "editTarget": {
+    "path": "assets/settings/moonlit-room.png",
+    "sha256": "ca076a15e5e6944a32aada9fee54146a7c92aec3d029f0cf70e72a131179c321",
+    "width": 892,
+    "height": 1762,
+    "preserved": true,
+    "retirement": {
+      "date": "2026-10-30",
+      "status": "retired; file removed from repository",
+      "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+      "historicalReadiness": "Original production measurements and prompts retained below."
+    }
+  },
+  "generationMode": "built-in image_gen; final generated image bytes copied into workspace without resampling",
+  "status": "Landscape room retained; portrait room assets retired and removed on 2026-10-30. Historical generation and browser reviews below predate the landscape conversion. Native rendering and performance remain unverified.",
+  "integration": {
+    "registry": "src/content/settingsAssets.ts",
+    "selection": "Landscape artwork at every window size. One image covers the full composition with square edges and proportional focal cropping. The former portrait width branch was removed on 2026-10-30.",
+    "browserVerification": "Historical before landscape conversion: /settings checked at 320x568, 390x844, 600x900, 844x390, 942x889, 1024x1366, 1280x900 and 2560x1080, plus larger text, scrolling, dialogs and keyboard focus.",
+    "webExport": "Historical before landscape conversion: npm run bundle:web passed and included both local variants.",
+    "sourceChecks": "npm run check with EXPO_OFFLINE=1 passed: TypeScript, lint, installed dependency validation and 324 tests. Offline dependency validation does not verify current online Expo recommendations.",
+    "unverified": [
+      "Native Android/iOS rendering",
+      "Physical device accessibility and rotation",
+      "Device texture memory and performance"
+    ]
+  },
+  "units": "Source dimensions and protected bounds use pixels. Anchors use normalized [0,1] source-image coordinates and were estimated by visual inspection; scenery is noninteractive.",
+  "artBible": {
+    "rendering": "Detailed softly shaded dimensional 2.5D storybook environment; soft feather/fabric/wood textures and layered scenic depth.",
+    "palette": "Deep indigo/teal moonlit forest, warm gold lanterns, plum/burgundy curtains and purple star-pattern cushions.",
+    "lighting": "Warm gold local lantern reflections against cool moonlit outdoors; soft edges and restrained star sparkle.",
+    "identity": "Brown/cream baby owl, large amber eyes, cream face, little gold beak, pale markings on brown wings, gold feet perched on books.",
+    "composition": "Portrait retains original tall window/curtain/near-bottom owl; wide extends room leftward with quiet wood/curtains for native settings card and owl/window on right.",
+    "borderTreatment": "No cream/gold outer frame, no edge trim, no rounded artwork corners, no blank margins."
+  },
+  "assets": [
+    {
+      "assetId": "settings.moonlit-room.compact-borderless",
+      "characterId": "owl",
+      "path": "assets/settings/moonlit-room-borderless.png",
+      "role": "portrait opaque full-bleed background including static owl",
+      "state": "static",
+      "width": 887,
+      "height": 1774,
+      "format": "PNG RGB",
+      "alpha": false,
+      "bytes": 2096880,
+      "sha256": "1766004efee16355ecfd581b1674701ba3e7901e629eeedad9b7352eb7933df1",
+      "generationFile": "exec-a8921c0d-ba24-4055-a95d-869dec110075.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: Moonlit Tales Settings full-bleed portrait background, NOT a UI mockup.\nInput image 1 is the EDIT TARGET original portrait moonlit owl room (892x1762). Input image 2 is the original Word proposal design sheet, only a supporting STYLE reference to its rightmost Settings room; never copy the sheet, its labels or UI.\nPrimary request: remove ONLY the thin gold/cream outer frame, cream margins, and rounded corners from image 1. Extend the existing illustrated room by the tiny amount required so painted artwork touches every pixel of ALL FOUR STRAIGHT rectangular edges and corners. Output ONE opaque full-bleed tall portrait image, approximately 1024x2048; portrait aspect ratio about 1:2.\nKeep the original room composition, camera, detailed rich 2.5D painted finish, plum/burgundy curtains and flowers on left, wooden window, blue/teal layered moonlit forest, warm gold lanterns, the crescent moon near upper right, tiny lit cottages, purple star-pattern quilt, book and mug. Preserve identity, expression and ENTIRE silhouette of original small brown and white fluffy owl with very large amber eyes, cream face, little gold beak, perched on book at bottom right. Preserve original owl scale, position, and original scene content. Do not zoom in. Keep existing scene as nearly pixel-identical as possible except the removed outer border and extended corners.\nConstraints: no decorative edge trim of any kind; no gold line along any canvas edge; absolutely no border, cream frame, corner radius, vignette mask or blank margin. Square artwork corners. No settings card, no controls, no text, no letters, no logo, no watermark. Do not add characters, furniture or props. One scene only.",
+      "referencePaths": [
+        "assets/settings/moonlit-room.png",
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "anchors": {
+        "owlFace": [
+          0.69,
+          0.77
+        ],
+        "owlBody": [
+          0.75,
+          0.81
+        ],
+        "moon": [
+          0.76,
+          0.08
+        ]
+      },
+      "protectedBounds": {
+        "owlFace": [
+          520,
+          1280,
+          750,
+          1450
+        ],
+        "owlWhole": [
+          515,
+          1264,
+          822,
+          1566
+        ]
+      },
+      "readiness": "Retired on 2026-10-30; file removed. Historical generation prompt, measurements, and review are retained for provenance.",
+      "decodedRgbaBytes": 6294152,
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "Generated; file opens, measured dimensions/hash/opaque RGB; all four straight edges/corners visually inspected with no frame; entire owl silhouette visible."
+      }
+    },
+    {
+      "assetId": "settings.moonlit-room.wide",
+      "characterId": "owl",
+      "path": "assets/settings/moonlit-room-wide.png",
+      "role": "landscape opaque full-bleed background including static owl",
+      "state": "static",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG RGB",
+      "alpha": false,
+      "bytes": 2410637,
+      "sha256": "8db9dfc15fb4af995baec5647583c432d0c1a26697665a6e651bf50d5da5ccd7",
+      "generationFile": "exec-7e3fd9eb-817b-4664-b521-509072bec1f3.png",
+      "prompt": "Use case: illustration-story.\nAsset type: ONE production WIDE LANDSCAPE full-bleed background plate for Moonlit Tales Settings on desktop/tablet screens.\nInput image 1 is the original portrait owl room, the content and identity reference. Input image 2 is the original Word proposal design sheet, a STYLE reference only: match rightmost Settings room's exact richly detailed dimensional 2.5D children's storybook rendering, shading, light, materials, and indigo/teal/gold/plum palette. Never copy the sheet or UI.\nPrimary request: make a genuinely larger WIDE VERSION of this SAME room, showing more of the cozy treehouse interior and broad moonlit window with surrounding foliage rather than stretching or zooming the narrow artwork. Output 3072x1728 pixels (16:9 landscape) if supported, high resolution. Entire canvas full-bleed painted artwork, straight rectangular edges, square corners. No cream frame, no gold edge trim, absolutely no rounded corners or outer border.\nComposition is essential: owl should be modest in scale, occupying about 18-21% of image width and 32% of height, perched on a few books at x76% y77%, with its complete face, head, wings, feet and books visible and enough margin under and right of the owl for wide cropping. Keep its face centered near x77% y70%. Do not enlarge owl to fill frame. The crescent moon lies upper right near x75% y16% with moonlit forest outside the large timber window. Detailed cushions with soft purple star motifs, cozy soft blanket and right-side bedside ledge sit lower right. A glowing gold standing star lantern near lower middle-right, at x60% y80%; a tiny crescent mug may remain nearby. The left 52% of the canvas is quiet shaded treehouse wall and burgundy/plum curtain area with wood details and restrained leafy/floral border, continuous with the right-side window; keep left central region relatively calm and dark because a separate native cream settings panel overlays it later. Do NOT render that panel. Extend room organically in a continuous coherent space; do not make two panels or a divider. Moon, owl and warm focal light remain on right half.\nOwl identity: same original brown/cream fluffy baby owl, round head, cream heart-shaped face, huge expressive amber eyes with dark pupils and catchlights, small gold beak, brown wings with pale feather markings, gold feet, same sweet peaceful alert expression and sitting posture. Preserve the original exquisite soft feather detailing and cinematic soft illumination. Exact same scene style, not photorealism or flat/vector art.\nConstraints: NO text of any kind including on books; NO labels, typography, titles, logo, settings card, controls, buttons, panels, UI, phone mockup, collage, contact sheet, watermark or additional characters. Do not bake borders into image. Single wide scene.",
+      "referencePaths": [
+        "assets/settings/moonlit-room.png",
+        ".artifacts/proposal-style-references/image2.png"
+      ],
+      "anchors": {
+        "owlFace": [
+          0.79,
+          0.65
+        ],
+        "owlBody": [
+          0.8,
+          0.7
+        ],
+        "moon": [
+          0.77,
+          0.16
+        ]
+      },
+      "protectedBounds": {
+        "owlFace": [
+          1220,
+          536,
+          1435,
+          685
+        ],
+        "owlWhole": [
+          1212,
+          522,
+          1468,
+          765
+        ]
+      },
+      "readiness": "Generated; file opens, measured dimensions/hash/opaque RGB; all four straight edges/corners visually inspected with no frame; whole owl modest in wide scene and books visible.",
+      "resolutionNote": "Requested 3072x1728 in prompt; built-in tool delivered 1672x941. Actual pixels are retained without artificial upscaling. This is a wider authored scene, not a 3K asset.",
+      "decodedRgbaBytes": 6293408
+    }
+  ],
+  "verification": {
+    "sourceReference": "Current DOCX SHA256 and extracted image2 SHA256 match existing reference manifest. Python extraction helper could not launch; existing byte-preserving reference extraction was reused.",
+    "visualReview": "Both output images opened and compared with original room and rightmost Word Settings sample. Owl character, crescent moon, cool outdoors/warm indoors palette and detailed materials remain consistent; interpreted wide composition is not a pixel reproduction. No text, UI, outer gold line, cream margin, rounded corners or clipped owl observed.",
+    "technical": "System.Drawing read both as Format24bppRgb; source dimensions, compressed sizes and SHA256 measured. Original room hash unchanged.",
+    "decodedTextureCost": "Approximately12MiB combined as RGBA textures before renderer overhead if both variants are resident. Real GPU texture memory remains unmeasured.",
+    "unverified": [
+      "Android/iOS rendered crop and scaling",
+      "Native GPU texture memory and performance",
+      "Physical-device rendering and accessibility",
+      "Final native/settings card assembled composition; root integration owns browser review"
+    ]
+  },
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [
+      "assets/settings/moonlit-room.png",
+      "assets/settings/moonlit-room-borderless.png"
+    ],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

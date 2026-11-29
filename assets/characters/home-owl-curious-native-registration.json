@@ -1,0 +1,22 @@
+{
+  "inputPath": "assets/characters/home-owl-curious.png",
+  "outputPath": "assets/characters/home-owl-curious-native.png",
+  "width": 1024,
+  "height": 1024,
+  "cellSize": 256,
+  "columns": 4,
+  "rows": 4,
+  "frames": 13,
+  "unusedTransparentCells": 3,
+  "decodedRgbaBytes": 4194304,
+  "interpolation": "linear premultiplied RGBA, four steps between each authored pose",
+  "sourceSha256": "c6b2757074a6bf6e0eef2fa5ec5432f6c6b6def43e4a510b4b1936c5f518a309",
+  "encodedSha256": "9f1a6cdca3b68afd4e2443ce08dbc0f42324544abe7a9bf32d22fd5c5847359f",
+  "checks": {
+    "opaqueOverlapPreserved": true,
+    "checkedOpaquePixels": 106,
+    "alphaWithinSourceBounds": true,
+    "checkedAlphaPixels": 851968
+  },
+  "note": "Select one baked frame at full opacity; no native source-over image crossfade."
+}

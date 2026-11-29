@@ -1,0 +1,267 @@
+{
+  "compositionId": "name.treehouse",
+  "version": 1,
+  "sourceDocument": "Bedtime_Story_UX_Proposal (1).docx",
+  "sourceSha256": "e1ef07d81fbfa6f0145ab5cf7a720015e695dfb88a2b8f0408aac331fbd81af1",
+  "referenceEntries": [
+    {
+      "archiveEntry": "word/media/image2.png",
+      "sha256": "60ec12090776eefffaebddd2c33f32493dfdb6a5cf3fd09ef688fd0b44927a31",
+      "inspectedRegion": "Left third: Name entry"
+    },
+    {
+      "archiveEntry": "word/media/image1.png",
+      "sha256": "339475f1e747f65c69c9caa6207dd960c565fd3618ffa6318e8258ae2fa060bf",
+      "inspectedRegion": "Existing Home character art continuity through shipped sprite sources"
+    }
+  ],
+  "generationMode": "built-in image_gen",
+  "status": "Generated; files, dimensions, hashes, real alpha and local style/alpha visual review passed; integration owned by Name page implementation; native acceptance unverified",
+  "units": "Composition coordinates use source plate pixels. Pivots are normalized source-image coordinates. Measured alpha bounds are inclusive source-image pixels at alpha >=16.",
+  "assets": [
+    {
+      "assetId": "name.treehouse.compact",
+      "path": "assets/name/treehouse-compact.png",
+      "role": "compact background clean plate",
+      "width": 1024,
+      "height": 1536,
+      "alpha": false,
+      "sha256": "f212cf33fa693e9a05b5ae134c3d85eb65ce2f5a459445e7a0f633dedceeb480",
+      "prompt": "Use case: illustration-story. Generate ONE production scenic BACKGROUND CLEAN PLATE for Moonlit Tales NAME ENTRY. Reference image 1 is the original Word proposal design sheet; match specifically the NAME screen in the LEFT THIRD for style, materials, lighting, depth, and treehouse composition. Reference image 2 is the shipped Home valley scene to preserve world continuity. Do NOT copy any text, logo, buttons, labels, fox, owl, or UI. Opaque full-bleed PORTRAIT canvas, target 1024x1536. View from a cozy treehouse threshold looking into a richly painted deep indigo/teal moonlit valley with tiny glowing forest cottages, distant golden fairytale castle, a slender crescent moon, layered clouds, a stone bridge and luminous waterfalls in the middle distance. Arched natural wooden doorway frames the top with beautiful leaves and small pale flowers; thick wooden trunk/jamb at left and right, warm golden light, a broad wooden plank threshold/deck across the lower 35 percent. Open doorway feeling, exactly like proposal Name setting. IMPORTANT LAYER REQUIREMENTS: There is NO DOOR LEAF anywhere: leave the left vertical wooden door jamb visible from about x8percent y20percent down to y75percent for a separately animated wooden door overlay. There are NO hanging star lanterns or their suspension chains: these are independent transparent assets; retain a couple of small standing gold lanterns near the RIGHT edge only. There is NO FOX and no trace/shadow of one. Leave lower-left deck from x10 to46percent y48to73percent free of props for separate fox. Keep bottom central 55percent wide and from y68to95percent relatively quiet warm brown wood with dark soft shading for a native name form; no illustrated form panel. Sky at upper middle relatively clear for live title. Keep fine painted detail at edges, dimensional materials, soft moonlit edges, lush leaf/flower density, warm gold lantern reflections, richly shaded 2.5D storybook finish matching the supplied Name sample. No flat cartoon, no vector, no photo. No letterforms or any lettering, no panels, no border around canvas, no UI, no additional characters. This is ONE scenic clean plate, not a sheet or mockup.",
+      "referencePaths": [
+        ".artifacts/proposal-style-references/image2.png",
+        "assets/home/moonlit-valley-motion.png"
+      ],
+      "generationFile": "exec-86da389c-839b-4b66-83e0-4e499397d8d3.png",
+      "readiness": "Retired on 2026-10-30; file removed. Historical generation prompt, measurements, and review are retained for provenance.",
+      "retirement": {
+        "date": "2026-10-30",
+        "status": "retired; file removed from repository",
+        "reason": "User requested landscape-only UI and removal of portrait screen assets.",
+        "historicalReadiness": "generated and locally inspected"
+      }
+    },
+    {
+      "assetId": "name.treehouse.wide",
+      "path": "assets/name/treehouse-wide.png",
+      "role": "wide background clean plate",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "fa3b2bceed8c4fa881b79f832161e30db5224f34f7a6fbe3dd7223a792534bba",
+      "prompt": "Use case: illustration-story. Create ONE full-bleed LANDSCAPE environment clean plate for Moonlit Tales Name entry, target 1536x1024. Reference 1 is actual original Word proposal; match the NAME setting on LEFT THIRD in its exact 2.5D rendering, wood, flowers, indigo/teal/gold palette, dimensional detail and soft moonlit lighting. Reference 2 is the just-created compact production plate: same treehouse threshold and world, same golden softly-lit planks, flowers, carved warm timber framing, distant fairytale castle, slender crescent moon, glowing tree cottages, waterfall and bridge valley. Extend/recompose for a wide app screen. Important wide layout: ALL MAIN SCENIC INTEREST and the open arched doorway looking at valley are in the LEFT 62percent. Treehouse arched timber jamb at x6percent, arched overhead branch and leaves x0to63percent; castle near x44percent y30percent; crescent moon near x26percent y15percent. Broad threshold wood planks along bottom with a clear fox staging area x8to33percent y60to95percent. RIGHT 38percent is quiet shaded warm treehouse timber wall/deck with restrained flower/leaf edge details, soft darker brown lighting and NO window, scenery, lantern, or prominent object in middle-right: this will sit behind a large separate native cream form. Right control field should be visually calm. Create a continuous coherent scene, not two panels or a divider. Leave left doorway OPEN with visible left jamb from y20to90percent, and NO DOOR LEAF anywhere because it is independently animated. There is NO FOX or owl, no character shadow. NO hanging star lanterns or chains, they are separate overlays. Keep two standing warm gold lanterns near lower-left scene edge, not form area. No logo, lettering, labels, controls, panels, UI, frame around canvas, no collage/contact sheet. Maintain exquisitely painted environment detail and dimensional materials of original reference, not flat art.",
+      "referencePaths": [
+        ".artifacts/proposal-style-references/image2.png",
+        "assets/name/treehouse-compact.png"
+      ],
+      "generationFile": "exec-342958d5-517e-496b-8bf6-44aae8b8a8e6.png",
+      "readiness": "generated and locally inspected"
+    },
+    {
+      "assetId": "name.door",
+      "path": "assets/name/treehouse-door.png",
+      "reactionId": "name.door.arrival",
+      "role": "independent hinged door leaf",
+      "width": 887,
+      "height": 1774,
+      "alpha": true,
+      "alpha16Bounds": [
+        106,
+        40,
+        777,
+        1728
+      ],
+      "hingeAxisSourceX": 124,
+      "pivot": [
+        0.13979706877113868,
+        0.5
+      ],
+      "sha256": "05ce4f5c38f0659b69555b2201d931650d6fe7c70512b147376e2b819df1f1f9",
+      "prompt": "Use case: illustration-story. Asset type: ONE isolated front-facing wooden DOOR LEAF for a gentle hinged door-open animation in Moonlit Tales Name entry. Input reference 1 original proposal is style reference: match the welcoming arched wooden door shown at LEFT EDGE of Name panel in LEFT THIRD. Input reference 2 is the production treehouse background, match its warm carved wood colors/material grain/golden lighting exactly. Generate the SINGLE DOOR only on actual transparent alpha background, portrait canvas target about512x1024, NOT a scene or mockup. Door is a narrow tall vertical plank leaf with a gently rounded arched top, warm honey-golden-brown detailed natural wood grain and subtle beveled border, small tasteful dark iron hinges along LEFT vertical edge at about34percent and74percent, a small dark iron pull ring toward RIGHT edge at about58percent, and a small golden crescent moon ornament in upper-middle like the Name sample. Straight-on front view, vertically aligned, no perspective foreshortening so we can animate a hinge projection in code. Door leaf spans x8to92percent and y4to96percent; left hinge pivot is x8percent, y50percent; bottom edge horizontal. Keep the hardware fully inside silhouette with transparent padding around entire door. Delicate warm glow only at edges, no cast floor shadow. Render EXACT richly textured dimensional 2.5D wood finish of reference, detailed but not harsh. No doorway frame, no walls, no scenery, no floor, no extra leaves/flowers, no characters, no lettering, no UI, no duplicate door, no contact sheet, no background. Genuine alpha transparency.",
+      "referencePaths": [
+        ".artifacts/proposal-style-references/image2.png",
+        "assets/name/treehouse-compact.png"
+      ],
+      "generationFile": "exec-809c3435-f384-4093-b295-12e617436004.png",
+      "readiness": "generated; measured alpha and reviewed over cream and dark blue"
+    }
+  ],
+  "reusedAssets": [
+    {
+      "assetId": "home.fox.idle",
+      "characterId": "fox",
+      "path": "assets/home/fox-idle.png",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "role": "breathing idle, fixed grounded baseline"
+    },
+    {
+      "assetId": "home.fox.blink",
+      "characterId": "fox",
+      "path": "assets/home/fox-blink.png",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "role": "closed-eye source, eye clipping retains body registration"
+    },
+    {
+      "assetId": "home.fox.greeting",
+      "characterId": "fox",
+      "reactionId": "name.fox.welcome",
+      "path": "assets/home/fox-greeting.png",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.92
+      ],
+      "role": "authored raised forepaw greeting pose; not continuous articulated waving"
+    },
+    {
+      "assetId": "home.star-lantern",
+      "path": "assets/home/star-lantern.png",
+      "width": 887,
+      "height": 1774,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0
+      ],
+      "role": "separate hanging star lantern"
+    },
+    {
+      "assetId": "home.cloud",
+      "path": "assets/home/cloud-drift.png",
+      "width": 2172,
+      "height": 724,
+      "alpha": true,
+      "role": "optional soft sky overlay"
+    }
+  ],
+  "presentations": [
+    {
+      "variant": "compact",
+      "status": "retired on 2026-10-30; source artwork and runtime anchors removed, historical production coordinates only",
+      "designWidth": 1024,
+      "designHeight": 1536,
+      "doorImageRect": {
+        "x": 60,
+        "y": 300,
+        "width": 355,
+        "height": 710
+      },
+      "doorHingePoint": {
+        "x": 109.62795941375423,
+        "y": 655
+      },
+      "protectedBounds": {
+        "fox": {
+          "x": 110,
+          "y": 840,
+          "width": 430,
+          "height": 360
+        },
+        "form": {
+          "x": 96,
+          "y": 1070,
+          "width": 832,
+          "height": 420
+        }
+      },
+      "crop": "Left-biased cover transform preserves hinged jamb; rightmost castle/flowers are crop-safe."
+    },
+    {
+      "variant": "wide",
+      "designWidth": 1536,
+      "designHeight": 1024,
+      "doorImageRect": {
+        "x": 58,
+        "y": 160,
+        "width": 306,
+        "height": 612
+      },
+      "doorHingePoint": {
+        "x": 100.77790304396844,
+        "y": 466
+      },
+      "protectedBounds": {
+        "fox": {
+          "x": 120,
+          "y": 560,
+          "width": 450,
+          "height": 380
+        },
+        "form": {
+          "x": 1010,
+          "y": 120,
+          "width": 470,
+          "height": 800
+        }
+      },
+      "crop": "Main scene left; quiet timber wall on right supports native form."
+    }
+  ],
+  "frameOrder": [
+    "home.fox.idle",
+    "home.fox.greeting",
+    "home.fox.idle"
+  ],
+  "runtimeDecodedMiBEstimate": {
+    "oneBackground": 6,
+    "door": 6.002571105957031,
+    "threeFoxSources": 17.996017456054688,
+    "lantern": 6.002571105957031,
+    "cloud": 5.99871826171875,
+    "totalIfAllReusedOverlaysLoaded": 41.9998779296875,
+    "note": "Estimate RGBA bytes only, excludes GPU overhead, duplicates and transient background replacement; actual consumers determine the loaded set."
+  },
+  "audioHandoff": {
+    "producedClips": [],
+    "status": "No audio requested or produced.",
+    "possibleCueIds": [
+      "name.door.open",
+      "name.fox.welcome",
+      "name.prompt",
+      "name.start"
+    ],
+    "note": "These are authoring cue suggestions, not registered runtime files or narration coverage; audio skill/coordinator owns any future authored local clips."
+  },
+  "verification": {
+    "fileAndDimensionChecks": true,
+    "sha256Checks": true,
+    "doorAlphaCheck": {
+      "zeroAlphaPixels": 486413,
+      "partialAlphaPixels": 1086988,
+      "totalPixels": 1573538
+    },
+    "visualReview": "Opened original Name sample and new files; reviewed a representative layered composition and door alpha over cream/dark blue in hidden local Chrome. Evidence .artifacts/name-assets-review.png. No image pixels edited after generation.",
+    "unverified": [
+      "actual native rendering",
+      "motion quality on devices",
+      "frame pacing",
+      "measured texture memory",
+      "keyboard/accessibility fit",
+      "family calmness/pacing acceptance",
+      "audio"
+    ],
+    "reviewedOn": "2026-10-21"
+  },
+  "landscapePolicy": {
+    "date": "2026-10-30",
+    "supportedOrientation": "landscape",
+    "removedFiles": [
+      "assets/name/treehouse-compact.png"
+    ],
+    "note": "Historical production prompts and references are preserved verbatim; retired files are no longer bundled or present. Earlier verification predates this conversion; native cold launch, rotation and visual acceptance remain unverified."
+  }
+}

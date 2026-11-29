@@ -1,0 +1,475 @@
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, BackHandler, Modal, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+
+import { bibiBellaCopy } from '@/content/locales/en/bibiBella';
+import { bibiBellaStory } from '@/content/stories/bibiBella';
+import type { StoryCheckpoint } from '@/game/storyTypes';
+import { BibiBellaScene } from '@/scenes/BibiBellaScene';
+import { ButtonSurface } from '@/ui/buttons/ButtonSurface';
+import { typography } from '@/ui/typography';
+import { MapPressable } from '@/ui/story-map/MapPressable';
+
+import { MoonlitSeal, StorybookCorners, StorybookRule, StorybookSpine } from './StorybookDecor';
+
+type Props = {
+  checkpoint: StoryCheckpoint | null; busy: boolean; loading: boolean; error: string | null;
+  active: boolean; largerText: boolean; gentleMotion: boolean; nickname?: string;
+  onChoose: (id: string, revision: number) => void; onNext: (revision: number) => void;
+  onPause: () => Promise<boolean>; onResume: () => void; onLeave: () => void;
+  onSettings: () => void; onRetry: () => void; onRestart: () => void;
+  onListen?: () => void; onShowChoices?: () => void; speaking?: boolean;
+  spokenChoices?: boolean; onPreviewChoice?: (choiceId: string) => void; narrationError?: boolean;
+  narrationMuted?: boolean; readTogether?: boolean; narrationFinished?: boolean; narrationReady?: boolean;
+};
+
+function SmallIcon({ name, color = '#573c34', size = 25 }: { name: string; color?: string; size?: number }) {
+  return <Svg accessible={false} width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    {name === 'pause' ? <Path d="M8 5V19M16 5V19" strokeWidth={4} />
+      : name === 'sound' ? <><Path d="M4 9H8L13 5V19L8 15H4Z" /><Path d="M17 8Q22 12 17 16M16 11Q18 12 16 13" /></>
+      : name === 'next' ? <Path d="M4 12H20M14 6L20 12L14 18" />
+      : name === 'moon' ? <Path d="M19 15A8 8 0 0 1 9 5A8 8 0 1 0 19 15Z" />
+      : name === 'book' ? <><Path d="M12 6Q7 2 2 5V19Q7 16 12 20Q17 16 22 19V5Q17 2 12 6ZM12 6V20" /><Path d="M5 8L9 9M15 9L19 8" /></>
+      : <Path d="M14 5L7 12L14 19M8 12H21" />}
+  </Svg>;
+}
+
+/** Static paint stays outside the native text and interaction tree. */
+function StorybookPaint({ paper = false }: { paper?: boolean }) {
+  return <View pointerEvents="none" accessible={false} accessibilityElementsHidden
+    importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
+    <Svg width="100%" height="100%" accessible={false} focusable={false}>
+      <Defs><LinearGradient id={paper ? 'story-paper' : 'story-shade'} x1="0%" y1="0%" x2={paper ? '100%' : '0%'} y2="100%">
+        {(paper ? [
+          { offset: 0, color: '#ead8b0', opacity: 1 }, { offset: .16, color: '#fff7e5', opacity: 1 },
+          { offset: .68, color: '#fff9ed', opacity: 1 }, { offset: 1, color: '#efddb6', opacity: 1 },
+        ] : [
+          { offset: 0, color: '#0b1839', opacity: .82 }, { offset: .34, color: '#102042', opacity: 0 },
+          { offset: .8, color: '#102042', opacity: 0 }, { offset: 1, color: '#091729', opacity: .6 },
+        ]).map(stop => <Stop key={stop.offset} offset={stop.offset} stopColor={stop.color} stopOpacity={stop.opacity} />)}
+      </LinearGradient></Defs>
+      <Rect width="100%" height="100%" fill={`url(#${paper ? 'story-paper' : 'story-shade'})`} />
+    </Svg>
+  </View>;
+}
+
+/** Large picture cues accompany short, native labels. No scenic precision tap is required. */
+function ChoicePicture({ index, sceneId }: { index: number; sceneId: string }) {
+  const color = index === 0 ? '#9b6518' : '#376f8f';
+  return <View style={[styles.choicePicture, { backgroundColor: index === 0 ? '#fff0be' : '#e2f3f9' }]}>
+    <Svg accessible={false} width={38} height={38} viewBox="0 0 40 40" fill="none" stroke={color}
+      strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      {sceneId === 'dewdrop' ? index === 0
+        ? <Path d="M20 5C17 12 10 18 10 25A10 10 0 0 0 30 25C30 18 23 12 20 5ZM15 25Q15 29 19 30" fill="#a8dceb" />
+        : <><Path d="M6 29Q6 7 33 8Q34 32 6 29Z" fill="#b7d59a" /><Path d="M9 27L28 13M16 20L16 13M23 17L29 19" /></>
+        : sceneId === 'goodnight-promise' && index === 1
+          ? <Path d="M20 32L7 20C-2 9 13 2 20 13C27 2 42 9 33 20Z" fill="#edb3a7" />
+          : sceneId === 'evening-path' && index === 0
+            ? <><Path d="M16 32Q12 23 20 19Q29 16 27 8" strokeWidth={5} /><Circle cx={13} cy={12} r={3} fill="#f6d775" /></>
+            : sceneId === 'evening-path' && index === 1
+              ? <><Path d="M20 20C2-3 1 28 19 22C4 39 24 36 20 20C37-3 39 28 21 22C36 39 16 36 20 20Z" fill="#a6d3eb" /><Path d="M20 16V28" /></>
+              : index === 1
+                ? <><Path d="M7 24Q15 16 24 22M11 31Q19 23 32 29M9 14Q16 7 27 12" /><Circle cx={30} cy={10} r={3} fill="#f1d77b" /></>
+                : <><Path d="M12 24V15Q12 12 15 14L18 20V8Q18 4 21 8V19L24 7Q27 4 28 9L26 21L30 14Q33 12 33 16L31 29Q29 36 21 35Q15 34 11 29L6 23Q5 19 9 21Z" fill="#f3cf83" /></>}
+    </Svg>
+  </View>;
+}
+
+export function StoryPlayScreen({ checkpoint, busy, loading, error, active, largerText, gentleMotion,
+  nickname, onChoose, onNext, onPause, onResume, onLeave, onSettings, onRetry, onRestart,
+  onListen, onShowChoices, speaking = false, spokenChoices = false, onPreviewChoice, narrationError = false,
+  narrationMuted = false, readTogether = false, narrationFinished = true, narrationReady = true }: Props) {
+  const { width, height, fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const [resting, setResting] = useState(false);
+  const [restartConfirm, setRestartConfirm] = useState(false);
+  const [choicePreview, setChoicePreview] = useState<{ context: string; id: string | null }>({ context: '', id: null });
+  const [screenReader, setScreenReader] = useState(false);
+  const [stageSize, setStageSize] = useState<{ width: number; height: number } | null>(null);
+  const readingScroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const sceneIndex = Math.max(0, bibiBellaStory.scenes.findIndex(scene => scene.id === checkpoint?.sceneId));
+  const scene = bibiBellaStory.scenes[sceneIndex]!;
+  const copy = bibiBellaCopy as Readonly<Record<string, string>>;
+  const paused = checkpoint?.paused ?? false;
+  const feedback = checkpoint?.phase === 'feedback';
+  const complete = checkpoint?.phase === 'complete';
+  const overlay = paused || resting || restartConfirm;
+  const usableWidth = Math.max(0, width - insets.left - insets.right);
+  const usableHeight = Math.max(0, height - insets.top - insets.bottom);
+  const short = usableHeight < 470;
+  const wideDialog = usableWidth >= 640;
+  const dialogTextScale = largerText ? 1.16 : 1;
+  const dialogLinkWidth = 120 * Math.max(1, fontScale) * dialogTextScale;
+  const compactToolbar = usableWidth < 740 || fontScale > 1.6;
+  const bookInset = short ? 8 : usableWidth >= 900 ? 20 : 12;
+  const spreadWidth = Math.max(1, usableWidth - bookInset * 2 - 2);
+  const panelWidth = Math.min(spreadWidth, 520, Math.max(Math.min(300, spreadWidth * .6), spreadWidth * (short ? .48 : .4)));
+  const simpleChoices = panelWidth < 280 || fontScale > 1.3;
+  const stageWidth = Math.max(1, spreadWidth - panelWidth);
+  const stageHeight = Math.max(1, usableHeight - (short ? 66 : 88) - bookInset - 8);
+  const captionInReading = short || largerText || fontScale > 1.2;
+  const textSize = largerText ? 25 : short ? 19 : 22;
+  const revision = `${width}:${height}:${fontScale}:${largerText}:${insets.left}:${insets.right}:${insets.top}:${insets.bottom}:${checkpoint?.revision}:${overlay}`;
+  const disabled = busy || !active || overlay || loading || !!error;
+  const listenLabel = speaking ? 'Stop reading' : narrationMuted ? 'Turn sound on'
+    : readTogether || !narrationFinished || narrationError ? 'Read to me' : 'Replay narration';
+  const listenText = speaking ? 'Stop' : narrationMuted ? 'Sound on'
+    : readTogether || !narrationFinished || narrationError ? 'Read to me' : 'Replay';
+  const previewContext = `${checkpoint?.runId}:${scene.id}:${checkpoint?.phase}:${paused}`;
+  const previewedChoiceId = choicePreview.context === previewContext ? choicePreview.id : null;
+  if (choicePreview.context !== previewContext) setChoicePreview({ context: previewContext, id: null });
+  const choiceHelp = spokenChoices && !screenReader && !!onPreviewChoice;
+  const handleBack = useCallback(() => {
+    if (busy || !active) return;
+    if (resting) onLeave();
+    else if (restartConfirm) setRestartConfirm(false);
+    else if (paused) onResume();
+    else void onPause();
+  }, [active, busy, resting, restartConfirm, paused, onLeave, onResume, onPause]);
+  useEffect(() => {
+    let mounted = true;
+    void AccessibilityInfo.isScreenReaderEnabled().then(enabled => { if (mounted) setScreenReader(enabled); })
+      .catch(() => { if (mounted) setScreenReader(true); });
+    const subscription = AccessibilityInfo.addEventListener('screenReaderChanged', setScreenReader);
+    return () => { mounted = false; subscription.remove(); };
+  }, []);
+  useEffect(() => {
+    readingScroll.current?.scrollTo({ y: 0, animated: false });
+  }, [scene.id, feedback, complete]);
+  useEffect(() => {
+    if (!active) return;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      handleBack();
+      return true;
+    });
+    return () => back.remove();
+  }, [active, handleBack]);
+
+  const button = (label: string, action: () => void, icon?: string, secondary = false, dialogAction = false) =>
+    <MapPressable label={label} layoutRevision={revision} disabled={busy || !active}
+      onPress={action} style={[styles.action, secondary && styles.secondary,
+        dialogAction && styles.modalAction, simpleChoices && !dialogAction && styles.simpleAction]}>
+      <ButtonSurface tone={secondary ? 'teal' : 'gold'} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
+      <Text accessible={false} style={[styles.actionLabel, secondary && styles.secondaryLabel,
+        dialogAction && { fontSize: 20 * dialogTextScale, lineHeight: 29 * dialogTextScale }]}>{label}</Text>
+      {icon && (!simpleChoices || dialogAction) && <SmallIcon name={icon} color={secondary ? '#fff3d4' : '#55351e'} />}
+    </MapPressable>;
+  const dialogButton = (label: string, action: () => void, icon?: string, secondary = false) =>
+    button(label, action, icon, secondary, true);
+
+  return <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom,
+    paddingLeft: insets.left, paddingRight: insets.right }]}>
+    <View style={styles.playSurface} accessibilityElementsHidden={overlay}
+      importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} aria-hidden={overlay}>
+      <View testID="story-play-toolbar" style={[styles.topBar, { minHeight: short ? 66 : 88 },
+        compactToolbar && styles.compactToolbar]}>
+        <MapPressable label="Pause story" layoutRevision={revision} onPress={onPause} disabled={disabled || complete}
+          style={[styles.toolbarButton, !compactToolbar && styles.pauseButton]}>
+          <SmallIcon name="pause" color="#ffdf9c" size={20} />
+          {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>Pause</Text>}
+        </MapPressable>
+        {!compactToolbar && <View style={styles.heading}>
+          <Text style={styles.bookTitle}>Bibi & Bella</Text>
+          <Text style={styles.bookSubtitle}>A Goodnight Promise</Text>
+        </View>}
+        <View accessible accessibilityLabel={`Part ${sceneIndex + 1} of 4`}
+          style={[styles.progress, compactToolbar && styles.compactProgress]}>
+          {compactToolbar ? <Text accessible={false} style={styles.compactProgressText}>{sceneIndex + 1} / 4</Text>
+            : [0, 1, 2, 3].map(index => <View key={index} style={styles.progressStep}>
+              {index > 0 && <View style={[styles.progressThread, index <= sceneIndex && styles.progressThreadReached]} />}
+              <View style={[styles.progressBead, index <= sceneIndex && styles.progressReached,
+                index === sceneIndex && styles.progressCurrent]}>
+                <Text accessible={false} style={[styles.progressNumber, index <= sceneIndex && styles.progressNumberReached]}>
+                  {index < sceneIndex ? '✦' : index + 1}</Text>
+              </View>
+            </View>)}
+        </View>
+        {onListen && <MapPressable label={listenLabel}
+          layoutRevision={revision} onPress={onListen} disabled={disabled || !narrationReady}
+          style={[styles.toolbarButton, !compactToolbar && styles.narrationButton]}>
+          <SmallIcon name={speaking ? 'pause' : 'sound'} color="#ffdf9c" size={21} />
+          {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>{listenText}</Text>}
+        </MapPressable>}
+      </View>
+      <View style={[styles.storyBody, { paddingHorizontal: bookInset, paddingBottom: bookInset }]}>
+      <View style={styles.bookSpread}>
+        <View style={styles.stage} testID="story-play-stage" onLayout={event => {
+          const { width: measuredWidth, height: measuredHeight } = event.nativeEvent.layout;
+          if (measuredWidth >= 0 && measuredHeight >= 0) setStageSize(current =>
+            current?.width === measuredWidth && current.height === measuredHeight ? current
+              : { width: measuredWidth, height: measuredHeight });
+        }}>
+          <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
+            narrating={speaking}
+            reactionKey={`${checkpoint?.runId ?? 'loading'}:${scene.id}:${scene.choiceSlotId}`}
+            {...(checkpoint?.choices[`${scene.id}:${scene.choiceSlotId}`]
+              ? { selectedChoiceId: checkpoint.choices[`${scene.id}:${scene.choiceSlotId}`] } : {})}
+            active={active && !overlay} gentleMotion={gentleMotion}
+            width={stageSize?.width ?? stageWidth} height={stageSize?.height ?? stageHeight} />
+          <StorybookPaint />
+          <View pointerEvents="none" style={styles.stageFrame}><StorybookCorners color="#f4d18a" inset={0} /></View>
+          {!captionInReading && <View pointerEvents="none" accessible={false} accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants" style={styles.sceneCaption}>
+            <View style={styles.sceneEyebrow}><View style={styles.captionLine} />
+              <Text style={styles.sceneNumber}>OUR LITTLE ADVENTURE</Text><View style={styles.captionLine} /></View>
+            <Text style={styles.sceneTitle}>{copy[scene.titleKey]}</Text>
+            <Text accessible={false} style={styles.captionStar}>✧</Text>
+          </View>}
+        </View>
+        <View style={[styles.readingPanel, { width: panelWidth }]}>
+          <StorybookPaint paper />
+          <StorybookSpine />
+          <View pointerEvents="none" style={styles.pageFrame} />
+          {!short && <StorybookCorners inset={10} size={44} />}
+          <ScrollView ref={readingScroll} testID="story-play-reading"
+            style={[styles.readingScroll, { marginVertical: short ? 12 : 22 }]} bounces={false}
+            contentContainerStyle={[styles.readingContent, { paddingHorizontal: short ? 22 : 36,
+              paddingTop: short ? 12 : 16, paddingBottom: short ? 12 : 16 }]}>
+            {loading || !checkpoint ? <View style={styles.message}>
+              <Text accessibilityRole="header" style={styles.panelTitle}>{error ? 'A little pause' : 'Opening our story…'}</Text>
+              <Text style={styles.helper}>{error ?? 'Bibi and Bella will be here in a moment.'}</Text>
+              {error && button('Try again', onRetry)}
+              {error && button('Storybooks', onLeave, 'back', true)}
+            </View> : <>
+              <View style={styles.readingHeader}>
+                <View style={styles.chapterBadge}><SmallIcon name={complete ? 'moon' : 'book'} color="#956c2b" size={18} /></View>
+                <Text style={styles.partLabel}>{complete ? 'SWEET DREAMS' : `CHAPTER ${['ONE', 'TWO', 'THREE', 'FOUR'][sceneIndex]}`}</Text>
+                <View style={styles.headerRule} />
+              </View>
+              {!complete && <Text accessibilityRole="header" style={[styles.chapterTitle,
+                short && !largerText && fontScale <= 1.2 && { fontSize: 25, lineHeight: 33 }]}>{copy[scene.titleKey]}</Text>}
+              {!speaking && onListen && (narrationMuted || readTogether || narrationError) && <View style={styles.narrationCard}>
+                <Text accessibilityLiveRegion="polite" style={styles.helper}>
+                  {narrationMuted ? 'Story sound is off. Let’s turn it on to listen.'
+                    : narrationError ? 'Let’s try the storyteller again. You can still read together.'
+                      : 'Would you like to hear the story?'}</Text>
+                <MapPressable label="Read this page aloud" layoutRevision={revision}
+                  onPress={onListen} disabled={disabled || !narrationReady} style={styles.action}>
+                  <ButtonSurface style={[StyleSheet.absoluteFill, styles.actionPaint]} />
+                  <SmallIcon name="sound" /><Text accessible={false} style={styles.actionLabel}>
+                    {narrationMuted ? 'Turn sound on' : 'Read to me'}</Text>
+                </MapPressable>
+              </View>}
+              {complete ? <>
+                <Text accessibilityRole="header" style={[styles.panelTitle, styles.endingTitle]}>Goodnight, friends.</Text>
+                <Text style={[styles.storyText, { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
+                  {copy[bibiBellaStory.endingTextKey]}</Text>
+                <View style={[styles.endingSeal, short && styles.shortEndingSeal]}>
+                  <MoonlitSeal />
+                  <Text style={styles.endingText}>{nickname ? `Sweet dreams, ${nickname}.` : 'Sweet dreams, little friend.'}</Text>
+                  <View style={styles.endingRule}><StorybookRule /></View>
+                </View>
+                {button('Goodnight', () => { void onPause().then(saved => { if (saved) setResting(true); }); }, 'moon')}
+                {button('Storybooks', onLeave, 'back', true)}
+                <MapPressable label="Read story again" layoutRevision={revision} disabled={busy}
+                  onPress={() => { void onPause().then(saved => { if (saved) setRestartConfirm(true); }); }} style={styles.textButton}>
+                  <Text accessible={false} style={styles.textButtonLabel}>Read again</Text></MapPressable>
+              </> : <>
+                <Text accessibilityLiveRegion="polite" style={[styles.storyText,
+                  { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
+                  {feedback && checkpoint.responseTextKey ? copy[checkpoint.responseTextKey] : copy[scene.textKey]}</Text>
+                <View style={styles.divider}><StorybookRule /></View>
+                {feedback ? <>
+                  <Text style={styles.helper}>{sceneIndex === 3 ? 'Our friends are ready to rest.' : 'What a lovely choice.'}</Text>
+                  <MapPressable label={sceneIndex === 3 ? 'Finish story' : 'Next page'} layoutRevision={revision}
+                    onPress={() => onNext(checkpoint.revision)} disabled={disabled} style={styles.action}>
+                    <ButtonSurface style={[StyleSheet.absoluteFill, styles.actionPaint]} />
+                    <Text accessible={false} style={styles.actionLabel}>{sceneIndex === 3 ? 'Sleep tight' : 'Next page'}</Text>
+                    <SmallIcon name={sceneIndex === 3 ? 'moon' : 'next'} />
+                  </MapPressable>
+                </> : speaking && !previewedChoiceId && onShowChoices ? <>
+                  <Text style={styles.helper}>Listen with Bibi and Bella, or pick a choice.</Text>
+                  {button('Show choices', onShowChoices)}
+                </> : <>
+                  <Text accessibilityRole="header" style={[styles.prompt, { fontSize: largerText ? 23 : 20 }]}>{copy[scene.promptKey]}</Text>
+                  <Text style={styles.choiceHint}>{choiceHelp ? 'Tap to listen. Tap again to choose.' : 'Tap one. Every choice is kind.'}</Text>
+                  <View style={styles.choices}>{scene.choices.map((choice, index) =>
+                    <MapPressable key={choice.id} label={copy[choice.labelKey] ?? choice.id}
+                      hint="Choose this part of the story" layoutRevision={revision} disabled={disabled}
+                      selected={previewedChoiceId === choice.id}
+                      onPress={() => {
+                        if (choiceHelp && previewedChoiceId !== choice.id) {
+                          setChoicePreview({ context: previewContext, id: choice.id }); onPreviewChoice?.(choice.id);
+                        } else onChoose(choice.id, checkpoint.revision);
+                      }}
+                      style={[styles.choice, index === 1 && styles.blueChoice,
+                        simpleChoices && styles.simpleChoice,
+                        previewedChoiceId === choice.id && styles.previewedChoice]}>
+                      {!simpleChoices && <ChoicePicture index={index} sceneId={scene.id} />}
+                      <View style={styles.choiceWords}>
+                        <Text accessible={false} style={[styles.choiceLabel, { fontSize: largerText ? 22 : 19 }]}>{copy[choice.labelKey]}</Text>
+                        {previewedChoiceId === choice.id && <Text accessible={false} style={styles.confirmHint}>Tap again to choose</Text>}
+                      </View>
+                      {!simpleChoices && <View style={styles.choiceArrow}><SmallIcon name="next" size={18} /></View>}
+                    </MapPressable>)}</View>
+                </>}
+              </>}
+              {busy && <Text accessibilityLiveRegion="polite" style={styles.saveNote}>Keeping your place…</Text>}
+              {error && <View accessibilityRole="alert" style={styles.error}>
+                <Text style={styles.helper}>We could not keep your place. Please try again.</Text>
+                {button('Try again', onRetry)}
+              </View>}
+              <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+                style={styles.pageFolio}>
+                <View style={styles.folioLine} /><Text style={styles.folioText}>{complete ? 'The end' : `— ${sceneIndex + 1} —`}</Text>
+                <View style={styles.folioLine} />
+              </View>
+            </>}
+          </ScrollView>
+        </View>
+      </View>
+      </View>
+    </View>
+    <Modal testID="story-pause-modal" visible={active && overlay} transparent animationType="none" statusBarTranslucent
+      supportedOrientations={['landscape-left', 'landscape-right']}
+      onRequestClose={handleBack}>
+      <View style={[styles.modalBackdrop, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12,
+        paddingLeft: insets.left + 20, paddingRight: insets.right + 20 }]}
+        accessibilityViewIsModal>
+        <ScrollView testID="story-pause-scroll" style={styles.modalViewport}
+          contentContainerStyle={styles.modalScroll} bounces={false}>
+          <View testID="story-pause-card" onAccessibilityEscape={handleBack}
+            style={[styles.modalCard, wideDialog && styles.wideModalCard, short && styles.shortModalCard]}>
+            <View testID="story-pause-copy" style={[styles.modalCopy, wideDialog && styles.wideModalCopy]}>
+              <Text accessible={false} style={styles.modalMoon}>{resting ? '☾' : restartConfirm ? '✿' : '☁'}</Text>
+              <Text accessibilityRole="header" style={[styles.modalTitle,
+                { fontSize: 27 * dialogTextScale, lineHeight: 38 * dialogTextScale }]}>{resting ? 'Goodnight, little friend.'
+                : restartConfirm ? 'Begin again?' : 'A little rest'}</Text>
+              <Text style={[styles.modalText, { fontSize: 16 * dialogTextScale, lineHeight: 25 * dialogTextScale }]}>
+                {resting ? 'Your place is safe. Rest your eyes.'
+                  : restartConfirm ? 'Your finished-story star will stay.' : 'Bibi and Bella will wait for you.'}</Text>
+            </View>
+            <View testID="story-pause-actions" style={[styles.modalActions, wideDialog && styles.wideModalActions]}>
+              {error && <View accessibilityRole="alert" style={styles.error}>
+                <Text style={[styles.helper, { fontSize: 17 * dialogTextScale, lineHeight: 27 * dialogTextScale }]}>
+                  We could not keep your place yet. Please try again.</Text>
+                {dialogButton('Try again', onRetry)}
+              </View>}
+              {resting ? dialogButton('Back to storybooks', onLeave, 'back')
+                : restartConfirm ? <>{dialogButton('Start again', () => { setRestartConfirm(false); onRestart(); })}
+                  {dialogButton('Keep my place', () => setRestartConfirm(false), undefined, true)}</>
+                  : <>{dialogButton('Keep playing', onResume, 'next')}
+                    <View style={styles.pauseLinks}>
+                      <View style={[styles.pauseLink, { flexBasis: dialogLinkWidth }]}>
+                        {dialogButton('Storybooks', onLeave, undefined, true)}</View>
+                      <View style={[styles.pauseLink, { flexBasis: dialogLinkWidth }]}>
+                        {dialogButton('Settings', onSettings, undefined, true)}</View>
+                    </View>
+                    <MapPressable label="Say goodnight" layoutRevision={revision} disabled={busy || !active}
+                      onPress={() => setResting(true)} style={[styles.textButton, styles.modalTextButton]}>
+                      <Text accessible={false} style={[styles.textButtonLabel,
+                        { fontSize: 17 * dialogTextScale, lineHeight: 26 * dialogTextScale }]}>Say goodnight</Text>
+                    </MapPressable></>}
+            </View>
+          </View>
+        </ScrollView>
+      </View>
+    </Modal>
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#101d32' }, playSurface: { flex: 1 },
+  topBar: { flexDirection: 'row', alignItems: 'center', gap: 20, paddingHorizontal: 24,
+    paddingVertical: 5, backgroundColor: '#101d32' },
+  compactToolbar: { gap: 8, paddingHorizontal: 8 },
+  toolbarButton: { borderWidth: 1, borderColor: '#8d7954', backgroundColor: '#1d3047',
+    alignItems: 'center', justifyContent: 'center', borderRadius: 28 },
+  pauseButton: { flexDirection: 'row', gap: 8, paddingHorizontal: 16 },
+  narrationButton: { minWidth: 128, maxWidth: 172, flexDirection: 'row', gap: 8, paddingHorizontal: 16 },
+  narrationButtonText: { ...typography.label, color: '#f9e9c9', fontSize: 14, lineHeight: 20, flexShrink: 1, textAlign: 'center' },
+  narrationCard: { padding: 14, backgroundColor: '#f1e3c6', borderWidth: 1, borderColor: '#d6bc83', borderRadius: 18, marginBottom: 16 },
+  heading: { flex: 1, minWidth: 0 }, bookTitle: { ...typography.brand, color: '#ffe3a4', fontSize: 27 },
+  bookSubtitle: { ...typography.body, color: '#d3c6ad', fontSize: 12, letterSpacing: .7, marginTop: 2 },
+  progress: { flexDirection: 'row', alignItems: 'center', padding: 4, paddingHorizontal: 8 },
+  compactProgress: { flex: 1, justifyContent: 'center', padding: 4 },
+  compactProgressText: { ...typography.label, color: '#fff0ca', fontSize: 15 },
+  progressStep: { flexDirection: 'row', alignItems: 'center' },
+  progressThread: { width: 17, height: 1, backgroundColor: '#615d59' },
+  progressThreadReached: { backgroundColor: '#d4ad61' },
+  progressBead: { width: 27, height: 27, alignItems: 'center', justifyContent: 'center',
+    borderRadius: 14, backgroundColor: '#1a2c44', borderWidth: 1, borderColor: '#7f7b72' },
+  progressReached: { backgroundColor: '#e9c273', borderColor: '#f6d995' },
+  progressCurrent: { borderWidth: 2, borderColor: '#fff2cb', shadowColor: '#ffd98c', shadowOpacity: .35, shadowRadius: 7,
+    shadowOffset: { width: 0, height: 0 } },
+  progressNumber: { ...typography.label, color: '#d6cbb9', fontSize: 12, lineHeight: 18 },
+  progressNumberReached: { color: '#4d371b' },
+  storyBody: { flex: 1, minHeight: 0, paddingTop: 4 },
+  bookSpread: { flex: 1, flexDirection: 'row', minHeight: 0, borderWidth: 1, borderColor: '#b99b63',
+    borderRadius: 22, overflow: 'hidden', backgroundColor: '#fff7e6' },
+  stage: { flex: 1, minWidth: 0, overflow: 'hidden' },
+  stageFrame: { position: 'absolute', left: 10, top: 10, right: 10, bottom: 10,
+    borderWidth: 1, borderColor: '#ead29970', borderRadius: 13 },
+  sceneCaption: { position: 'absolute', left: 36, right: 36, top: 36, alignItems: 'center' },
+  sceneEyebrow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  captionLine: { width: 25, height: 1, backgroundColor: '#e9d091aa' },
+  sceneNumber: { ...typography.label, fontSize: 10, letterSpacing: 2.1, color: '#ffe7ad', textShadowColor: '#0c1830', textShadowRadius: 6 },
+  sceneTitle: { ...typography.brand, color: '#fff2d1', fontSize: 38, lineHeight: 49,
+    marginTop: 9, textAlign: 'center', textShadowColor: '#0c1830', textShadowRadius: 9, textShadowOffset: { width: 0, height: 2 } },
+  captionStar: { color: '#ffe7ad', fontSize: 23, marginTop: 4 },
+  readingPanel: { backgroundColor: '#fff7e6', borderLeftWidth: 1, borderColor: '#b69459', overflow: 'hidden' },
+  pageFrame: { position: 'absolute', left: 12, top: 12, right: 12, bottom: 12,
+    borderWidth: 1, borderColor: '#c6a36180', borderRadius: 12 },
+  readingScroll: { flex: 1 }, readingContent: { flexGrow: 1, paddingBottom: 28 },
+  readingHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 18 },
+  chapterBadge: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: '#c6a367', borderRadius: 15, backgroundColor: '#f5e6c6' },
+  headerRule: { height: 1, flex: 1, backgroundColor: '#cfb57e' },
+  partLabel: { ...typography.label, fontSize: 10, letterSpacing: 2, color: '#806137', flexShrink: 1 },
+  chapterTitle: { ...typography.brand, color: '#553b30', fontSize: 31, lineHeight: 41, marginBottom: 16 },
+  panelTitle: { ...typography.brand, fontSize: 32, lineHeight: 44, color: '#553b30', marginBottom: 16 },
+  storyText: { ...typography.body, color: '#574236' },
+  divider: { marginVertical: 21 },
+  prompt: { ...typography.heading, color: '#513d32', lineHeight: 30 },
+  choiceHint: { ...typography.body, fontSize: 13, lineHeight: 22, color: '#796245', marginTop: 3, marginBottom: 14 },
+  choices: { gap: 14 }, choice: { backgroundColor: '#fffaf0', borderColor: '#caaa68', borderRadius: 18,
+    flexDirection: 'row', alignItems: 'center', gap: 11, padding: 10, minHeight: 82,
+    shadowColor: '#795b30', shadowOpacity: .1, shadowOffset: { width: 0, height: 3 }, shadowRadius: 5 },
+  blueChoice: { backgroundColor: '#f0f6f5', borderColor: '#8eafae' },
+  simpleChoice: { paddingHorizontal: 12, gap: 0, minHeight: 64 },
+  previewedChoice: { borderColor: '#97712d', backgroundColor: '#fff0bd', borderWidth: 3 },
+  choicePicture: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: '#b9985640' },
+  choiceWords: { flex: 1 }, choiceLabel: { ...typography.label, color: '#513d32', lineHeight: 29 },
+  choiceArrow: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center' },
+  confirmHint: { ...typography.body, color: '#715529', fontSize: 13, lineHeight: 22 },
+  action: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
+    paddingHorizontal: 18, paddingVertical: 13, borderRadius: 30, backgroundColor: '#f6cf74',
+    borderColor: '#b88b36', minHeight: 62, marginTop: 14 },
+  actionPaint: { borderRadius: 28, elevation: 0, shadowOpacity: 0 },
+  simpleAction: { paddingHorizontal: 12 },
+  actionLabel: { ...typography.label, fontSize: 20, lineHeight: 29, color: '#55351e', textAlign: 'center', flexShrink: 1 },
+  secondary: { backgroundColor: '#125758', borderColor: '#8f9b79' }, secondaryLabel: { color: '#fff3d4' },
+  helper: { ...typography.body, fontSize: 17, lineHeight: 27, color: '#715843' },
+  textButton: { paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
+  textButtonLabel: { ...typography.label, fontSize: 17, lineHeight: 26, color: '#775731', textDecorationLine: 'underline' },
+  message: { paddingVertical: 24, gap: 8 }, saveNote: { ...typography.body, fontSize: 13, color: '#715843', marginTop: 12 },
+  error: { borderTopWidth: 1, borderColor: '#bd9781', marginTop: 18, paddingTop: 16 },
+  endingTitle: { fontSize: 35, lineHeight: 46 },
+  endingSeal: { alignItems: 'center', paddingTop: 14, paddingBottom: 2, marginTop: 8 },
+  shortEndingSeal: { paddingTop: 4, marginTop: 0 },
+  endingText: { ...typography.body, color: '#72522e', fontSize: 17, lineHeight: 27, textAlign: 'center', marginTop: 2 },
+  endingRule: { width: '72%', marginTop: 16 },
+  pageFolio: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 13, marginTop: 'auto', paddingTop: 25 },
+  folioLine: { width: 28, height: 1, backgroundColor: '#c5a86e' },
+  folioText: { ...typography.body, color: '#846b44', fontSize: 13, lineHeight: 21, fontStyle: 'italic' },
+  modalBackdrop: { flex: 1, backgroundColor: '#0a1b29e8', paddingHorizontal: 20 },
+  modalViewport: { flex: 1, minHeight: 0 },
+  modalScroll: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
+  modalCard: { width: '100%', maxWidth: 470, flexShrink: 0, padding: 24, gap: 20,
+    borderRadius: 30, backgroundColor: '#fff6e2', borderWidth: 2, borderColor: '#bfa36a' },
+  wideModalCard: { maxWidth: 760, flexDirection: 'row', alignItems: 'center', gap: 28 },
+  shortModalCard: { padding: 18, gap: 20 },
+  modalCopy: { minWidth: 0 }, wideModalCopy: { flex: 1 },
+  modalActions: { alignSelf: 'stretch', gap: 12, minWidth: 0 },
+  wideModalActions: { flex: 1.15, alignSelf: 'center' },
+  modalAction: { marginTop: 0, paddingHorizontal: 12 },
+  pauseLink: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  modalTextButton: { marginTop: 0 },
+  modalMoon: { fontSize: 36, lineHeight: 44, textAlign: 'center', color: '#a57836', marginBottom: 4 },
+  modalTitle: { ...typography.heading, color: '#513b31', fontSize: 27, lineHeight: 38, textAlign: 'center' },
+  modalText: { ...typography.body, color: '#715843', fontSize: 16, lineHeight: 25, textAlign: 'center', marginVertical: 8 },
+  pauseLinks: { gap: 12, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+});
