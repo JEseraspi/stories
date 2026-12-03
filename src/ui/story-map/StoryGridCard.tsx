@@ -9,6 +9,7 @@ import type { StoryMapEntry } from '@/game/storyCatalog';
 import type { getStoryLibraryGridLayout } from '@/layout/storyLibraryGrid';
 import { StoryBookArtwork } from '@/scenes/StoryBookArtwork';
 import { InkControlIcon } from '@/ui/art/InkControlIcon';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
@@ -56,6 +57,7 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
       label={`${copy.title}. ${story.availability === 'playable' ? 'Ready to play' : storyMapCopy.previewLabel}`} selected={selected} keyboardFocusOnly
       layoutRevision={revision} disabled={disabled} onPress={() => onSelect(story.storyId)}
       style={[styles.target, compact && styles.compactTarget]}>
+      <PaperArtwork />
       {layout.actionsAboveCovers && actionCue}
       <StoryBookArtwork inkArt storyId={story.storyId} source={storyMapAssets[story.assetId]} title={copy.shortTitle}
         width={compact ? Math.min(layout.cardWidth - 12, layout.artworkHeight * 1.3) : layout.bookWidth} height={layout.actionsAboveCovers ? 54 : layout.artworkHeight} labelScale={scale} binding={binding}
@@ -80,7 +82,7 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
 }
 
 const styles = StyleSheet.create({
-  target: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 16, paddingVertical: 5, borderWidth: 1.5, borderColor: inkPaint.border, backgroundColor: inkPaint.paper },
+  target: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 16, paddingVertical: 5, borderWidth: 1.5, borderColor: 'transparent' },
   compactTarget: { paddingVertical: 2 },
   topAction: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 4, paddingHorizontal: 9, paddingVertical: 3, marginHorizontal: 4, marginBottom: 4,

@@ -18,12 +18,12 @@ export function SettingsPressable({ focusStyle, style, onFocus, onBlur, ...props
     style={state => [typeof style === 'function' ? style(state) : style, focused && focusStyle]} />;
 }
 
-export function SettingsButton({ label, onPress, children, selected = false, disabled = false, inkArt = false, largerText = false }: {
-  label: string; onPress: () => void; children?: ReactNode; selected?: boolean; disabled?: boolean; inkArt?: boolean; largerText?: boolean;
+export function SettingsButton({ label, onPress, children, selected = false, disabled = false, inkArt = false, largerText = false, compact = false }: {
+  label: string; onPress: () => void; children?: ReactNode; selected?: boolean; disabled?: boolean; inkArt?: boolean; largerText?: boolean; compact?: boolean;
 }) {
   return <SettingsPressable accessibilityRole="button" accessibilityLabel={label} focusStyle={inkArt ? styles.inkFocus : styles.focus}
     accessibilityState={{ selected, disabled }} disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [styles.button, inkArt && styles.inkButton, selected && (inkArt ? styles.inkSelected : styles.selected),
+    style={({ pressed }) => [styles.button, inkArt && styles.inkButton, compact && styles.compactButton, selected && (inkArt ? styles.inkSelected : styles.selected),
       pressed && (inkArt ? styles.inkPressed : styles.pressed), disabled && styles.disabled]}>
     {children ?? <Text style={[styles.buttonText, inkArt && styles.inkText, largerText && { fontSize: 17 * largerTextMultiplier }]}>{label}</Text>}
   </SettingsPressable>;
@@ -75,13 +75,14 @@ const styles = StyleSheet.create({
   selected: { borderColor: '#a56b28', backgroundColor: '#ffe0a0', borderWidth: 2 },
   pressed: { backgroundColor: '#f9dba8' }, focus: { outlineColor: '#774218', outlineWidth: 3, outlineOffset: 3 },
   inkButton: { backgroundColor: inkPaint.light, borderColor: inkPaint.border },
+  compactButton: { minHeight: 44, paddingVertical: 8 },
   inkSelected: { backgroundColor: inkPaint.selected, borderColor: inkPaint.focus, borderWidth: 2 },
   inkPressed: { backgroundColor: inkPaint.tint },
   inkText: { color: inkPaint.pencil },
   inkFocus: { outlineColor: inkPaint.focus, outlineWidth: 3, outlineOffset: 2 },
   disabled: { opacity: 0.55 },
   buttonText: { ...typography.label, fontSize: 17, color: '#663a25', textAlign: 'center' },
-  inkToggle: { minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4,
+  inkToggle: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4,
     borderBottomWidth: 1, borderColor: '#c9b9c4' },
   track: { width: 42, height: 24, borderRadius: 12, padding: 2, borderWidth: 1, alignItems: 'flex-start',
     borderColor: inkPaint.accent, backgroundColor: inkPaint.trackOff },

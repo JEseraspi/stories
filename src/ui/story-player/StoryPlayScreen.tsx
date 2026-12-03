@@ -10,6 +10,7 @@ import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { BibiBellaScene } from '@/scenes/BibiBellaScene';
 import { InkSprig } from '@/ui/art/InkSprig';
 import { InkPlate, storyPlates } from '@/ui/art/InkPlate';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { ButtonSurface } from '@/ui/buttons/ButtonSurface';
 import { typography } from '@/ui/typography';
@@ -188,7 +189,8 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
     <MapPressable label={label} layoutRevision={revision} disabled={busy || !active}
       onPress={action} inkFocus={inkArt} style={[styles.action, secondary && styles.secondary,
         inkArt && (secondary ? inkStyles.secondary : inkStyles.action),
-        dialogAction && styles.modalAction, simpleChoices && !dialogAction && styles.simpleAction,
+        dialogAction && styles.modalAction, dialogAction && dockActions && inkStyles.compactDialogButton,
+        simpleChoices && !dialogAction && styles.simpleAction,
         dockActions && !dialogAction && inkStyles.dockAction]}>
       <ButtonSurface tone={secondary ? 'teal' : 'gold'} flat={inkArt ? (secondary ? 'paper' : 'ink') : undefined} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
       <Text accessible={false} style={[styles.actionLabel, secondary && styles.secondaryLabel,
@@ -223,8 +225,10 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
     paddingLeft: insets.left, paddingRight: insets.right }]}>
     <View style={styles.playSurface} accessibilityElementsHidden={overlay}
       importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} aria-hidden={overlay}>
+      {inkArt && <PaperArtwork variant="grain" />}
       <View testID="story-play-toolbar" style={[styles.topBar, { minHeight: short && inkArt ? 54 : short ? 66 : 88 },
         compactToolbar && styles.compactToolbar, inkArt && inkStyles.toolbar]}>
+        {inkArt && <PaperArtwork variant="strip" />}
         <MapPressable label="Pause story" layoutRevision={revision} onPress={onPause} disabled={disabled || complete}
           style={[styles.toolbarButton, inkArt && inkStyles.toolbarButton, !compactToolbar && styles.pauseButton]}>
           <SmallIcon name="pause" color={inkArt ? inkPaint.light : "#ffdf9c"} size={20} />
@@ -295,10 +299,11 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             <Text accessible={false} style={styles.captionStar}>✧</Text>
           </View>}
         </View>
-        <View style={[styles.readingPanel, { width: panelWidth }, inkArt && inkStyles.paperPanel]}>
+        <View style={[styles.readingPanel, { width: panelWidth }, inkArt && inkStyles.readingPaper]}>
+          {inkArt && <PaperArtwork style={inkStyles.readingArtwork} />}
           {!inkArt && <StorybookPaint paper />}
           {!inkArt && <StorybookSpine />}
-          <View pointerEvents="none" style={[styles.pageFrame, inkArt && inkStyles.pageFrame]} />
+          {!inkArt && <View pointerEvents="none" style={styles.pageFrame} />}
           {!short && !inkArt && <StorybookCorners inset={10} size={44} />}
           <ScrollView ref={readingScroll} testID="story-play-reading"
             style={[styles.readingScroll, { marginVertical: compactDecision ? 4 : short ? 12 : 22 }]} bounces={false}
@@ -352,8 +357,11 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                   <Text style={styles.helper}>Listen with Bibi and Bella, or pick a choice.</Text>
                   {!hasDock && showChoices}
                 </> : <>
-                  <Text accessibilityRole="header" style={[styles.prompt, inkArt && inkStyles.pencil, compactDecision && inkStyles.compactPrompt,
-                    { fontSize: largerText ? 23 : compactDecision ? 18 : 20 }]}>{copy[scene.promptKey]}</Text>
+                  <View style={inkArt && inkStyles.promptSheet}>
+                    {inkArt && <PaperArtwork variant="strip" style={inkStyles.promptArtwork} />}
+                    <Text accessibilityRole="header" style={[styles.prompt, inkArt && inkStyles.pencil, compactDecision && inkStyles.compactPrompt,
+                      { fontSize: largerText ? 23 : compactDecision ? 18 : 20 }]}>{copy[scene.promptKey]}</Text>
+                  </View>
                   {!compactDecision && choiceHelp && <Text style={[styles.choiceHint, inkArt && inkStyles.quiet]}>Tap to listen. Tap again to choose.</Text>}
                   <View style={[styles.choices, compactDecision && inkStyles.compactChoices]}>{scene.choices.map((choice, index) =>
                     <MapPressable key={choice.id} label={copy[choice.labelKey] ?? choice.id}
@@ -367,6 +375,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                       inkFocus={inkArt} style={[styles.choice, !inkArt && index === 1 && styles.blueChoice, inkArt && inkStyles.choice,
                         simpleChoices && styles.simpleChoice, inkArt && simpleChoices && inkStyles.compactChoice,
                         previewedChoiceId === choice.id && (inkArt ? inkStyles.previewedChoice : styles.previewedChoice)]}>
+                      {inkArt && previewedChoiceId !== choice.id && <PaperArtwork variant="grain" style={inkStyles.choiceArtwork} />}
                       {(inkArt || !simpleChoices) && <ChoicePicture index={index} sceneId={scene.id}
                         inkArt={inkArt} compact={simpleChoices} />}
                       <View style={styles.choiceWords}>
@@ -407,7 +416,8 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
         <ScrollView testID="story-pause-scroll" style={styles.modalViewport}
           contentContainerStyle={styles.modalScroll} bounces={false}>
           <View testID="story-pause-card" onAccessibilityEscape={handleBack}
-            style={[styles.modalCard, inkArt && inkStyles.paperPanel, wideDialog && styles.wideModalCard, short && styles.shortModalCard]}>
+            style={[styles.modalCard, inkArt && inkStyles.paperPanel, wideDialog && styles.wideModalCard, short && styles.shortModalCard, dockActions && inkStyles.compactDialog]}>
+            {inkArt && <PaperArtwork />}
             <View testID="story-pause-copy" style={[styles.modalCopy, wideDialog && styles.wideModalCopy]}>
               <Text accessible={false} style={[styles.modalMoon, inkArt && inkStyles.pencil]}>{resting ? '☾' : restartConfirm ? '✿' : '☁'}</Text>
               <Text accessibilityRole="header" style={[styles.modalTitle, inkArt && inkStyles.pencil,
@@ -417,7 +427,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                 {resting ? 'Your place is safe. Rest your eyes.'
                   : restartConfirm ? 'Your finished-story star will stay.' : 'Bibi and Bella will wait for you.'}</Text>
             </View>
-            <View testID="story-pause-actions" style={[styles.modalActions, wideDialog && styles.wideModalActions]}>
+            <View testID="story-pause-actions" style={[styles.modalActions, wideDialog && styles.wideModalActions, dockActions && inkStyles.compactDialogActions]}>
               {error && <View accessibilityRole="alert" style={styles.error}>
                 <Text style={[styles.helper, { fontSize: 17 * dialogTextScale, lineHeight: 27 * dialogTextScale }]}>
                   We could not keep your place yet. Please try again.</Text>
@@ -427,14 +437,14 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                 : restartConfirm ? <>{dialogButton('Start again', () => { setRestartConfirm(false); onRestart(); })}
                   {dialogButton('Keep my place', () => setRestartConfirm(false), undefined, true)}</>
                   : <>{dialogButton('Keep playing', onResume, 'next')}
-                    <View style={styles.pauseLinks}>
+                    <View style={[styles.pauseLinks, dockActions && inkStyles.compactDialogActions]}>
                       <View style={[styles.pauseLink, { flexBasis: dialogLinkWidth }]}>
                         {dialogButton('Storybooks', onLeave, undefined, true)}</View>
                       <View style={[styles.pauseLink, { flexBasis: dialogLinkWidth }]}>
                         {dialogButton('Settings', onSettings, undefined, true)}</View>
                     </View>
                     <MapPressable label="Say goodnight" layoutRevision={revision} disabled={busy || !active}
-                      onPress={() => setResting(true)} style={[styles.textButton, styles.modalTextButton]}>
+                      onPress={() => setResting(true)} style={[styles.textButton, styles.modalTextButton, dockActions && inkStyles.compactDialogTextButton]}>
                       <Text accessible={false} style={[styles.textButtonLabel,
                         { fontSize: 17 * dialogTextScale, lineHeight: 26 * dialogTextScale }]}>Say goodnight</Text>
                     </MapPressable></>}
@@ -552,7 +562,7 @@ const styles = StyleSheet.create({
 
 const inkStyles = StyleSheet.create({
   shell: { backgroundColor: inkPaint.paper },
-  toolbar: { backgroundColor: inkPaint.paper, paddingVertical: 2 },
+  toolbar: { backgroundColor: 'transparent', paddingVertical: 2 },
   bookTitle: { ...typography.heading, color: inkPaint.indigo },
   chapterTitle: { ...typography.heading, color: inkPaint.pencil },
   chapterSummary: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -565,6 +575,10 @@ const inkStyles = StyleSheet.create({
   compactEndTitle: { fontSize: 23, lineHeight: 31 },
   confirmation: { position: 'absolute', bottom: 10, left: 10, flexDirection: 'row', alignItems: 'center',
     gap: 6, padding: 4, paddingRight: 10, backgroundColor: inkPaint.indigo, borderRadius: 24 },
+  compactDialog: { paddingVertical: 12 },
+  compactDialogActions: { gap: 8 },
+  compactDialogButton: { minHeight: 46, paddingVertical: 6 },
+  compactDialogTextButton: { minHeight: 44 },
   dock: { flexDirection: 'row', gap: 6, paddingHorizontal: 8, paddingBottom: 4, alignItems: 'stretch' },
   dockAction: { flex: 1, minHeight: 46, marginTop: 0, paddingHorizontal: 5, paddingVertical: 3 },
   toolbarButton: { minHeight: 46, minWidth: 48, backgroundColor: inkPaint.indigo, borderColor: inkPaint.border },
@@ -577,12 +591,16 @@ const inkStyles = StyleSheet.create({
   bead: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.border, shadowOpacity: 0 },
   beadReached: { backgroundColor: inkPaint.selected, borderColor: inkPaint.light },
   badge: { backgroundColor: inkPaint.tint, borderColor: inkPaint.border },
-  bookSpread: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
-  paperPanel: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
+  bookSpread: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.border },
+  paperPanel: { backgroundColor: 'transparent', borderColor: 'transparent' },
+  readingPaper: { backgroundColor: 'transparent', borderColor: 'transparent' },
+  readingArtwork: { top: -3, right: -5, bottom: -4, left: -4 },
   stageFrame: { borderColor: '#ede2d766' },
-  pageFrame: { borderColor: '#76668e55' },
   panel: { backgroundColor: inkPaint.tint, borderColor: inkPaint.border },
   choice: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, shadowOpacity: 0 },
+  choiceArtwork: { borderRadius: 15 },
+  promptSheet: { alignSelf: 'stretch' },
+  promptArtwork: { left: -6, right: -6, bottom: 4 },
   compactPrompt: { lineHeight: 25, marginBottom: 6 },
   compactChoices: { gap: 6 },
   compactStory: { marginTop: 12 },

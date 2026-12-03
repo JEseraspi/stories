@@ -2,6 +2,7 @@ import { type ReactNode, useId, useState } from 'react';
 import { type LayoutChangeEvent, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 
 export const buttonMaterials = {
@@ -31,13 +32,14 @@ export function ButtonSurface({ tone = 'gold', children, underlay, style, onLayo
     ? configuredRadius : parseFloat(configuredRadius) * shortSide / 100));
 
   const flatPaint = flat ? { backgroundColor: flat === 'ink' ? inkPaint.indigo : inkPaint.paper,
-    borderColor: inkPaint.border, borderWidth: 1.5, shadowOpacity: 0, shadowRadius: 0, elevation: 0 } : undefined;
+    borderColor: inkPaint.border, borderWidth: 1.5, shadowOpacity: 0, shadowRadius: 0, elevation: 0, overflow: 'hidden' as const } : undefined;
   return <View pointerEvents="none" style={[styles.surface, { backgroundColor: paint.fill }, style, flatPaint]}
     onLayout={event => {
       const { width, height } = event.nativeEvent.layout;
       setSize(current => current.width === width && current.height === height ? current : { width, height });
       onLayout?.(event);
     }}>
+    {flat && <PaperArtwork variant={flat === 'ink' ? 'pencil' : 'grain'} />}
     {!flat && underlay}
     {!flat && size.width > 0 && (
       <Svg {...(materialTestID ? { testID: materialTestID } : {})} width={size.width} height={size.height}

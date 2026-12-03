@@ -178,6 +178,11 @@ test('the Ink settings expose the current preferences and update them directly',
     nickname: 'Mia', onSaveNickname: jest.fn(async () => true),
   };
   const view = await render(<SettingsScreen {...props} />);
+  const scrollPaper = within(screen.getByTestId('settings-card')).getByTestId('paper-artwork-scroll',
+    { includeHiddenElements: true });
+  expect(scrollPaper).toBeOnTheScreen();
+  expect(scrollPaper.parent).toHaveProp('pointerEvents', 'none');
+  expect(scrollPaper.parent).toHaveProp('accessibilityElementsHidden', true);
   const sound = () => screen.getByRole('switch', { name: 'Sound' });
   expect(sound()).toBeChecked();
   await fireEvent.press(sound());

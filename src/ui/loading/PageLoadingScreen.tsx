@@ -3,6 +3,7 @@ import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from '
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLoadingProgress } from '@/scenes/useLoadingProgress';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { InkSprig } from '@/ui/art/InkSprig';
 import { typography } from '@/ui/typography';
@@ -45,6 +46,7 @@ export function PageLoadingScreen({ message = 'Getting your story ready', gentle
         paddingLeft: insets.left + padding, paddingRight: insets.right + padding,
       }]}>
         <View testID="loading-copy" style={[styles.panel, { width: panelWidth, gap: short ? 8 : 18 }]}>
+          <PaperArtwork />
           <Text accessibilityRole="header" style={[styles.title, !systemText && typography.heading,
             { fontSize: short ? 27 : 38 }]}>Moonlit Tales</Text>
           <InkSprig />
@@ -67,8 +69,7 @@ const styles = StyleSheet.create({
   scenery: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   scroll: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', alignItems: 'flex-end' },
-  panel: { alignItems: 'center', padding: 14, borderRadius: 22, borderWidth: 1.5,
-    borderColor: inkPaint.border, backgroundColor: inkPaint.paper },
+  panel: { alignItems: 'center', padding: 17 },
   title: { color: inkPaint.pencil, textAlign: 'center' },
   copy: { alignItems: 'center', width: '100%' },
   headline: { color: inkPaint.pencil, textAlign: 'center' },

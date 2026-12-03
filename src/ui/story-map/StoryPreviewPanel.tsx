@@ -6,6 +6,7 @@ import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
 import { storyMapAssets } from '@/content/storyMapAssets';
 import type { StoryMapEntry } from '@/game/storyCatalog';
 import { InkControlIcon } from '@/ui/art/InkControlIcon';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
@@ -77,6 +78,7 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
   </MapPressable>;
 
   return <View testID="story-map-preview" style={[styles.panel, { width, height }]} onAccessibilityEscape={onClose}>
+    <PaperArtwork />
     <View testID="story-map-preview-viewport" style={[styles.viewport, {
       top: topInset, bottom: bottomInset, left: horizontalInset, right: horizontalInset,
     }]}>
@@ -150,8 +152,7 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
 }
 
 const styles = StyleSheet.create({
-  panel: { flexShrink: 0, backgroundColor: inkPaint.paper, borderWidth: 2, borderColor: inkPaint.border, borderRadius: 24, shadowOpacity: 0,
-    shadowOffset: { width: 0, height: 10 } },
+  panel: { flexShrink: 0, borderWidth: 2, borderColor: 'transparent' },
   viewport: { position: 'absolute', overflow: 'hidden' },
   scroll: { flex: 1, minWidth: 0, minHeight: 0 },
   content: { flexGrow: 1 },

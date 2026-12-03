@@ -14,6 +14,7 @@ import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
 import { InkSprig } from '@/ui/art/InkSprig';
 import { InkPlate } from '@/ui/art/InkPlate';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
 import { HomeButton } from '@/ui/home/HomeButton';
@@ -170,6 +171,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
             paddingBottom: insets.bottom + (compactInk ? 8 : musicControl ? 64 : 24),
           }]}>
             <View style={[styles.form, inkArt && styles.inkForm]} onLayout={event => setFormRect(event.nativeEvent.layout)}>
+              {inkArt && <PaperArtwork />}
               <Text accessibilityRole="header" style={[inkArt ? styles.inkHeading : styles.heading, inkArt && !compactInk && styles.inkWideHeading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{inkArt ? nameCopy.title : nameCopy.heading}</Text>
               {inkArt && <View style={{ alignItems: 'center' }}><InkSprig size={compactInk ? 28 : 52} /></View>}
               <Text style={[inkArt ? styles.inkPrompt : styles.prompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
@@ -184,18 +186,18 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                 invalid={validationError !== null}
                 style={[styles.nameField, inkArt && styles.inkField, compactInk && styles.inkCompactField, largerText && { fontSize: 25 * textScale }]} />
               <View style={[styles.feedback, compactInk && styles.inkFeedback]}>
-                <View style={[styles.message, error && styles.errorMessage]}>
+                <View style={[styles.message, compactInk && styles.inkCompactMessage, error && styles.errorMessage]}>
                   {error && <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
                     style={styles.errorIcon}><Text allowFontScaling={false} style={styles.errorGlyph}>!</Text></View>}
                   <Text key={error ? submitAttempts : 'help'} nativeID={feedbackId}
                     accessibilityRole={error ? 'alert' : undefined} accessibilityLiveRegion="polite"
-                    style={[styles.feedbackText, error ? styles.errorText : styles.help, inkArt && !error && styles.inkCopy, compactInk && styles.inkCompactCopy,
+                    style={[styles.feedbackText, error ? styles.errorText : inkArt ? styles.inkCopy : styles.help, compactInk && styles.inkCompactCopy,
                       largerText && { fontSize: 16 * textScale, lineHeight: 22 * textScale }]}>{error ?? nameCopy.nameHelp}</Text>
                 </View>
               </View>
               <View onLayout={event => setActionRect(event.nativeEvent.layout)}>
                 <HomeButton label={busy ? nameCopy.saving : saveFailed && !validationError ? nameCopy.retry : inkArt ? 'Start' : nameCopy.start}
-                  icon="next" inkArt={inkArt} compact={compactInk} labelScale={textScale} motionEnabled={motionEnabled} loopGlow
+                  icon={inkArt ? 'play' : 'next'} inkArt={inkArt} compact={compactInk} labelScale={textScale} motionEnabled={motionEnabled} loopGlow
                   disabled={busy || !active} busy={busy} layoutRevision={layoutRevision}
                   onPress={() => { void submit(); }} />
               </View>
@@ -219,14 +221,14 @@ const styles = StyleSheet.create({
   formRegion: { width: '48%', alignItems: 'center', justifyContent: 'center' },
   form: { width: '100%', maxWidth: 410, paddingHorizontal: 12, paddingTop: 12 },
   inkScenicSpace: { minHeight: 0 },
-  inkForm: { backgroundColor: inkPaint.paper, borderColor: '#b7a3a9', borderWidth: 1,
-    borderRadius: 24, paddingHorizontal: 12, paddingVertical: 10 },
+  inkForm: { paddingHorizontal: 14, paddingVertical: 10 },
   inkHeading: { ...typography.heading, textAlign: 'center', color: inkPaint.pencil, fontSize: 29, lineHeight: 34 },
   inkWideHeading: { fontSize: 42, lineHeight: 51 },
   inkPrompt: { ...typography.body, textAlign: 'center', color: inkPaint.pencil, fontSize: 16, lineHeight: 21, marginBottom: 6 },
-  inkCopy: { color: inkPaint.quiet, textShadowColor: 'transparent', textShadowRadius: 0, textShadowOffset: { width: 0, height: 0 } },
+  inkCopy: { color: inkPaint.quiet, textAlign: 'center' },
+  inkCompactMessage: { paddingHorizontal: 6, paddingVertical: 5 },
   inkCompactCopy: { fontSize: 14, lineHeight: 19 },
-  inkField: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, color: inkPaint.pencil },
+  inkField: { backgroundColor: '#fff4df86', borderColor: inkPaint.border, color: inkPaint.pencil },
   inkCompactField: { minHeight: 56, fontSize: 21, paddingVertical: 8 },
   inkFeedback: { minHeight: 0, marginVertical: 1 },
   heading: { ...typography.heading, fontSize: 27, color: '#fff5dd', textAlign: 'center', lineHeight: 38,

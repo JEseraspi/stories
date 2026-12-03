@@ -12,6 +12,7 @@ import { getStoryLibraryGridLayout } from '@/layout/storyLibraryGrid';
 import { motion } from '@/scenes/motion';
 import { useAmbientCycle } from '@/scenes/useAmbientCycle';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
@@ -146,6 +147,7 @@ export function StoryMapScreen({ entries = storyCatalog, active = true, largerTe
         </View>}
       </ScrollView>
       <View testID="story-library-footer" style={[styles.footer, { minHeight: layout.footerHeight, paddingVertical: layout.compact ? 4 : 8 }]} {...backgroundA11y}>
+        <PaperArtwork variant="strip" />
         {availableEntries.length > 0 && <View testID="story-shelf-controls" style={[styles.pageControls,
           { gap: Math.min(28, layout.width * 0.018), paddingLeft: layout.padding,
             paddingRight: layout.contentPaddingRight }]}>
@@ -219,7 +221,7 @@ const styles = StyleSheet.create({
     textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 },
   page: { flex: 1, minHeight: 0 },
   gridRow: { flexDirection: 'row', alignItems: 'stretch', justifyContent: 'center' },
-  footer: { flexShrink: 0, justifyContent: 'center', backgroundColor: inkPaint.paper, paddingVertical: 8 },
+  footer: { flexShrink: 0, justifyContent: 'center', paddingVertical: 8 },
   pageControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   pageButton: { minHeight: 56, flexShrink: 1, minWidth: 56, maxWidth: 240, flexBasis: 200,
     paddingHorizontal: 12, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',

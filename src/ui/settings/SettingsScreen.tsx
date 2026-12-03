@@ -10,6 +10,8 @@ import { SettingsRoom } from '@/scenes/SettingsRoom';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { InkControlIcon } from '@/ui/art/InkControlIcon';
 import { InkPlate } from '@/ui/art/InkPlate';
+import { InkSprig } from '@/ui/art/InkSprig';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
@@ -49,6 +51,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   const navigationTop = insets.top + (height - insets.top - insets.bottom < 780 ? 4 : 16);
   const availableCardHeight = Math.max(0, height - Math.max(navigationHeight, navigationTop + 56) - 4 - insets.bottom - 8);
   const short = availableCardHeight < 680;
+  const compactPaper = inkArt && height - insets.top - insets.bottom < 320;
   const safeWidth = Math.max(1, width - insets.left - insets.right);
   const cardWidth = inkArt ? Math.min(440, safeWidth * (short ? 0.53 : 0.46))
     : Math.min(short ? 700 : 460, Math.max(0, safeWidth - (short ? 40 : 32)));
@@ -78,7 +81,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
 
   return <View testID="settings-page" style={[styles.root, { height }]}>
     <View ref={compositionRef} collapsable={false} testID="settings-composition" style={styles.composition}
-      accessibilityElementsHidden={sheet !== null} importantForAccessibility={sheet ? 'no-hide-descendants' : 'auto'}>
+      accessibilityElementsHidden={sheet !== null} aria-hidden={sheet !== null} importantForAccessibility={sheet ? 'no-hide-descendants' : 'auto'}>
         {inkArt ? <InkPlate scene="settings" motionEnabled={motionEnabled} /> : <SettingsRoom width={width} height={height} artwork={artwork}
           transform={{ x: roomLeft, y: roomTop, scale: roomScale }} motionEnabled={motionEnabled} protectedAreas={protectedAreas} />}
         <View testID="settings-navigation" style={[styles.navigation, {
@@ -103,16 +106,21 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
         }]]}
           onLayout={({ nativeEvent: { layout } }) => setPanel(current => current.width === layout.width && current.height === layout.height
             ? current : { width: layout.width, height: layout.height })}>
+          {inkArt && <PaperArtwork variant="scroll" />}
           {!short && !inkArt && <SettingsPanelFrame width={panel.width} height={panel.height} bodyTop={bodyTop} />}
           <View style={[styles.cardContent, {
-            paddingTop: short || inkArt ? 6 : bodyTop + 12,
-            paddingBottom: inkArt ? 6 : short ? 6 : Math.max(32, 36 * scale),
+            paddingTop: inkArt ? compactPaper ? 14 : 23 : short ? 6 : bodyTop + 12,
+            paddingBottom: inkArt ? compactPaper ? 12 : 23 : short ? 6 : Math.max(32, 36 * scale),
             paddingHorizontal: short ? 18 : Math.max(24, 30 * scale),
           }]}>
-          <Text accessibilityRole="header" onLayout={({ nativeEvent: { layout } }) => setTitleHeight(layout.height)}
+          {inkArt ? <View style={styles.inkTitleRow}>
+            <InkSprig size={23} />
+            <Text accessibilityRole="header" style={styles.inkTitle}>{copy.title}</Text>
+            <InkSprig size={23} />
+          </View> : <Text accessibilityRole="header" onLayout={({ nativeEvent: { layout } }) => setTitleHeight(layout.height)}
             style={[styles.title, { top: titleTop, fontSize: short ? 29 : Math.max(29, 36 * scale) },
-              (short || inkArt) && styles.horizontalTitle, inkArt && { color: inkPaint.pencil }]}>{copy.title}</Text>
-          <ScrollView testID="settings-panel-scroll" style={styles.panelScroll} contentContainerStyle={styles.panelContent}
+              short && styles.horizontalTitle]}>{copy.title}</Text>}
+          <ScrollView testID="settings-panel-scroll" style={styles.panelScroll} contentContainerStyle={[styles.panelContent, compactPaper && styles.compactPanelContent]}
             bounces={false} showsVerticalScrollIndicator={false}>
           {status !== 'ready' ? <View style={styles.recovery}>
             <Text accessibilityRole={status === 'error' ? 'alert' : 'text'} style={styles.message}>{status === 'error' ? copy.loadError : copy.loading}</Text>
@@ -130,7 +138,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
               onChange={largerText => update({ largerText })}>
               <Text accessible={false} style={styles.letterIcon}>Aa</Text>
             </SettingsToggle>
-            <SettingsButton inkArt largerText={settings.largerText} label={copy.grownups} onPress={() => setSheet('gate')} />
+            <SettingsButton inkArt compact={compactPaper} largerText={settings.largerText} label={copy.grownups} onPress={() => setSheet('gate')} />
           </View> : <View testID="settings-control-groups" style={[styles.sections, short && styles.horizontalSections]}>
             <View testID="settings-sound-column" style={[styles.sections, short && styles.horizontalColumn]}>
             <View>
@@ -185,6 +193,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
         paddingLeft: insets.left + 20, paddingRight: insets.right + 20 }]}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.modalScroll}>
           <View accessibilityViewIsModal style={[styles.sheet, inkArt && styles.inkCard]}>
+            {inkArt && <PaperArtwork />}
             <Text accessibilityRole="header" style={styles.sheetTitle}>{title}</Text>
             {(sheet === 'voice' || sheet === 'preview') && <>
               <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.warmVoice} selected onPress={close}><View style={styles.labelRow}>
@@ -260,6 +269,7 @@ const styles = StyleSheet.create({
   cardContent: { flex: 1, minHeight: 0 },
   panelScroll: { flex: 1, minHeight: 0, marginHorizontal: -6 },
   panelContent: { padding: 6 },
+  compactPanelContent: { paddingVertical: 3 },
   navigation: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   horizontalCard: { backgroundColor: '#fff1d8', borderColor: '#d5a660', borderWidth: 2, borderRadius: 26,
     boxShadow: '0px 5px 18px #170d1555' },
@@ -271,7 +281,9 @@ const styles = StyleSheet.create({
   inkBack: { borderColor: inkPaint.border, backgroundColor: inkPaint.indigo },
   inkPreviewOuter: { borderColor: inkPaint.border, backgroundColor: inkPaint.light },
   inkPreviewInner: { borderColor: inkPaint.indigo, backgroundColor: inkPaint.indigo, boxShadow: 'none' },
-  inkCard: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border, borderWidth: 1, borderRadius: 24 },
+  inkCard: { backgroundColor: 'transparent', borderColor: 'transparent', borderWidth: 0, boxShadow: 'none' },
+  inkTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, flexShrink: 0 },
+  inkTitle: { ...typography.heading, color: inkPaint.pencil, fontSize: 28, lineHeight: 35, textAlign: 'center', flexShrink: 1 },
   horizontalTitle: { position: 'relative', top: 0, left: 0, right: 0, marginBottom: 4, lineHeight: 35, flexShrink: 0 },
   horizontalSections: { flexDirection: 'row', gap: 20, alignItems: 'flex-start' },
   horizontalColumn: { flex: 1, minWidth: 0, gap: 4 },

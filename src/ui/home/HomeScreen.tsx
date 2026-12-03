@@ -11,6 +11,7 @@ import { HomePanelFrame } from '@/scenes/HomePanelFrame';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
 import { InkPlate } from '@/ui/art/InkPlate';
+import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
 import { largerTextMultiplier, typography } from '@/ui/typography';
@@ -80,10 +81,11 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
           paddingTop: insets.top + (short ? 16 : 48), paddingBottom: insets.bottom + (short ? 16 : 32),
           paddingLeft: insets.left + 28, paddingRight: insets.right + 28,
         }]}>
-          <View style={[styles.restingWords, short && styles.shortRestingWords]}>
-            <Text accessible={false} style={[styles.restingMoon, short && styles.shortRestingMoon]}>☾</Text>
-            <Text accessibilityRole="header" style={[styles.restingTitle, short && styles.shortRestingTitle, scaledText(short ? 26 : 32, short ? 36 : 46)]}>{homeCopy.restingTitle(nickname)}</Text>
-            <Text style={[styles.restingMessage, short && styles.shortRestingMessage, scaledText(short ? 18 : 20, short ? 27 : 30)]}>{homeCopy.restingMessage}</Text>
+          <View style={[styles.restingWords, short && styles.shortRestingWords, inkArt && styles.inkRestingNote]}>
+            {inkArt && <PaperArtwork />}
+            <Text accessible={false} style={[styles.restingMoon, short && styles.shortRestingMoon, inkArt && styles.inkMoon]}>☾</Text>
+            <Text accessibilityRole="header" style={[styles.restingTitle, short && styles.shortRestingTitle, inkArt && styles.inkRestingTitle, scaledText(short ? 26 : 32, short ? 36 : 46)]}>{homeCopy.restingTitle(nickname)}</Text>
+            <Text style={[styles.restingMessage, short && styles.shortRestingMessage, inkArt && styles.inkRestingMessage, scaledText(short ? 18 : 20, short ? 27 : 30)]}>{homeCopy.restingMessage}</Text>
           </View>
           <View style={styles.returnControl}>
             <HomeButton label={homeCopy.returnHome} icon="back" tone="teal" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={false}
@@ -102,7 +104,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
   return (
     <View style={styles.root}>
       <ScrollView bounces={false} showsVerticalScrollIndicator={false}
-        accessibilityElementsHidden={dialog !== null}
+        accessibilityElementsHidden={dialog !== null} aria-hidden={dialog !== null}
         importantForAccessibility={dialog ? 'no-hide-descendants' : 'auto'}
         contentContainerStyle={styles.scrollContent}>
         <View testID="home-composition" ref={compositionRef} collapsable={false}
@@ -129,6 +131,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
                 && current.width === next.width && current.height === next.height ? current : next);
             }} style={[styles.menuPanel, short && styles.shortPanel, inkArt && styles.inkMenu, inkArt && short && styles.inkShortMenu,
               { width: Math.min(460, width * (inkArt ? 0.48 : 0.43)), maxWidth: 460 }]}>
+              {inkArt && <PaperArtwork />}
               {!inkArt && <HomePanelFrame width={panelRect?.width ?? 0} height={panelRect?.height ?? 0}
                 motionEnabled={motionEnabled} />}
               <View testID="home-heading" onLayout={event => setHeadingRect(event.nativeEvent.layout)}
@@ -167,6 +170,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
         }]}>
           <ScrollView contentContainerStyle={styles.modalScroll} bounces={false}>
             <View accessibilityViewIsModal style={[styles.dialog, short && styles.shortDialog, inkArt && styles.inkDialog]}>
+              {inkArt && <PaperArtwork />}
               <View style={[styles.dialogWords, short && styles.shortDialogWords]}>
               <Text accessible={false} style={[styles.dialogMoon, short && styles.shortDialogMoon, inkArt && styles.inkMoon]}>☾</Text>
               <Text accessibilityRole="header" style={[styles.dialogTitle, short && styles.shortDialogTitle, scaledText(short ? 24 : 28, short ? 32 : 38)]}>{dialogTitle}</Text>
@@ -203,12 +207,12 @@ const styles = StyleSheet.create({
   brandBounds: { width: '100%', alignSelf: 'center' },
   welcomePanel: { backgroundColor: '#10213d', borderRadius: 18, paddingVertical: 9, paddingHorizontal: 18,
     borderWidth: 1, borderColor: '#a7b8d733' },
-  inkMenu: { minHeight: 0, borderRadius: 24, borderWidth: 1, borderColor: inkPaint.border, backgroundColor: inkPaint.paper },
-  inkShortMenu: { paddingVertical: 7 },
+  inkMenu: { minHeight: 0 },
+  inkShortMenu: { paddingVertical: 10, paddingHorizontal: 14 },
   inkShortHeading: { paddingTop: 4, paddingBottom: 4 },
   inkShortWelcome: { fontSize: 16, lineHeight: 22 },
   inkWelcomePanel: { backgroundColor: 'transparent', borderColor: 'transparent' },
-  inkDialog: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
+  inkDialog: { backgroundColor: 'transparent', borderColor: 'transparent' },
   welcome: { ...typography.body, fontSize: 20, color: '#fff6e4', textAlign: 'center', lineHeight: 30 },
   actions: { gap: 14 },
   modalBackdrop: { flex: 1, backgroundColor: '#030b1bd9', justifyContent: 'center' },
@@ -221,6 +225,9 @@ const styles = StyleSheet.create({
   dialogActions: { alignSelf: 'stretch', gap: 14, marginTop: 8 },
   resting: { flex: 1, backgroundColor: '#0b1629' },
   inkResting: { backgroundColor: inkPaint.midnight },
+  inkRestingNote: { padding: 17 },
+  inkRestingTitle: { color: inkPaint.pencil },
+  inkRestingMessage: { color: inkPaint.quiet },
   inkMoon: { color: inkPaint.accent },
   restingContent: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 24 },
   restingWords: { flex: 1, justifyContent: 'center', maxWidth: 520, gap: 22 },
