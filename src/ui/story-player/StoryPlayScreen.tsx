@@ -517,6 +517,6 @@ const inkStyles = StyleSheet.create({
   compactChoices: { gap: 6 },
   compactStory: { marginTop: 12 },
   compactPicture: { width: 36, height: 36, flexShrink: 0, borderRadius: 18, borderColor: inkPaint.border },
-  compactChoice: { gap: 8 },
+  compactChoice: { gap: 8, minHeight: 56, paddingVertical: 8 },
   previewedChoice: { backgroundColor: inkPaint.selected, borderColor: inkPaint.focus, borderWidth: 3 },
 });
