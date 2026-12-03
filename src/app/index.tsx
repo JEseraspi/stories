@@ -31,7 +31,7 @@ export default function WelcomeRoute() {
       {status !== 'ready' ? <ProfileGate failed={status === 'error'} onRetry={retry} />
         : <WelcomePresentation active={active} profile={profile} saving={saving}
           saveError={error} onSubmit={saveNickname} onRestingChange={setResting}
-          gentleMotion={settings.gentleMotion} onOpenSettings={() => router.push('/settings')}
+          gentleMotion={settings.gentleMotion} largerText={settings.largerText} onOpenSettings={() => router.push('/settings')}
           onOpenStoryMap={() => router.push('/story-map')}
           musicControl={<WelcomeMusicControl status={musicStatus} onPress={toggleMusic} />} />}
     </>

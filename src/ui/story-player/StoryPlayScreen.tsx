@@ -28,6 +28,7 @@ function SmallIcon({ name, color = '#573c34', size = 25 }: { name: string; color
   return <Svg accessible={false} width={size} height={size} viewBox="0 0 24 24" fill="none"
     stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
     {name === 'pause' ? <Path d="M8 5V19M16 5V19" strokeWidth={4} />
+      : name === 'stop' ? <Rect x={6} y={6} width={12} height={12} rx={2} fill={color} />
       : name === 'sound' ? <><Path d="M4 9H8L13 5V19L8 15H4Z" /><Path d="M17 8Q22 12 17 16M16 11Q18 12 16 13" /></>
       : name === 'next' ? <Path d="M4 12H20M14 6L20 12L14 18" />
       : name === 'moon' ? <Path d="M19 15A8 8 0 0 1 9 5A8 8 0 1 0 19 15Z" />
@@ -189,7 +190,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
         {onListen && <MapPressable label={listenLabel}
           layoutRevision={revision} onPress={onListen} disabled={disabled || !narrationReady}
           style={[styles.toolbarButton, !compactToolbar && styles.narrationButton]}>
-          <SmallIcon name={speaking ? 'pause' : 'sound'} color="#ffdf9c" size={21} />
+          <SmallIcon name={speaking ? 'stop' : 'sound'} color="#ffdf9c" size={21} />
           {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>{listenText}</Text>}
         </MapPressable>}
       </View>

@@ -14,13 +14,14 @@ import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
 import { HomeButton } from '@/ui/home/HomeButton';
-import { typography } from '@/ui/typography';
+import { largerTextMultiplier, typography } from '@/ui/typography';
 
 import { NameInput } from './NameInput';
 
 export type NameScreenProps = {
   active?: boolean;
   gentleMotion?: boolean;
+  largerText?: boolean;
   saving?: boolean;
   saveError?: string | null;
   musicControl?: ReactNode;
@@ -28,7 +29,7 @@ export type NameScreenProps = {
 };
 
 /** Native form owns draft text; the root profile coordinator owns persistence. */
-export function NameScreen({ active = true, gentleMotion = true, saving = false,
+export function NameScreen({ active = true, gentleMotion = true, largerText = false, saving = false,
   saveError = null, musicControl, onSubmit }: NameScreenProps) {
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -53,10 +54,11 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
   const inFlight = useRef(false);
   const mounted = useRef(true);
   const short = height - insets.top - insets.bottom < 560;
+  const textScale = largerText ? largerTextMultiplier : 1;
   const logoWidth = short ? 180 : 300;
   const busy = saving || localSaving;
   const { motionEnabled } = useSceneActivity(active, gentleMotion);
-  const layoutRevision = `${width}:${height}:${fontScale}:${availableHeight}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
+  const layoutRevision = `${width}:${height}:${fontScale}:${largerText}:${availableHeight}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
   const submissionAnchor = formRegionRect && formRect && actionRect ? {
     x: formRegionRect.x + formRect.x + actionRect.x + actionRect.width / 2,
     y: formRegionRect.y + formRect.y + actionRect.y,
@@ -161,8 +163,8 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
             paddingBottom: insets.bottom + (musicControl ? 64 : 24),
           }]}>
             <View style={styles.form} onLayout={event => setFormRect(event.nativeEvent.layout)}>
-              <Text accessibilityRole="header" style={styles.heading}>{nameCopy.heading}</Text>
-              <Text style={styles.prompt}>{nameCopy.prompt}</Text>
+              <Text accessibilityRole="header" style={[styles.heading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{nameCopy.heading}</Text>
+              <Text style={[styles.prompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
               <NameInput ref={input} accessibilityLabel={nameCopy.label}
                 accessibilityHint={`${validationError ?? nameCopy.nameHelp} ${nameCopy.inputHint}`}
                 descriptionId={feedbackId}
@@ -172,19 +174,20 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
                 autoCapitalize="words" autoCorrect={false} autoComplete="off" textContentType="nickname"
                 editable={!busy} selectionColor="#946723" underlineColorAndroid="transparent"
                 invalid={validationError !== null}
-                style={styles.nameField} />
+                style={[styles.nameField, largerText && { fontSize: 25 * textScale }]} />
               <View style={styles.feedback}>
                 <View style={[styles.message, error && styles.errorMessage]}>
                   {error && <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
                     style={styles.errorIcon}><Text allowFontScaling={false} style={styles.errorGlyph}>!</Text></View>}
                   <Text key={error ? submitAttempts : 'help'} nativeID={feedbackId}
                     accessibilityRole={error ? 'alert' : undefined} accessibilityLiveRegion="polite"
-                    style={[styles.feedbackText, error ? styles.errorText : styles.help]}>{error ?? nameCopy.nameHelp}</Text>
+                    style={[styles.feedbackText, error ? styles.errorText : styles.help,
+                      largerText && { fontSize: 16 * textScale, lineHeight: 22 * textScale }]}>{error ?? nameCopy.nameHelp}</Text>
                 </View>
               </View>
               <View onLayout={event => setActionRect(event.nativeEvent.layout)}>
                 <HomeButton label={busy ? nameCopy.saving : saveFailed && !validationError ? nameCopy.retry : nameCopy.start}
-                  icon="next" motionEnabled={motionEnabled} loopGlow
+                  icon="next" labelScale={textScale} motionEnabled={motionEnabled} loopGlow
                   disabled={busy || !active} busy={busy} layoutRevision={layoutRevision}
                   onPress={() => { void submit(); }} />
               </View>

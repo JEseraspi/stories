@@ -21,12 +21,13 @@ type Props = {
   onOpenSettings?: () => void;
   onOpenStoryMap?: () => void;
   gentleMotion?: boolean;
+  largerText?: boolean;
 };
 
 /** A successful save publishes Home immediately. Only the outgoing scenery is
  * retained briefly for its nod/fade; no animation callback controls the profile. */
 export function WelcomePresentation({ profile, active, saving, saveError, onSubmit,
-  musicControl, onRestingChange, onOpenSettings, onOpenStoryMap, gentleMotion = true }: Props) {
+  musicControl, onRestingChange, onOpenSettings, onOpenStoryMap, gentleMotion = true, largerText = false }: Props) {
   const [startedAtName] = useState(profile === null);
   const showPageTransition = usePageTransition();
   const [retired, setRetired] = useState(false);
@@ -50,14 +51,14 @@ export function WelcomePresentation({ profile, active, saving, saveError, onSubm
   return (
     <View style={styles.root}>
       {profile && <HomeEntry active={active} nickname={profile.nickname}
-        gentleMotion={gentleMotion} musicControl={musicControl}
+        gentleMotion={gentleMotion} largerText={largerText} musicControl={musicControl}
         {...(onOpenStoryMap ? { onOpenStoryMap } : {})}
         {...(onOpenSettings ? { onOpenSettings } : {})} {...(onRestingChange ? { onRestingChange } : {})} />}
       {startedAtName && !retired && (!leaving || motionEnabled) && (
         <Animated.View style={[StyleSheet.absoluteFill, fade]} pointerEvents={leaving ? 'none' : 'auto'}
           accessibilityElementsHidden={leaving} importantForAccessibility={leaving ? 'no-hide-descendants' : 'auto'}>
           <NameEntry active={active} saving={saving || leaving} saveError={saveError}
-            gentleMotion={gentleMotion} musicControl={musicControl} onSubmit={onSubmit} />
+            gentleMotion={gentleMotion} largerText={largerText} musicControl={musicControl} onSubmit={onSubmit} />
         </Animated.View>
       )}
     </View>

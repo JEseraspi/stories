@@ -11,7 +11,7 @@ import { HomePanelFrame } from '@/scenes/HomePanelFrame';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
-import { typography } from '@/ui/typography';
+import { largerTextMultiplier, typography } from '@/ui/typography';
 
 import { HomeButton } from './HomeButton';
 
@@ -20,6 +20,7 @@ export type HomeScreenProps = {
   nickname?: string;
   active?: boolean;
   gentleMotion?: boolean;
+  largerText?: boolean;
   onOpenStoryMap?: () => void;
   onOpenSettings?: () => void;
   musicControl?: ReactNode;
@@ -27,7 +28,7 @@ export type HomeScreenProps = {
 };
 
 /** Home-only presentation. No story session, persistence, or audio is owned here. */
-export function HomeScreen({ nickname, active = true, gentleMotion = true,
+export function HomeScreen({ nickname, active = true, gentleMotion = true, largerText = false,
   onOpenStoryMap, onOpenSettings, musicControl, onRestingChange }: HomeScreenProps) {
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -47,8 +48,11 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
   const actionsRef = useRef<ComponentRef<typeof View>>(null);
   const { motionEnabled } = useSceneActivity(active && !dialog && !resting, gentleMotion);
   const short = height - insets.top - insets.bottom < 560;
+  const textScale = largerText ? largerTextMultiplier : 1;
+  const scaledText = (size: number, lineHeight: number) => largerText
+    ? { fontSize: size * textScale, lineHeight: lineHeight * textScale } : undefined;
   const logoWidth = short ? Math.min(160, width * 0.25) : 392;
-  const layoutRevision = `${width}:${height}:${fontScale}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
+  const layoutRevision = `${width}:${height}:${fontScale}:${largerText}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
   const measurementTargets = useMemo(() => short ? [panelRef, brandRef] : [panelRef], [short]);
   const measurementRevision = JSON.stringify([layoutRevision, contentHeight, interfaceRect, panelRect,
     headingRect, brandRect, welcomeRect, actionsRect, nickname, Boolean(musicControl), resting]);
@@ -75,11 +79,11 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
         }]}>
           <View style={[styles.restingWords, short && styles.shortRestingWords]}>
             <Text accessible={false} style={[styles.restingMoon, short && styles.shortRestingMoon]}>☾</Text>
-            <Text accessibilityRole="header" style={[styles.restingTitle, short && styles.shortRestingTitle]}>{homeCopy.restingTitle(nickname)}</Text>
-            <Text style={[styles.restingMessage, short && styles.shortRestingMessage]}>{homeCopy.restingMessage}</Text>
+            <Text accessibilityRole="header" style={[styles.restingTitle, short && styles.shortRestingTitle, scaledText(short ? 26 : 32, short ? 36 : 46)]}>{homeCopy.restingTitle(nickname)}</Text>
+            <Text style={[styles.restingMessage, short && styles.shortRestingMessage, scaledText(short ? 18 : 20, short ? 27 : 30)]}>{homeCopy.restingMessage}</Text>
           </View>
           <View style={styles.returnControl}>
-            <HomeButton label={homeCopy.returnHome} icon="back" tone="teal" compact={short} motionEnabled={false}
+            <HomeButton label={homeCopy.returnHome} icon="back" tone="teal" compact={short} labelScale={textScale} motionEnabled={false}
               onPress={() => { setResting(false); onRestingChange?.(false); }} />
           </View>
         </ScrollView>
@@ -134,16 +138,16 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
                 <View ref={welcomeRef} collapsable={false} testID="home-welcome"
                   onLayout={event => setWelcomeRect(event.nativeEvent.layout)}
                   style={[styles.welcomePanel, short && styles.shortWelcomePanel]}>
-                  <Text style={[styles.welcome, short && styles.shortWelcome]}>{homeCopy.welcome(nickname)}</Text>
+                  <Text style={[styles.welcome, short && styles.shortWelcome, scaledText(short ? 18 : 20, short ? 26 : 30)]}>{homeCopy.welcome(nickname)}</Text>
                 </View>
               </View>
               <View ref={actionsRef} collapsable={false} testID="home-actions"
                 onLayout={event => setActionsRect(event.nativeEvent.layout)} style={[styles.actions, short && styles.shortActions]}>
-                <HomeButton label={homeCopy.play} icon="play" compact={short} motionEnabled={motionEnabled} loopGlow layoutRevision={layoutRevision}
+                <HomeButton label={homeCopy.play} icon="play" compact={short} labelScale={textScale} motionEnabled={motionEnabled} loopGlow layoutRevision={layoutRevision}
                   onPress={() => onOpenStoryMap ? onOpenStoryMap() : setDialog('map')} />
-                <HomeButton label={homeCopy.settings} icon="settings" tone="violet" compact={short} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
+                <HomeButton label={homeCopy.settings} icon="settings" tone="violet" compact={short} labelScale={textScale} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
                   onPress={() => onOpenSettings ? onOpenSettings() : setDialog('settings')} />
-                <HomeButton label={homeCopy.exit} icon="exit" tone="teal" compact={short} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
+                <HomeButton label={homeCopy.exit} icon="exit" tone="teal" compact={short} labelScale={textScale} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
                   onPress={() => setDialog('exit')} />
               </View>
               <View style={{ height: short ? 8 : 26 }} />
@@ -162,16 +166,16 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
             <View accessibilityViewIsModal style={[styles.dialog, short && styles.shortDialog]}>
               <View style={[styles.dialogWords, short && styles.shortDialogWords]}>
               <Text accessible={false} style={[styles.dialogMoon, short && styles.shortDialogMoon]}>☾</Text>
-              <Text accessibilityRole="header" style={[styles.dialogTitle, short && styles.shortDialogTitle]}>{dialogTitle}</Text>
-              <Text style={[styles.dialogMessage, short && styles.shortDialogMessage]}>{dialogMessage}</Text>
+              <Text accessibilityRole="header" style={[styles.dialogTitle, short && styles.shortDialogTitle, scaledText(short ? 24 : 28, short ? 32 : 38)]}>{dialogTitle}</Text>
+              <Text style={[styles.dialogMessage, short && styles.shortDialogMessage, scaledText(short ? 16 : 18, short ? 24 : 27)]}>{dialogMessage}</Text>
               </View>
               <View style={[styles.dialogActions, short && styles.shortDialogActions]}>
                 {dialog === 'exit' && (
-                  <HomeButton label={homeCopy.goodnight} icon="moon" compact={short} motionEnabled={false}
+                  <HomeButton label={homeCopy.goodnight} icon="moon" compact={short} labelScale={textScale} motionEnabled={false}
                     onPress={() => { setDialog(null); setResting(true); onRestingChange?.(true); }} />
                 )}
                 <HomeButton label={dialog === 'exit' ? homeCopy.keepPlaying : homeCopy.backHome}
-                  icon="back" tone="teal" compact={short} motionEnabled={false} onPress={() => setDialog(null)} />
+                  icon="back" tone="teal" compact={short} labelScale={textScale} motionEnabled={false} onPress={() => setDialog(null)} />
               </View>
             </View>
           </ScrollView>

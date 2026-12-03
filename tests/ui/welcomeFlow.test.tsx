@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 
 import WelcomeRoute from '@/app/index';
 import type { ChildProfile } from '@/game/profile';
+import { Dimensions } from 'react-native';
 import { ProfileProvider } from '@/providers/ProfileProvider';
 
 const mockMusic = {
@@ -10,6 +11,7 @@ const mockMusic = {
   toggleMusic: jest.fn(), setWelcomeActive: jest.fn(), setResting: jest.fn(),
 };
 const mockPush = jest.fn();
+let mockLargerText = false;
 jest.mock('@/providers/WelcomeMusicProvider', () => ({ useWelcomeMusic: () => mockMusic }));
 
 jest.mock('expo-router', () => ({
@@ -17,7 +19,7 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 jest.mock('@/providers/SettingsProvider', () => ({
-  useSettings: () => ({ settings: { gentleMotion: true } }),
+  useSettings: () => ({ settings: { gentleMotion: true, largerText: mockLargerText } }),
 }));
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
 jest.mock('@/scenes/NameScene', () => ({ NameScene: () => null }));
@@ -78,4 +80,26 @@ test('a failed restore offers retry and never overwrites the unknown saved profi
   await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
   expect(await screen.findByLabelText('Your name or nickname')).toBeOnTheScreen();
   expect(repository.save).not.toHaveBeenCalled();
+});
+
+test('Larger text reaches Name and Home and preserves access to the compact actions', async () => {
+  mockLargerText = true;
+  Dimensions.set({ window: { width: 568, height: 320, scale: 2, fontScale: 1 } });
+  try {
+    const repository = {
+      load: jest.fn(async (): Promise<ChildProfile | null> => null),
+      save: jest.fn(async () => {}),
+    };
+    await render(<ProfileProvider repository={repository}><WelcomeRoute /></ProfileProvider>);
+    const input = await screen.findByLabelText('Your name or nickname');
+    expect(input).toHaveStyle({ fontSize: 25 * 1.16 });
+    await fireEvent.changeText(input, 'Mia');
+    await fireEvent.press(screen.getByRole('button', { name: 'Start my story' }));
+    expect(await screen.findByText('Welcome back, Mia')).toHaveStyle({ fontSize: 18 * 1.16 });
+    expect(screen.getByRole('button', { name: 'Play game' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Settings' })).toBeEnabled();
+  } finally {
+    mockLargerText = false;
+    Dimensions.set({ window: { width: 844, height: 390, scale: 2, fontScale: 1 } });
+  }
 });

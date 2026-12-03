@@ -6,6 +6,8 @@ export const typography = {
   label: { fontFamily: 'Lora-SemiBold' },
 } as const;
 
+export const largerTextMultiplier = 1.16;
+
 /** Literal local assets: no font service or network request is needed at runtime. */
 export const fontAssets = {
   'BerkshireSwash-Regular': require('@/assets/fonts/berkshire-swash/BerkshireSwash-Regular.ttf'),
