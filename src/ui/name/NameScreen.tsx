@@ -124,7 +124,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
             setSceneSize(current => current.width === next.width && current.height === next.height
               ? current : { width: next.width, height: next.height });
           }}>
-          {inkArt ? <InkPlate scene="opening" /> : <NameScene width={sceneSize.width} height={sceneSize.height}
+          {inkArt ? <InkPlate scene="opening" motionEnabled={motionEnabled} /> : <NameScene width={sceneSize.width} height={sceneSize.height}
             bottomInset={insets.bottom + 22}
             motionEnabled={motionEnabled} submitting={busy} sceneryTop={brandBottom + 12}
             {...(measuredAreas?.[0] ? { protectedBrand: measuredAreas[0] } : {})}
@@ -171,7 +171,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
             <View style={[styles.form, inkArt && styles.inkForm]} onLayout={event => setFormRect(event.nativeEvent.layout)}>
               <Text accessibilityRole="header" style={[styles.heading, inkArt && styles.inkHeading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{nameCopy.heading}</Text>
               <Text style={[styles.prompt, inkArt && styles.inkPrompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
-              <NameInput ref={input} accessibilityLabel={nameCopy.label}
+              <NameInput inkArt={inkArt} ref={input} accessibilityLabel={nameCopy.label}
                 accessibilityHint={`${validationError ?? nameCopy.nameHelp} ${nameCopy.inputHint}`}
                 descriptionId={feedbackId}
                 placeholder={nameCopy.placeholder} placeholderTextColor="#87715b" value={draft}
@@ -180,7 +180,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                 autoCapitalize="words" autoCorrect={false} autoComplete="off" textContentType="nickname"
                 editable={!busy} selectionColor="#946723" underlineColorAndroid="transparent"
                 invalid={validationError !== null}
-                style={[styles.nameField, compactInk && styles.inkCompactField, largerText && { fontSize: 25 * textScale }]} />
+                style={[styles.nameField, inkArt && styles.inkField, compactInk && styles.inkCompactField, largerText && { fontSize: 25 * textScale }]} />
               <View style={[styles.feedback, compactInk && styles.inkFeedback]}>
                 <View style={[styles.message, error && styles.errorMessage]}>
                   {error && <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
@@ -223,6 +223,7 @@ const styles = StyleSheet.create({
   inkPrompt: { color: inkPaint.pencil, textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 0, fontSize: 16, lineHeight: 21, marginBottom: 6 },
   inkCopy: { color: inkPaint.pencil, textShadowColor: 'transparent' },
   inkCompactCopy: { fontSize: 14, lineHeight: 19 },
+  inkField: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, color: inkPaint.pencil },
   inkCompactField: { minHeight: 56, fontSize: 21, paddingVertical: 8 },
   inkFeedback: { minHeight: 0, marginVertical: 1 },
   heading: { ...typography.heading, fontSize: 27, color: '#fff5dd', textAlign: 'center', lineHeight: 38,

@@ -1,4 +1,6 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Image, Platform, StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 const plates = {
   opening: require('@/assets/art/ink/opening.jpg'),
@@ -7,14 +9,91 @@ const plates = {
   dewdrop: require('@/assets/art/ink/dewdrop.jpg'),
 } as const;
 
+const animateNatively = Platform.OS !== 'web';
+const dewdropArt = { width: 1440, height: 810, glintX: 757, glintY: 464 };
+
+type Props = {
+  scene: keyof typeof plates;
+  /** Caller gates motion on route activity, Gentle motion, and OS Reduce Motion. */
+  motionEnabled?: boolean;
+  /** True only after a choice has been committed by the story flow. */
+  feedback?: boolean;
+};
+
 /** Decorative bundled plates never take focus or intercept the native UI. */
-export function InkPlate({ scene }: { scene: keyof typeof plates }) {
+export function InkPlate({ scene, motionEnabled = false, feedback = false }: Props) {
+  const [loaded, setLoaded] = useState(false);
+  const [bounds, setBounds] = useState<{ width: number; height: number } | null>(null);
+  const revealPlayed = useRef(false);
+  const previousFeedback = useRef(feedback);
+  const [paperOpacity] = useState(() => new Animated.Value(1));
+  const [glint] = useState(() => new Animated.Value(1));
+  const responding = scene === 'dewdrop' && feedback;
+  const coverScale = bounds ? Math.max(bounds.width / dewdropArt.width, bounds.height / dewdropArt.height) : 0;
+  const anchor = bounds && coverScale > 0 ? {
+    left: bounds.width / 2 + (dewdropArt.glintX - dewdropArt.width / 2) * coverScale - 13,
+    top: bounds.height / 2 + (dewdropArt.glintY - dewdropArt.height / 2) * coverScale - 12,
+  } : styles.approximateAnchor;
+
+  useEffect(() => {
+    if (!loaded || !motionEnabled || revealPlayed.current) return;
+    revealPlayed.current = true;
+    paperOpacity.setValue(0.84);
+    const reveal = Animated.timing(paperOpacity, {
+      toValue: 1, duration: 360, easing: Easing.out(Easing.cubic), useNativeDriver: animateNatively,
+    });
+    reveal.start();
+    return () => {
+      reveal.stop();
+      paperOpacity.setValue(1);
+    };
+  }, [loaded, motionEnabled, paperOpacity]);
+
+  useEffect(() => {
+    const justConfirmed = responding && !previousFeedback.current;
+    previousFeedback.current = responding;
+    if (!justConfirmed || !motionEnabled) return;
+
+    glint.setValue(0);
+    const response = Animated.sequence([
+      Animated.timing(glint, {
+        toValue: 1.45, duration: 220, easing: Easing.out(Easing.quad), useNativeDriver: animateNatively,
+      }),
+      Animated.timing(glint, {
+        toValue: 1, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: animateNatively,
+      }),
+    ]);
+    response.start();
+    return () => {
+      response.stop();
+      glint.setValue(1);
+    };
+  }, [glint, motionEnabled, responding]);
+
   return (
     <View testID={`ink-plate-${scene}`} pointerEvents="none" accessible={false}
-      accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
-      <Image source={plates[scene]} resizeMode="cover" accessible={false} fadeDuration={0}
-        style={styles.image} />
+      accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}
+      onLayout={scene === 'dewdrop' ? ({ nativeEvent: { layout: { width, height } } }) => {
+        setBounds(previous => previous?.width === width && previous.height === height ? previous : { width, height });
+      } : undefined}>
+      <Animated.View testID="ink-paper-reveal" style={[StyleSheet.absoluteFill, { opacity: paperOpacity }]}>
+        <Image source={plates[scene]} resizeMode="cover" accessible={false} fadeDuration={0}
+          testID="ink-plate-image" onLoad={() => setLoaded(true)} style={styles.image} />
+      </Animated.View>
+      {responding && <View testID="ink-dewdrop-anchor" style={[styles.glintAnchor, anchor]}>
+        <Animated.View testID="ink-dewdrop-feedback" style={{ transform: [{ scale: glint }] }}>
+          <Svg width={35} height={30} viewBox="0 0 35 30" accessible={false}>
+            <Path d="M13 2 15 10 23 12 15 14 13 22 11 14 3 12 11 10Z M28 15 29.5 20.5 34 22 29.5 23.5 28 29 26.5 23.5 21 22 26.5 20.5Z"
+              fill="#fff0be" stroke="#65537d" strokeWidth={1.25} strokeLinejoin="round" />
+          </Svg>
+        </Animated.View>
+      </View>}
     </View>
   );
 }
-const styles = StyleSheet.create({ image: { width: '100%', height: '100%' } });
+
+const styles = StyleSheet.create({
+  image: { width: '100%', height: '100%' },
+  glintAnchor: { position: 'absolute' },
+  approximateAnchor: { left: '53%', top: '56%', marginTop: -14, marginLeft: -4 },
+});

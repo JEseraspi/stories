@@ -1,6 +1,7 @@
 import { forwardRef, type ComponentRef, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { Platform, Pressable, type StyleProp, StyleSheet, type ViewStyle } from 'react-native';
 
+import { inkPaint } from '@/ui/art/inkPilot';
 import { ButtonSurface, buttonMaterials } from '@/ui/buttons/ButtonSurface';
 
 type Props = {
@@ -9,12 +10,13 @@ type Props = {
   style?: StyleProp<ViewStyle>; testID?: string;
   keyboardFocusOnly?: boolean;
   gold?: boolean;
+  inkFocus?: boolean;
 };
 
 /** Native targets stay still. A touch held across reflow must begin again. */
 export const MapPressable = forwardRef<ComponentRef<typeof Pressable>, Props>(function MapPressable({
   label, hint, disabled = false, selected = false, layoutRevision, onPress, children, style, testID,
-  keyboardFocusOnly = false, gold = false,
+  keyboardFocusOnly = false, gold = false, inkFocus = false,
 }, ref) {
   const [focused, setFocused] = useState(false);
   const webKeyboardFocus = keyboardFocusOnly && Platform.OS === 'web';
@@ -54,7 +56,7 @@ export const MapPressable = forwardRef<ComponentRef<typeof Pressable>, Props>(fu
       bounds.current = next;
     }}
     style={({ pressed }) => [styles.target, style, gold && styles.gold, webKeyboardFocus && styles.pointerFocus,
-      focused && styles.focus,
+      focused && (inkFocus ? styles.inkFocus : styles.focus),
       pressed && !disabled && styles.pressed, disabled && styles.disabled]}>
     {gold && <ButtonSurface style={[StyleSheet.absoluteFill, styles.goldSurface]} />}
     {children}
@@ -67,6 +69,7 @@ const styles = StyleSheet.create({
   // Android elevation belongs on the whole target so its face stays below the labels.
   goldSurface: { elevation: 0 },
   pointerFocus: { outlineWidth: 0 },
+  inkFocus: { borderColor: inkPaint.focus, outlineColor: inkPaint.focus, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 },
   focus: { borderColor: '#fff9d9', outlineColor: '#fff9d9', outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 3 },
   pressed: { opacity: 0.82 },
   disabled: { opacity: 0.38 },

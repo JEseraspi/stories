@@ -23,6 +23,6 @@ export default function SettingsRoute() {
 
   return <><StatusBar style="light" /><SettingsEntry inkArt={inkPilot} active={active} settings={settings} status={status} saving={saving} error={error}
     nickname={profile?.nickname ?? ''} onSaveNickname={saveNickname} onUpdate={update} onRetry={retry}
-    musicControl={<WelcomeMusicControl status={musicStatus} onPress={toggleMusic} />}
+    musicControl={<WelcomeMusicControl inkArt={inkPilot} status={musicStatus} onPress={toggleMusic} />}
     onRestoreDefaults={restoreDefaults} onBack={() => router.canGoBack() ? router.back() : router.replace('/')} /></>;
 }

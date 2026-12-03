@@ -5,6 +5,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { HomeButtonGlow } from '@/scenes/HomeButtonGlow';
+import { InkControlIcon } from '@/ui/art/InkControlIcon';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { ButtonSurface, buttonMaterials } from '@/ui/buttons/ButtonSurface';
 import { typography } from '@/ui/typography';
@@ -102,8 +103,9 @@ export function HomeButton({
           dimensions.current = { x, y, width, height };
         }
       }}
-      style={[styles.target, compact && styles.compactTarget,
-        focused && !unavailable && styles.focused, unavailable && styles.disabled]}>
+      style={({ pressed }) => [styles.target, compact && styles.compactTarget,
+        focused && !unavailable && (inkArt ? styles.inkFocus : styles.focused),
+        inkArt && pressed && !unavailable && styles.inkPressed, unavailable && styles.disabled]}>
       <ButtonSurface flat={inkArt ? (tone === 'gold' ? 'ink' : 'paper') : undefined} tone={tone} materialTestID="home-button-material"
         style={[styles.visual, compact && styles.compactVisual]}
         onLayout={event => {
@@ -118,15 +120,15 @@ export function HomeButton({
           <View style={[styles.labelRow, styles.trailingRow, compact && styles.compactLabelRow, inkArt && compact && styles.inkCompactRow]}>
             <Text accessible={false} style={[styles.trailingLabel,
               { color: paint.text, fontSize: (compact ? 20 : 24) * labelScale }]}>{label}</Text>
-            <Text accessible={false} style={[styles.chevron,
+            {inkArt ? <InkControlIcon name="next" color={paint.text} /> : <Text accessible={false} style={[styles.chevron,
               { color: paint.text, fontSize: (compact ? 27 : 31) * labelScale,
-                lineHeight: (compact ? 27 : 31) * labelScale }]}>{'\u203a'}</Text>
+                lineHeight: (compact ? 27 : 31) * labelScale }]}>{'\u203a'}</Text>}
           </View>
         ) : (
           <View style={[styles.labelRow, compact && styles.compactLabelRow, inkArt && compact && styles.inkCompactRow]}>
-            <View>
-              <Text accessible={false} style={[styles.icon, inkArt && compact && styles.inkCompactGlyph,
-                { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}{inkArt ? '\uFE0E' : ''}</Text>
+            <View style={inkArt && (compact ? styles.inkCompactGlyph : styles.inkGlyph)}>
+              {inkArt ? <InkControlIcon name={icon} color={paint.text} /> : <Text accessible={false} style={[styles.icon,
+                { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}</Text>}
             </View>
             <Text accessible={false} style={[styles.label,
               { color: paint.text, fontSize: (compact ? 20 : 25) * labelScale }]}>{label}</Text>
@@ -141,6 +143,8 @@ export function HomeButton({
 const styles = StyleSheet.create({
   target: { minHeight: 68, minWidth: 56, borderRadius: 36, borderWidth: 2, borderColor: 'transparent' },
   compactTarget: { minHeight: 56 },
+  inkPressed: { opacity: 0.86 },
+  inkFocus: { borderColor: inkPaint.focus, outlineColor: inkPaint.focus, outlineWidth: 2, outlineOffset: 2 },
   focused: { borderColor: '#fff9de' },
   disabled: { opacity: 0.8 },
   visual: { flex: 1, minHeight: 64 },
@@ -149,7 +153,8 @@ const styles = StyleSheet.create({
   labelRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 13, gap: 12 },
   compactLabelRow: { paddingVertical: 9 },
   inkCompactRow: { paddingHorizontal: 10, paddingVertical: 6, gap: 7 },
-  inkCompactGlyph: { width: 24 },
+  inkGlyph: { width: 30, alignItems: 'center' },
+  inkCompactGlyph: { width: 24, alignItems: 'center' },
   inkCompactBalance: { width: 14 },
   icon: { width: 30, fontSize: 26, textAlign: 'center' },
   label: { ...typography.label, flex: 1, textAlign: 'center', fontSize: 25 },

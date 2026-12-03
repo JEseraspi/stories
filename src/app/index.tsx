@@ -34,7 +34,7 @@ export default function WelcomeRoute() {
           saveError={error} onSubmit={saveNickname} onRestingChange={setResting}
           gentleMotion={settings.gentleMotion} largerText={settings.largerText} onOpenSettings={() => router.push('/settings')}
           onOpenStoryMap={() => router.push('/story-map')}
-          musicControl={<WelcomeMusicControl status={musicStatus} onPress={toggleMusic} />} />}
+          musicControl={<WelcomeMusicControl inkArt={inkPilot} status={musicStatus} onPress={toggleMusic} />} />}
     </>
   );
 }

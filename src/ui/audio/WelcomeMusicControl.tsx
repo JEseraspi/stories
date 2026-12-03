@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { InkControlIcon } from '@/ui/art/InkControlIcon';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { musicCopy } from '@/content/locales/en/music';
 
 type Props = {
   status: 'loading' | 'playing' | 'paused' | 'muted' | 'error';
   onPress: () => void;
+  inkArt?: boolean;
 };
 
 /** Native controls dispatch intent to the shared owner; no screen owns a player. */
-export function WelcomeMusicControl({ status, onPress }: Props) {
+export function WelcomeMusicControl({ status, onPress, inkArt = false }: Props) {
   const [focused, setFocused] = useState(false);
   const playing = status === 'playing';
   const loading = status === 'loading';
@@ -19,11 +22,12 @@ export function WelcomeMusicControl({ status, onPress }: Props) {
         : loading ? musicCopy.cancelHint : status === 'error' ? musicCopy.errorHint : musicCopy.playHint}
       accessibilityState={{ busy: loading, selected: playing }}
       onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} onPress={onPress}
-      style={({ pressed }) => [styles.button, focused && styles.focused,
-        pressed && styles.pressed]}>
+      style={({ pressed }) => [styles.button, focused && (inkArt ? styles.inkFocus : styles.focused),
+        pressed && (inkArt ? styles.inkPressed : styles.pressed)]}>
       <View accessible={false} importantForAccessibility="no-hide-descendants"
-        style={[styles.disc, playing && styles.playingDisc]}>
-        {loading ? <View style={styles.stop} /> : (
+        style={[styles.disc, playing && styles.playingDisc, inkArt && styles.inkDisc]}>
+        {inkArt ? <InkControlIcon name={loading ? 'stop' : playing ? 'sound' : 'mute'} color={inkPaint.light} />
+          : loading ? <View style={styles.stop} /> : (
           <View style={styles.icon}>
             <View style={styles.speakerBack} />
             <View style={styles.speakerCone} />
@@ -55,6 +59,9 @@ const styles = StyleSheet.create({
   muteSlash: { position: 'absolute', width: 30, height: 2, left: -1, top: 13,
     backgroundColor: '#ffe3a5', transform: [{ rotate: '-45deg' }] },
   stop: { width: 11, height: 11, backgroundColor: '#f2d28e', borderRadius: 1 },
+  inkDisc: { borderColor: inkPaint.border, backgroundColor: inkPaint.indigo },
+  inkFocus: { borderColor: inkPaint.light, outlineColor: inkPaint.focus, outlineWidth: 2 },
+  inkPressed: { backgroundColor: inkPaint.accent },
   focused: { borderWidth: 2, borderColor: '#fff0b6' },
   pressed: { backgroundColor: '#294260' },
 });

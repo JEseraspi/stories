@@ -8,4 +8,9 @@ export const inkPaint = {
   paper: '#f8ebd7',
   light: '#fff4df',
   accent: '#4e456f',
+  tint: '#ece3ef',
+  selected: '#ded1e8',
+  quiet: '#5e526d',
+  focus: '#4c3268',
+  trackOff: '#92839b',
 } as const;

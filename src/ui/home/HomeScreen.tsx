@@ -108,7 +108,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
         <View testID="home-composition" ref={compositionRef} collapsable={false}
           style={[styles.composition, { minHeight: height }]}
           onLayout={event => setContentHeight(event.nativeEvent.layout.height)}>
-          {inkArt ? <InkPlate scene="home" /> : <HomeScene width={width} height={contentHeight} bottomInset={insets.bottom + 16}
+          {inkArt ? <InkPlate scene="home" motionEnabled={motionEnabled} /> : <HomeScene width={width} height={contentHeight} bottomInset={insets.bottom + 16}
             motionEnabled={motionEnabled} protectedAreas={protectedAreas} />}
           <View testID="home-interface" onLayout={event => setInterfaceRect(event.nativeEvent.layout)} style={[styles.interface, {
             paddingTop: insets.top + (short ? 8 : 20),

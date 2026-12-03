@@ -74,15 +74,15 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   return <View testID="settings-page" style={[styles.root, { height }]}>
     <View ref={compositionRef} collapsable={false} testID="settings-composition" style={styles.composition}
       accessibilityElementsHidden={sheet !== null} importantForAccessibility={sheet ? 'no-hide-descendants' : 'auto'}>
-        {inkArt ? <InkPlate scene="settings" /> : <SettingsRoom width={width} height={height} artwork={artwork}
+        {inkArt ? <InkPlate scene="settings" motionEnabled={motionEnabled} /> : <SettingsRoom width={width} height={height} artwork={artwork}
           transform={{ x: roomLeft, y: roomTop, scale: roomScale }} motionEnabled={motionEnabled} protectedAreas={protectedAreas} />}
         <View testID="settings-navigation" style={[styles.navigation, {
           paddingTop: navigationTop, paddingLeft: insets.left + 20, paddingRight: insets.right + 20,
         }]} onLayout={({ nativeEvent: { layout } }) => setNavigationHeight(layout.height)}>
           <View ref={backRef} collapsable={false} style={styles.backBounds}>
-            <SettingsPressable accessibilityRole="button" accessibilityLabel={copy.back} onPress={onBack} focusStyle={styles.focus}
+            <SettingsPressable accessibilityRole="button" accessibilityLabel={copy.back} onPress={onBack} focusStyle={inkArt ? styles.inkFocus : styles.focus}
               style={({ pressed }) => [styles.backTarget, pressed && styles.pressed]}>
-              <View style={styles.backPill}><SettingsIcon name="back" size={20} color="#fff6e0" />
+              <View style={[styles.backPill, inkArt && styles.inkBack]}><SettingsIcon name="back" size={20} color="#fff6e0" />
                 <Text style={styles.backText}>{copy.back}</Text></View>
             </SettingsPressable>
           </View>
@@ -107,50 +107,50 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
             bounces={false} showsVerticalScrollIndicator={false}>
           {status !== 'ready' ? <View style={styles.recovery}>
             <Text accessibilityRole={status === 'error' ? 'alert' : 'text'} style={styles.message}>{status === 'error' ? copy.loadError : copy.loading}</Text>
-            {status === 'error' && <SettingsButton label={copy.retry} onPress={onRetry} />}
+            {status === 'error' && <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.retry} onPress={onRetry} />}
           </View> : <View testID="settings-control-groups" style={[styles.sections, short && styles.horizontalSections]}>
             <View testID="settings-sound-column" style={[styles.sections, short && styles.horizontalColumn]}>
             <View>
-              <View style={styles.labelRow}><SettingsIcon name="voice" size={25} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.voice}</Text></View>
+              <View style={styles.labelRow}><SettingsIcon name="voice" size={25} {...(inkArt ? { color: inkPaint.accent } : {})} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.voice}</Text></View>
               <View style={[styles.voiceRow, short && styles.horizontalVoiceRow]}>
-                <SettingsPressable accessibilityRole="button" accessibilityLabel={`${copy.voice}: ${copy.warmVoice}`} onPress={() => setSheet('voice')} focusStyle={styles.focus}
-                  style={({ pressed }) => [styles.select, styles.voiceSelect, short && styles.horizontalVoiceSelect, pressed && styles.pressed]}>
-                  {!short && <SettingsIcon name="voice" size={32} color="#ae7428" />}
-                  <Text style={[styles.selectText, { fontSize: settings.largerText ? 20 : short ? 17 : Math.max(15, 19 * scale) }]}>{copy.warmVoice}</Text>
-                  <SettingsIcon name="chevron" size={17} />
+                <SettingsPressable accessibilityRole="button" accessibilityLabel={`${copy.voice}: ${copy.warmVoice}`} onPress={() => setSheet('voice')} focusStyle={inkArt ? styles.inkFocus : styles.focus}
+                  style={({ pressed }) => [styles.select, inkArt && styles.inkSelect, styles.voiceSelect, short && styles.horizontalVoiceSelect, pressed && styles.pressed]}>
+                  {!short && <SettingsIcon name="voice" size={32} color={inkArt ? inkPaint.accent : "#ae7428"} />}
+                  <Text style={[styles.selectText, inkArt && styles.inkText, { fontSize: settings.largerText ? 20 : short ? 17 : Math.max(15, 19 * scale) }]}>{copy.warmVoice}</Text>
+                  <SettingsIcon name="chevron" size={17} {...(inkArt ? { color: inkPaint.accent } : {})} />
                 </SettingsPressable>
-                <SettingsPressable accessibilityRole="button" accessibilityLabel="Preview voice" onPress={() => setSheet('preview')} focusStyle={styles.focus}
+                <SettingsPressable accessibilityRole="button" accessibilityLabel="Preview voice" onPress={() => setSheet('preview')} focusStyle={inkArt ? styles.inkFocus : styles.focus}
                   style={({ pressed }) => [styles.previewTarget, short && styles.horizontalPreview, pressed && styles.pressed]}>
-                  <View style={styles.previewCircle}><View style={styles.previewInner}><SettingsIcon name="play" size={25} color="#fff7b9" /></View></View>
+                  <View style={[styles.previewCircle, inkArt && styles.inkPreviewOuter]}><View style={[styles.previewInner, inkArt && styles.inkPreviewInner]}><SettingsIcon name="play" size={25} color={inkArt ? inkPaint.light : "#fff7b9"} /></View></View>
                   {!short && <Text style={styles.previewText}>{copy.preview}</Text>}
                 </SettingsPressable>
               </View>
             </View>
             <View>
-              <View style={styles.labelRow}><SettingsIcon name="volume" size={25} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.volume}</Text></View>
-              <SettingsVolume compact label={copy.volume} value={settings.volume} onChange={volume => update({ volume })} />
+              <View style={styles.labelRow}><SettingsIcon name="volume" size={25} {...(inkArt ? { color: inkPaint.accent } : {})} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.volume}</Text></View>
+              <SettingsVolume inkArt={inkArt} compact label={copy.volume} value={settings.volume} onChange={volume => update({ volume })} />
             </View>
             </View>
             <View testID="settings-preferences-column" style={[styles.sections, short && styles.horizontalColumn]}>
             <View style={short && styles.horizontalLanguage}>
-              <View style={styles.labelRow}><SettingsIcon name="language" size={25} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.language}</Text></View>
-              <SettingsPressable accessibilityRole="button" accessibilityLabel={`${copy.language}: ${copy.english}`} onPress={() => setSheet('language')} focusStyle={styles.focus}
-                style={({ pressed }) => [styles.select, styles.languageSelect, short && styles.horizontalLanguageSelect, pressed && styles.pressed]}>
-                <Text style={styles.selectText}>{copy.english}</Text><SettingsIcon name="chevron" size={17} />
+              <View style={styles.labelRow}><SettingsIcon name="language" size={25} {...(inkArt ? { color: inkPaint.accent } : {})} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.language}</Text></View>
+              <SettingsPressable accessibilityRole="button" accessibilityLabel={`${copy.language}: ${copy.english}`} onPress={() => setSheet('language')} focusStyle={inkArt ? styles.inkFocus : styles.focus}
+                style={({ pressed }) => [styles.select, inkArt && styles.inkSelect, styles.languageSelect, short && styles.horizontalLanguageSelect, pressed && styles.pressed]}>
+                <Text style={[styles.selectText, inkArt && styles.inkText, inkArt && settings.largerText && { fontSize: 20 }]}>{copy.english}</Text><SettingsIcon name="chevron" size={17} {...(inkArt ? { color: inkPaint.accent } : {})} />
               </SettingsPressable>
             </View>
-            <SettingsToggle label={copy.gentleMotion} value={settings.gentleMotion} onChange={gentleMotion => update({ gentleMotion })}>
-              <SettingsIcon name="leaf" size={29} color="#747b2b" />
+            <SettingsToggle inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.gentleMotion} value={settings.gentleMotion} onChange={gentleMotion => update({ gentleMotion })}>
+              <SettingsIcon name="leaf" size={29} color={inkArt ? inkPaint.accent : "#747b2b"} />
             </SettingsToggle>
-            <SettingsPressable accessibilityRole="button" accessibilityLabel={copy.grownups} onPress={() => setSheet('gate')} focusStyle={styles.focus}
-              style={({ pressed }) => [styles.grownups, pressed && styles.pressed]}>
-              <SettingsIcon name="grownups" size={28} /><Text style={[styles.label, styles.grownupsLabel, { fontSize: textSize }]}>{copy.grownups}</Text>
-              <View style={styles.rightChevron}><SettingsIcon name="chevron" size={20} /></View>
+            <SettingsPressable accessibilityRole="button" accessibilityLabel={copy.grownups} onPress={() => setSheet('gate')} focusStyle={inkArt ? styles.inkFocus : styles.focus}
+              style={({ pressed }) => [styles.grownups, inkArt && styles.inkSelect, pressed && styles.pressed]}>
+              <SettingsIcon name="grownups" size={28} {...(inkArt ? { color: inkPaint.accent } : {})} /><Text style={[styles.label, styles.grownupsLabel, { fontSize: textSize }]}>{copy.grownups}</Text>
+              <View style={styles.rightChevron}><SettingsIcon name="chevron" size={20} {...(inkArt ? { color: inkPaint.accent } : {})} /></View>
             </SettingsPressable>
             </View>
           </View>}
           {error && status === 'ready' && <View style={styles.saveError}>
-            <Text accessibilityRole="alert" style={styles.smallText}>{copy.saveError}</Text><SettingsButton label={copy.retry} onPress={onRetry} />
+            <Text accessibilityRole="alert" style={styles.smallText}>{copy.saveError}</Text><SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.retry} onPress={onRetry} />
           </View>}
           </ScrollView>
           </View>
@@ -164,21 +164,21 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           <View accessibilityViewIsModal style={[styles.sheet, inkArt && styles.inkCard]}>
             <Text accessibilityRole="header" style={styles.sheetTitle}>{title}</Text>
             {(sheet === 'voice' || sheet === 'preview') && <>
-              <SettingsButton label={copy.warmVoice} selected onPress={close}><View style={styles.labelRow}>
-                <SettingsIcon name="check" size={22} /><Text style={styles.message}>{copy.warmVoice}</Text>
+              <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.warmVoice} selected onPress={close}><View style={styles.labelRow}>
+                <SettingsIcon name="check" size={22} {...(inkArt ? { color: inkPaint.accent } : {})} /><Text style={styles.message}>{copy.warmVoice}</Text>
               </View></SettingsButton>
               <Text style={styles.message}>{sheet === 'preview' ? copy.previewUnavailable : copy.voiceInfo}</Text>
             </>}
-            {sheet === 'language' && <><SettingsButton label={copy.english} selected onPress={close} /><Text style={styles.message}>{copy.languageInfo}</Text></>}
+            {sheet === 'language' && <><SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.english} selected onPress={close} /><Text style={styles.message}>{copy.languageInfo}</Text></>}
             {sheet === 'gate' && <>
               <Text style={styles.message}>{readingQuestion ? 'Which word names the light in the night sky?' : 'To open grown-up settings, type the word MOON.'}</Text>
-              {readingQuestion ? <View style={styles.options}>{['Moon', 'Tree', 'Sea'].map(word => <SettingsButton key={word} label={word}
+              {readingQuestion ? <View style={styles.options}>{['Moon', 'Tree', 'Sea'].map(word => <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} key={word} label={word}
                 onPress={() => word === 'Moon' ? openGrownups() : setGateError(true)} />)}</View> : <>
                 <TextInput accessibilityLabel="Grown-up reading check" value={answer} onChangeText={value => { setAnswer(value); setGateError(false); }}
-                  autoCapitalize="characters" autoCorrect={false} maxLength={20} style={styles.input}
+                  autoCapitalize="characters" autoCorrect={false} maxLength={20} style={[styles.input, inkArt && styles.inkInput]}
                   onSubmitEditing={() => answer.trim().toUpperCase() === 'MOON' ? openGrownups() : setGateError(true)} />
-                <SettingsButton label="Open grown-up settings" onPress={() => answer.trim().toUpperCase() === 'MOON' ? openGrownups() : setGateError(true)} />
-                <SettingsButton label="Use a reading question instead" onPress={() => { setReadingQuestion(true); setGateError(false); }} />
+                <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label="Open grown-up settings" onPress={() => answer.trim().toUpperCase() === 'MOON' ? openGrownups() : setGateError(true)} />
+                <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label="Use a reading question instead" onPress={() => { setReadingQuestion(true); setGateError(false); }} />
               </>}
               {gateError && <Text accessibilityRole="alert" style={styles.smallText}>Please read the question and try again.</Text>}
             </>}
@@ -186,36 +186,36 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
               <Text accessibilityRole="header" style={styles.subheading}>Your explorer</Text>
               <Text style={styles.message}>Name or nickname</Text>
               <TextInput accessibilityLabel="Name or nickname" value={draftName} onChangeText={value => { setDraftName(value); setNameStatus('idle'); }}
-                autoCorrect={false} style={styles.input} editable={nameStatus !== 'saving'} />
-              <SettingsButton label={nameStatus === 'saving' ? 'Saving name…' : 'Save name'} disabled={nameStatus === 'saving'} onPress={() => {
+                autoCorrect={false} style={[styles.input, inkArt && styles.inkInput]} editable={nameStatus !== 'saving'} />
+              <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={nameStatus === 'saving' ? 'Saving name…' : 'Save name'} disabled={nameStatus === 'saving'} onPress={() => {
                 setNameStatus('saving'); void onSaveNickname(draftName).then(ok => setNameStatus(ok ? 'saved' : 'error'), () => setNameStatus('error'));
               }} />
               {nameStatus === 'error' && <Text accessibilityRole="alert" style={styles.smallText}>Use 1–24 letters or characters. If the name looks right, try saving again.</Text>}
               {nameStatus === 'saved' && <Text accessibilityRole="status" style={styles.smallText}>Name saved.</Text>}
               <Text accessibilityRole="header" style={styles.subheading}>Sound</Text>
-              <SettingsToggle label="Mute all sound" value={settings.muted} onChange={muted => update({ muted })} />
-              <Text style={styles.message}>Narration</Text><SettingsVolume label="Narration volume" value={settings.volume} onChange={volume => update({ volume })} />
-              <Text style={styles.message}>Music</Text><SettingsVolume label="Music volume" value={settings.musicVolume} onChange={musicVolume => update({ musicVolume })} />
-              <Text style={styles.message}>Sound effects</Text><SettingsVolume label="Sound effects volume" value={settings.effectsVolume} onChange={effectsVolume => update({ effectsVolume })} />
+              <SettingsToggle inkArt={inkArt} largerText={inkArt && settings.largerText} label="Mute all sound" value={settings.muted} onChange={muted => update({ muted })} />
+              <Text style={styles.message}>Narration</Text><SettingsVolume inkArt={inkArt} label="Narration volume" value={settings.volume} onChange={volume => update({ volume })} />
+              <Text style={styles.message}>Music</Text><SettingsVolume inkArt={inkArt} label="Music volume" value={settings.musicVolume} onChange={musicVolume => update({ musicVolume })} />
+              <Text style={styles.message}>Sound effects</Text><SettingsVolume inkArt={inkArt} label="Sound effects volume" value={settings.effectsVolume} onChange={effectsVolume => update({ effectsVolume })} />
               <Text accessibilityRole="header" style={styles.subheading}>Reading support</Text>
-              <View style={styles.options}>{(['read-to-me', 'read-together'] as const).map(mode => <SettingsButton key={mode}
+              <View style={styles.options}>{(['read-to-me', 'read-together'] as const).map(mode => <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} key={mode}
                 label={mode === 'read-to-me' ? 'Read to me' : 'Read together'} selected={settings.readingMode === mode} onPress={() => update({ readingMode: mode })} />)}</View>
-              <SettingsToggle label="Captions" value={settings.captions} onChange={captions => update({ captions })} />
-              <SettingsToggle label="Spoken choice help" value={settings.spokenChoices} onChange={spokenChoices => update({ spokenChoices })} />
-              <SettingsToggle label="Larger text" value={settings.largerText} onChange={largerText => update({ largerText })} />
+              <SettingsToggle inkArt={inkArt} largerText={inkArt && settings.largerText} label="Captions" value={settings.captions} onChange={captions => update({ captions })} />
+              <SettingsToggle inkArt={inkArt} largerText={inkArt && settings.largerText} label="Spoken choice help" value={settings.spokenChoices} onChange={spokenChoices => update({ spokenChoices })} />
+              <SettingsToggle inkArt={inkArt} largerText={inkArt && settings.largerText} label="Larger text" value={settings.largerText} onChange={largerText => update({ largerText })} />
               <Text accessibilityRole="header" style={styles.subheading}>Bedtime reminder</Text>
-              <View style={styles.options}>{([0, 5, 10, 15] as const).map(minutes => <SettingsButton key={minutes}
+              <View style={styles.options}>{([0, 5, 10, 15] as const).map(minutes => <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} key={minutes}
                 label={minutes === 0 ? 'Off' : `${minutes} minutes`} selected={settings.bedtimeMinutes === minutes} onPress={() => update({ bedtimeMinutes: minutes })} />)}</View>
               <Text style={styles.smallText}>The reminder will be used during story time.</Text>
               <Text accessibilityRole="header" style={styles.subheading}>Settings</Text>
               <Text style={styles.smallText}>{error ? copy.saveError : saving ? 'Saving your changes…' : 'Your settings save automatically.'}</Text>
-              {error && <SettingsButton label={copy.retry} onPress={onRetry} />}
-              <SettingsButton label="Restore default settings" onPress={() => setSheet('defaults')} />
+              {error && <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.retry} onPress={onRetry} />}
+              <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label="Restore default settings" onPress={() => setSheet('defaults')} />
             </>}
             {sheet === 'defaults' && <><Text style={styles.message}>Restore sound, reading, motion, and reminder settings to their defaults? Your name and story progress will be kept.</Text>
-              <SettingsButton label="Restore defaults" onPress={() => { onRestoreDefaults(); setSheet('grownups'); }} />
-              <SettingsButton label={copy.cancel} onPress={() => setSheet('grownups')} /></>}
-            <SettingsButton label={sheet === 'gate' ? copy.cancel : copy.done} onPress={close} />
+              <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label="Restore defaults" onPress={() => { onRestoreDefaults(); setSheet('grownups'); }} />
+              <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.cancel} onPress={() => setSheet('grownups')} /></>}
+            <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={sheet === 'gate' ? copy.cancel : copy.done} onPress={close} />
           </View>
         </ScrollView>
       </View>
@@ -234,6 +234,13 @@ const styles = StyleSheet.create({
   horizontalCard: { backgroundColor: '#fff1d8', borderColor: '#d5a660', borderWidth: 2, borderRadius: 26,
     boxShadow: '0px 5px 18px #170d1555' },
   title: { ...typography.heading, color: '#793e26', textAlign: 'center', position: 'absolute', left: 20, right: 20 },
+  inkInput: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, color: inkPaint.pencil },
+  inkText: { color: inkPaint.pencil },
+  inkSelect: { backgroundColor: inkPaint.light, borderColor: inkPaint.border },
+  inkFocus: { outlineColor: inkPaint.focus, outlineWidth: 3, outlineOffset: 2 },
+  inkBack: { borderColor: inkPaint.border, backgroundColor: inkPaint.indigo },
+  inkPreviewOuter: { borderColor: inkPaint.border, backgroundColor: inkPaint.light },
+  inkPreviewInner: { borderColor: inkPaint.indigo, backgroundColor: inkPaint.indigo, boxShadow: 'none' },
   inkCard: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border, borderWidth: 1, borderRadius: 24 },
   horizontalTitle: { position: 'relative', top: 0, left: 0, right: 0, marginBottom: 4, lineHeight: 35, flexShrink: 0 },
   horizontalSections: { flexDirection: 'row', gap: 20, alignItems: 'flex-start' },

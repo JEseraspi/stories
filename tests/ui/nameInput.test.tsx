@@ -100,3 +100,13 @@ test('editing can be disabled and restored without changing the controlled text'
   expect(screen.getByLabelText('Nickname')).toHaveProp('value', 'Mia');
   expect(changed).not.toHaveBeenCalled();
 });
+
+test('ink title treatment keeps focus and validation distinct', async () => {
+  const props = { value: 'Mia', accessibilityLabel: 'Ink nickname' };
+  const { rerender } = await render(<NameInput {...props} inkArt />);
+  await fireEvent(screen.getByLabelText('Ink nickname'), 'focus');
+  expect(screen.getByLabelText('Ink nickname')).toHaveStyle({ borderColor: '#4c3268' });
+  await rerender(<NameInput {...props} inkArt invalid />);
+  expect(screen.getByLabelText('Ink nickname')).toHaveStyle({ borderColor: '#993d2f' });
+  expect(screen.getByLabelText('Ink nickname')).toHaveProp('value', 'Mia');
+});

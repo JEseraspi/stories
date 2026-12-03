@@ -6,6 +6,7 @@ import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-nativ
 import { bibiBellaCopy } from '@/content/locales/en/bibiBella';
 import { bibiBellaStory } from '@/content/stories/bibiBella';
 import type { StoryCheckpoint } from '@/game/storyTypes';
+import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { BibiBellaScene } from '@/scenes/BibiBellaScene';
 import { InkPlate } from '@/ui/art/InkPlate';
 import { inkPaint } from '@/ui/art/inkPilot';
@@ -27,7 +28,7 @@ type Props = {
   narrationMuted?: boolean; readTogether?: boolean; narrationFinished?: boolean; narrationReady?: boolean;
 };
 
-function SmallIcon({ name, color = '#573c34', size = 25 }: { name: string; color?: string; size?: number }) {
+function SmallIcon({ name, color = '#573c34', size = 25 }: { name: string; color?: string | undefined; size?: number }) {
   return <Svg accessible={false} width={size} height={size} viewBox="0 0 24 24" fill="none"
     stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
     {name === 'pause' ? <Path d="M8 5V19M16 5V19" strokeWidth={4} />
@@ -60,10 +61,15 @@ function StorybookPaint({ paper = false }: { paper?: boolean }) {
 }
 
 /** Large picture cues accompany short, native labels. No scenic precision tap is required. */
-function ChoicePicture({ index, sceneId }: { index: number; sceneId: string }) {
-  const color = index === 0 ? '#9b6518' : '#376f8f';
-  return <View style={[styles.choicePicture, { backgroundColor: index === 0 ? '#fff0be' : '#e2f3f9' }]}>
-    <Svg accessible={false} width={38} height={38} viewBox="0 0 40 40" fill="none" stroke={color}
+function ChoicePicture({ index, sceneId, compact = false, inkArt = false }: {
+  index: number; sceneId: string; compact?: boolean; inkArt?: boolean;
+}) {
+  const color = inkArt ? inkPaint.indigo : index === 0 ? '#9b6518' : '#376f8f';
+  const size = compact ? 27 : 38;
+  return <View testID={`story-choice-picture-${index}`} accessible={false} importantForAccessibility="no-hide-descendants"
+    style={[styles.choicePicture, compact && inkStyles.compactPicture,
+      { backgroundColor: inkArt ? inkPaint.tint : index === 0 ? '#fff0be' : '#e2f3f9' }]}>
+    <Svg accessible={false} width={size} height={size} viewBox="0 0 40 40" fill="none" stroke={color}
       strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
       {sceneId === 'dewdrop' ? index === 0
         ? <Path d="M20 5C17 12 10 18 10 25A10 10 0 0 0 30 25C30 18 23 12 20 5ZM15 25Q15 29 19 30" fill="#a8dceb" />
@@ -101,6 +107,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   const feedback = checkpoint?.phase === 'feedback';
   const complete = checkpoint?.phase === 'complete';
   const overlay = paused || resting || restartConfirm;
+  const { motionEnabled: inkMotionEnabled } = useSceneActivity(inkDewdrop && active && !overlay, gentleMotion);
   const usableWidth = Math.max(0, width - insets.left - insets.right);
   const usableHeight = Math.max(0, height - insets.top - insets.bottom);
   const short = usableHeight < 470;
@@ -115,6 +122,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   const stageWidth = Math.max(1, spreadWidth - panelWidth);
   const stageHeight = Math.max(1, usableHeight - (short ? 66 : 88) - bookInset - 8);
   const captionInReading = short || largerText || fontScale > 1.2;
+  const compactDecision = inkArt && short && !!checkpoint && !speaking && !feedback && !complete;
   const textSize = largerText ? 25 : short ? 19 : 22;
   const revision = `${width}:${height}:${fontScale}:${largerText}:${insets.left}:${insets.right}:${insets.top}:${insets.bottom}:${checkpoint?.revision}:${overlay}`;
   const disabled = busy || !active || overlay || loading || !!error;
@@ -142,7 +150,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   }, []);
   useEffect(() => {
     readingScroll.current?.scrollTo({ y: 0, animated: false });
-  }, [scene.id, feedback, complete]);
+  }, [scene.id, feedback, complete, compactDecision]);
   useEffect(() => {
     if (!active) return;
     const back = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -154,59 +162,61 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
 
   const button = (label: string, action: () => void, icon?: string, secondary = false, dialogAction = false) =>
     <MapPressable label={label} layoutRevision={revision} disabled={busy || !active}
-      onPress={action} style={[styles.action, secondary && styles.secondary,
+      onPress={action} inkFocus={inkArt} style={[styles.action, secondary && styles.secondary,
+        inkArt && (secondary ? inkStyles.secondary : inkStyles.action),
         dialogAction && styles.modalAction, simpleChoices && !dialogAction && styles.simpleAction]}>
-      <ButtonSurface tone={secondary ? 'teal' : 'gold'} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
+      <ButtonSurface tone={secondary ? 'teal' : 'gold'} flat={inkArt ? (secondary ? 'paper' : 'ink') : undefined} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
       <Text accessible={false} style={[styles.actionLabel, secondary && styles.secondaryLabel,
+        inkArt && (secondary ? inkStyles.pencil : inkStyles.light),
         dialogAction && { fontSize: 20 * dialogTextScale, lineHeight: 29 * dialogTextScale }]}>{label}</Text>
-      {icon && (!simpleChoices || dialogAction) && <SmallIcon name={icon} color={secondary ? '#fff3d4' : '#55351e'} />}
+      {icon && (!simpleChoices || dialogAction) && <SmallIcon name={icon} color={inkArt ? (secondary ? inkPaint.pencil : inkPaint.light) : secondary ? '#fff3d4' : '#55351e'} />}
     </MapPressable>;
   const dialogButton = (label: string, action: () => void, icon?: string, secondary = false) =>
     button(label, action, icon, secondary, true);
 
-  return <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom,
+  return <View style={[styles.root, inkArt && inkStyles.shell, { paddingTop: insets.top, paddingBottom: insets.bottom,
     paddingLeft: insets.left, paddingRight: insets.right }]}>
     <View style={styles.playSurface} accessibilityElementsHidden={overlay}
       importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} aria-hidden={overlay}>
       <View testID="story-play-toolbar" style={[styles.topBar, { minHeight: short ? 66 : 88 },
-        compactToolbar && styles.compactToolbar]}>
+        compactToolbar && styles.compactToolbar, inkArt && inkStyles.shell]}>
         <MapPressable label="Pause story" layoutRevision={revision} onPress={onPause} disabled={disabled || complete}
-          style={[styles.toolbarButton, !compactToolbar && styles.pauseButton]}>
-          <SmallIcon name="pause" color="#ffdf9c" size={20} />
-          {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>Pause</Text>}
+          style={[styles.toolbarButton, inkArt && inkStyles.toolbarButton, !compactToolbar && styles.pauseButton]}>
+          <SmallIcon name="pause" color={inkArt ? inkPaint.light : "#ffdf9c"} size={20} />
+          {!compactToolbar && <Text accessible={false} style={[styles.narrationButtonText, inkArt && inkStyles.light]}>Pause</Text>}
         </MapPressable>
         {!compactToolbar && <View style={styles.heading}>
-          <Text style={styles.bookTitle}>Bibi & Bella</Text>
+          <Text style={[styles.bookTitle, inkArt && inkStyles.light]}>Bibi & Bella</Text>
           <Text style={styles.bookSubtitle}>A Goodnight Promise</Text>
         </View>}
         <View accessible accessibilityLabel={`Part ${sceneIndex + 1} of 4`}
           style={[styles.progress, compactToolbar && styles.compactProgress]}>
           {compactToolbar ? <Text accessible={false} style={styles.compactProgressText}>{sceneIndex + 1} / 4</Text>
             : [0, 1, 2, 3].map(index => <View key={index} style={styles.progressStep}>
-              {index > 0 && <View style={[styles.progressThread, index <= sceneIndex && styles.progressThreadReached]} />}
+              {index > 0 && <View style={[styles.progressThread, index <= sceneIndex && styles.progressThreadReached, inkArt && inkStyles.thread]} />}
               <View style={[styles.progressBead, index <= sceneIndex && styles.progressReached,
-                index === sceneIndex && styles.progressCurrent]}>
-                <Text accessible={false} style={[styles.progressNumber, index <= sceneIndex && styles.progressNumberReached]}>
+                index === sceneIndex && styles.progressCurrent, inkArt && inkStyles.bead, inkArt && index <= sceneIndex && inkStyles.beadReached]}>
+                <Text accessible={false} style={[styles.progressNumber, index <= sceneIndex && styles.progressNumberReached, inkArt && (index <= sceneIndex ? inkStyles.pencil : inkStyles.light)]}>
                   {index < sceneIndex ? '✦' : index + 1}</Text>
               </View>
             </View>)}
         </View>
         {onListen && <MapPressable label={listenLabel}
           layoutRevision={revision} onPress={onListen} disabled={disabled || !narrationReady}
-          style={[styles.toolbarButton, !compactToolbar && styles.narrationButton]}>
-          <SmallIcon name={speaking ? 'stop' : 'sound'} color="#ffdf9c" size={21} />
-          {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>{listenText}</Text>}
+          style={[styles.toolbarButton, inkArt && inkStyles.toolbarButton, !compactToolbar && styles.narrationButton]}>
+          <SmallIcon name={speaking ? 'stop' : 'sound'} color={inkArt ? inkPaint.light : "#ffdf9c"} size={21} />
+          {!compactToolbar && <Text accessible={false} style={[styles.narrationButtonText, inkArt && inkStyles.light]}>{listenText}</Text>}
         </MapPressable>}
       </View>
       <View style={[styles.storyBody, { paddingHorizontal: bookInset, paddingBottom: bookInset }]}>
-      <View style={styles.bookSpread}>
+      <View style={[styles.bookSpread, inkArt && inkStyles.bookSpread]}>
         <View style={styles.stage} testID="story-play-stage" onLayout={event => {
           const { width: measuredWidth, height: measuredHeight } = event.nativeEvent.layout;
           if (measuredWidth >= 0 && measuredHeight >= 0) setStageSize(current =>
             current?.width === measuredWidth && current.height === measuredHeight ? current
               : { width: measuredWidth, height: measuredHeight });
         }}>
-          {inkDewdrop ? <InkPlate scene="dewdrop" /> : <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
+          {inkDewdrop ? <InkPlate scene="dewdrop" motionEnabled={inkMotionEnabled} feedback={feedback} /> : <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
             narrating={speaking}
             reactionKey={`${checkpoint?.runId ?? 'loading'}:${scene.id}:${scene.choiceSlotId}`}
             {...(checkpoint?.choices[`${scene.id}:${scene.choiceSlotId}`]
@@ -214,7 +224,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             active={active && !overlay} gentleMotion={gentleMotion}
             width={stageSize?.width ?? stageWidth} height={stageSize?.height ?? stageHeight} />}
           {!inkDewdrop && <StorybookPaint />}
-          <View pointerEvents="none" style={styles.stageFrame}><StorybookCorners color="#f4d18a" inset={0} /></View>
+          <View pointerEvents="none" style={[styles.stageFrame, inkArt && inkStyles.stageFrame]}>{!inkArt && <StorybookCorners color="#f4d18a" inset={0} />}</View>
           {!captionInReading && <View pointerEvents="none" accessible={false} accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants" style={styles.sceneCaption}>
             <View style={styles.sceneEyebrow}><View style={styles.captionLine} />
@@ -223,43 +233,43 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             <Text accessible={false} style={styles.captionStar}>✧</Text>
           </View>}
         </View>
-        <View style={[styles.readingPanel, { width: panelWidth }, inkDewdrop && { backgroundColor: inkPaint.paper }]}>
-          {!inkDewdrop && <StorybookPaint paper />}
-          <StorybookSpine />
-          <View pointerEvents="none" style={styles.pageFrame} />
-          {!short && <StorybookCorners inset={10} size={44} />}
+        <View style={[styles.readingPanel, { width: panelWidth }, inkArt && inkStyles.paperPanel]}>
+          {!inkArt && <StorybookPaint paper />}
+          {!inkArt && <StorybookSpine />}
+          <View pointerEvents="none" style={[styles.pageFrame, inkArt && inkStyles.pageFrame]} />
+          {!short && !inkArt && <StorybookCorners inset={10} size={44} />}
           <ScrollView ref={readingScroll} testID="story-play-reading"
-            style={[styles.readingScroll, { marginVertical: short ? 12 : 22 }]} bounces={false}
-            contentContainerStyle={[styles.readingContent, { paddingHorizontal: short ? 22 : 36,
-              paddingTop: short ? 12 : 16, paddingBottom: short ? 12 : 16 }]}>
+            style={[styles.readingScroll, { marginVertical: compactDecision ? 4 : short ? 12 : 22 }]} bounces={false}
+            contentContainerStyle={[styles.readingContent, { paddingHorizontal: compactDecision ? 10 : short ? 22 : 36,
+              paddingTop: compactDecision ? 6 : short ? 12 : 16, paddingBottom: short ? 12 : 16 }]}>
             {loading || !checkpoint ? <View style={styles.message}>
               <Text accessibilityRole="header" style={styles.panelTitle}>{error ? 'A little pause' : 'Opening our story…'}</Text>
               <Text style={styles.helper}>{error ?? 'Bibi and Bella will be here in a moment.'}</Text>
               {error && button('Try again', onRetry)}
               {error && button('Storybooks', onLeave, 'back', true)}
             </View> : <>
-              <View style={styles.readingHeader}>
-                <View style={styles.chapterBadge}><SmallIcon name={complete ? 'moon' : 'book'} color="#956c2b" size={18} /></View>
-                <Text style={styles.partLabel}>{complete ? 'SWEET DREAMS' : `CHAPTER ${['ONE', 'TWO', 'THREE', 'FOUR'][sceneIndex]}`}</Text>
-                <View style={styles.headerRule} />
-              </View>
-              {!complete && <Text accessibilityRole="header" style={[styles.chapterTitle,
+              {!compactDecision && <View style={styles.readingHeader}>
+                <View style={[styles.chapterBadge, inkArt && inkStyles.badge]}><SmallIcon name={complete ? 'moon' : 'book'} color={inkArt ? inkPaint.accent : "#956c2b"} size={18} /></View>
+                <Text style={[styles.partLabel, inkArt && inkStyles.quiet]}>{complete ? 'SWEET DREAMS' : `CHAPTER ${['ONE', 'TWO', 'THREE', 'FOUR'][sceneIndex]}`}</Text>
+                <View style={[styles.headerRule, inkArt && inkStyles.thread]} />
+              </View>}
+              {!complete && !compactDecision && <Text accessibilityRole="header" style={[styles.chapterTitle, inkArt && inkStyles.pencil,
                 short && !largerText && fontScale <= 1.2 && { fontSize: 25, lineHeight: 33 }]}>{copy[scene.titleKey]}</Text>}
-              {!speaking && onListen && (narrationMuted || readTogether || narrationError) && <View style={styles.narrationCard}>
+              {!compactDecision && !speaking && onListen && (narrationMuted || readTogether || narrationError) && <View style={[styles.narrationCard, inkArt && inkStyles.panel]}>
                 <Text accessibilityLiveRegion="polite" style={styles.helper}>
                   {narrationMuted ? 'Story sound is off. Let’s turn it on to listen.'
                     : narrationError ? 'Let’s try the storyteller again. You can still read together.'
                       : 'Would you like to hear the story?'}</Text>
                 <MapPressable label="Read this page aloud" layoutRevision={revision}
-                  onPress={onListen} disabled={disabled || !narrationReady} style={styles.action}>
-                  <ButtonSurface style={[StyleSheet.absoluteFill, styles.actionPaint]} />
-                  <SmallIcon name="sound" /><Text accessible={false} style={styles.actionLabel}>
+                  onPress={onListen} disabled={disabled || !narrationReady} inkFocus={inkArt} style={[styles.action, inkArt && inkStyles.action]}>
+                  <ButtonSurface flat={inkArt ? "ink" : undefined} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
+                  <SmallIcon name="sound" color={inkArt ? inkPaint.light : undefined} /><Text accessible={false} style={[styles.actionLabel, inkArt && inkStyles.light]}>
                     {narrationMuted ? 'Turn sound on' : 'Read to me'}</Text>
                 </MapPressable>
               </View>}
               {complete ? <>
                 <Text accessibilityRole="header" style={[styles.panelTitle, styles.endingTitle]}>Goodnight, friends.</Text>
-                <Text style={[styles.storyText, { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
+                <Text style={[styles.storyText, inkArt && inkStyles.pencil, { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
                   {copy[bibiBellaStory.endingTextKey]}</Text>
                 <View style={[styles.endingSeal, short && styles.shortEndingSeal]}>
                   <MoonlitSeal />
@@ -272,25 +282,28 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                   onPress={() => { void onPause().then(saved => { if (saved) setRestartConfirm(true); }); }} style={styles.textButton}>
                   <Text accessible={false} style={styles.textButtonLabel}>Read again</Text></MapPressable>
               </> : <>
-                <Text accessibilityLiveRegion="polite" style={[styles.storyText,
-                  { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
-                  {feedback && checkpoint.responseTextKey ? copy[checkpoint.responseTextKey] : copy[scene.textKey]}</Text>
-                <View style={styles.divider}><StorybookRule /></View>
+                {!compactDecision && <>
+                  <Text accessibilityLiveRegion="polite" style={[styles.storyText, inkArt && inkStyles.pencil,
+                    { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
+                    {feedback && checkpoint.responseTextKey ? copy[checkpoint.responseTextKey] : copy[scene.textKey]}</Text>
+                  <View style={styles.divider}><StorybookRule /></View>
+                </>}
                 {feedback ? <>
                   <Text style={styles.helper}>{sceneIndex === 3 ? 'Our friends are ready to rest.' : 'What a lovely choice.'}</Text>
                   <MapPressable label={sceneIndex === 3 ? 'Finish story' : 'Next page'} layoutRevision={revision}
-                    onPress={() => onNext(checkpoint.revision)} disabled={disabled} style={styles.action}>
-                    <ButtonSurface style={[StyleSheet.absoluteFill, styles.actionPaint]} />
-                    <Text accessible={false} style={styles.actionLabel}>{sceneIndex === 3 ? 'Sleep tight' : 'Next page'}</Text>
-                    <SmallIcon name={sceneIndex === 3 ? 'moon' : 'next'} />
+                    onPress={() => onNext(checkpoint.revision)} disabled={disabled} inkFocus={inkArt} style={[styles.action, inkArt && inkStyles.action]}>
+                    <ButtonSurface flat={inkArt ? "ink" : undefined} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
+                    <Text accessible={false} style={[styles.actionLabel, inkArt && inkStyles.light]}>{sceneIndex === 3 ? 'Sleep tight' : 'Next page'}</Text>
+                    <SmallIcon name={sceneIndex === 3 ? 'moon' : 'next'} color={inkArt ? inkPaint.light : undefined} />
                   </MapPressable>
                 </> : speaking && !previewedChoiceId && onShowChoices ? <>
                   <Text style={styles.helper}>Listen with Bibi and Bella, or pick a choice.</Text>
                   {button('Show choices', onShowChoices)}
                 </> : <>
-                  <Text accessibilityRole="header" style={[styles.prompt, { fontSize: largerText ? 23 : 20 }]}>{copy[scene.promptKey]}</Text>
-                  <Text style={styles.choiceHint}>{choiceHelp ? 'Tap to listen. Tap again to choose.' : 'Tap one. Every choice is kind.'}</Text>
-                  <View style={styles.choices}>{scene.choices.map((choice, index) =>
+                  <Text accessibilityRole="header" style={[styles.prompt, inkArt && inkStyles.pencil, compactDecision && inkStyles.compactPrompt,
+                    { fontSize: largerText ? 23 : compactDecision ? 18 : 20 }]}>{copy[scene.promptKey]}</Text>
+                  {!compactDecision && <Text style={[styles.choiceHint, inkArt && inkStyles.quiet]}>{choiceHelp ? 'Tap to listen. Tap again to choose.' : 'Tap one. Every choice is kind.'}</Text>}
+                  <View style={[styles.choices, compactDecision && inkStyles.compactChoices]}>{scene.choices.map((choice, index) =>
                     <MapPressable key={choice.id} label={copy[choice.labelKey] ?? choice.id}
                       hint="Choose this part of the story" layoutRevision={revision} disabled={disabled}
                       selected={previewedChoiceId === choice.id}
@@ -299,16 +312,19 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                           setChoicePreview({ context: previewContext, id: choice.id }); onPreviewChoice?.(choice.id);
                         } else onChoose(choice.id, checkpoint.revision);
                       }}
-                      style={[styles.choice, index === 1 && styles.blueChoice,
-                        simpleChoices && styles.simpleChoice,
-                        previewedChoiceId === choice.id && styles.previewedChoice]}>
-                      {!simpleChoices && <ChoicePicture index={index} sceneId={scene.id} />}
+                      inkFocus={inkArt} style={[styles.choice, !inkArt && index === 1 && styles.blueChoice, inkArt && inkStyles.choice,
+                        simpleChoices && styles.simpleChoice, inkArt && simpleChoices && inkStyles.compactChoice,
+                        previewedChoiceId === choice.id && (inkArt ? inkStyles.previewedChoice : styles.previewedChoice)]}>
+                      {(inkArt || !simpleChoices) && <ChoicePicture index={index} sceneId={scene.id}
+                        inkArt={inkArt} compact={simpleChoices} />}
                       <View style={styles.choiceWords}>
-                        <Text accessible={false} style={[styles.choiceLabel, { fontSize: largerText ? 22 : 19 }]}>{copy[choice.labelKey]}</Text>
+                        <Text accessible={false} style={[styles.choiceLabel, inkArt && inkStyles.pencil, { fontSize: largerText ? 22 : 19 }]}>{copy[choice.labelKey]}</Text>
                         {previewedChoiceId === choice.id && <Text accessible={false} style={styles.confirmHint}>Tap again to choose</Text>}
                       </View>
-                      {!simpleChoices && <View style={styles.choiceArrow}><SmallIcon name="next" size={18} /></View>}
+                      {!simpleChoices && <View style={styles.choiceArrow}><SmallIcon name="next" size={18} color={inkArt ? inkPaint.accent : undefined} /></View>}
                     </MapPressable>)}</View>
+                  {compactDecision && <Text accessibilityLiveRegion="polite" style={[styles.storyText, inkStyles.pencil, inkStyles.compactStory,
+                    { fontSize: textSize, lineHeight: textSize * 1.55 }]}>{copy[scene.textKey]}</Text>}
                 </>}
               </>}
               {busy && <Text accessibilityLiveRegion="polite" style={styles.saveNote}>Keeping your place…</Text>}
@@ -336,7 +352,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
         <ScrollView testID="story-pause-scroll" style={styles.modalViewport}
           contentContainerStyle={styles.modalScroll} bounces={false}>
           <View testID="story-pause-card" onAccessibilityEscape={handleBack}
-            style={[styles.modalCard, wideDialog && styles.wideModalCard, short && styles.shortModalCard]}>
+            style={[styles.modalCard, inkArt && inkStyles.paperPanel, wideDialog && styles.wideModalCard, short && styles.shortModalCard]}>
             <View testID="story-pause-copy" style={[styles.modalCopy, wideDialog && styles.wideModalCopy]}>
               <Text accessible={false} style={styles.modalMoon}>{resting ? '☾' : restartConfirm ? '✿' : '☁'}</Text>
               <Text accessibilityRole="header" style={[styles.modalTitle,
@@ -477,4 +493,30 @@ const styles = StyleSheet.create({
   modalTitle: { ...typography.heading, color: '#513b31', fontSize: 27, lineHeight: 38, textAlign: 'center' },
   modalText: { ...typography.body, color: '#715843', fontSize: 16, lineHeight: 25, textAlign: 'center', marginVertical: 8 },
   pauseLinks: { gap: 12, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+});
+
+const inkStyles = StyleSheet.create({
+  shell: { backgroundColor: inkPaint.midnight },
+  toolbarButton: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.border },
+  action: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.indigo },
+  secondary: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
+  pencil: { color: inkPaint.pencil },
+  light: { color: inkPaint.light },
+  quiet: { color: inkPaint.quiet },
+  thread: { backgroundColor: inkPaint.border },
+  bead: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.border, shadowOpacity: 0 },
+  beadReached: { backgroundColor: inkPaint.selected, borderColor: inkPaint.light },
+  badge: { backgroundColor: inkPaint.tint, borderColor: inkPaint.border },
+  bookSpread: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
+  paperPanel: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
+  stageFrame: { borderColor: '#ede2d766' },
+  pageFrame: { borderColor: '#76668e55' },
+  panel: { backgroundColor: inkPaint.tint, borderColor: inkPaint.border },
+  choice: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, shadowOpacity: 0 },
+  compactPrompt: { lineHeight: 25, marginBottom: 6 },
+  compactChoices: { gap: 6 },
+  compactStory: { marginTop: 12 },
+  compactPicture: { width: 36, height: 36, flexShrink: 0, borderRadius: 18, borderColor: inkPaint.border },
+  compactChoice: { gap: 8 },
+  previewedChoice: { backgroundColor: inkPaint.selected, borderColor: inkPaint.focus, borderWidth: 3 },
 });

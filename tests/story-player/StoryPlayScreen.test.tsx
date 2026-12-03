@@ -28,15 +28,15 @@ function finishedProgress() {
   return progress;
 }
 function PlayableHarness({ narration = false, spokenChoices = false, pauseFails = false, atEnding = false,
-  muted = false, readTogether = false }:
-  { narration?: boolean; spokenChoices?: boolean; pauseFails?: boolean; atEnding?: boolean; muted?: boolean; readTogether?: boolean }) {
+  muted = false, readTogether = false, inkArt = false }:
+  { narration?: boolean; spokenChoices?: boolean; pauseFails?: boolean; atEnding?: boolean; muted?: boolean; readTogether?: boolean; inkArt?: boolean }) {
   const [progress, setProgress] = useState(() => atEnding ? finishedProgress() : createStoryProgress(bibiBellaStory, 'ui-run'));
   const [error, setError] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState(narration);
   return <SafeAreaProvider initialMetrics={{ frame: { x: 0, y: 0, width: 960, height: 540 },
     insets: { top: 0, bottom: 0, left: 0, right: 0 } }}>
     <StoryPlayScreen checkpoint={progress.checkpoint} busy={false} loading={false} error={error}
-      active largerText gentleMotion nickname="Mia"
+      active largerText gentleMotion inkArt={inkArt} nickname="Mia"
       onChoose={(choiceId, expectedRevision) => setProgress(current => reduceStory(bibiBellaStory, current,
         { type: 'choose', choiceId, expectedRevision }) ?? current)}
       onNext={expectedRevision => setProgress(current => reduceStory(bibiBellaStory, current,
@@ -284,4 +284,16 @@ test('read-together offers an explicit Read to me action without hiding choices 
   await fireEvent.press(within(screen.getByTestId('story-play-toolbar')).getByRole('button', { name: 'Read to me' }));
   expect(listen).toHaveBeenCalledTimes(1);
   expect(screen.getByRole('button', { name: 'Show choices' })).toBeEnabled();
+});
+
+
+test('small ink story choices keep picture cues and remain playable with narration muted', async () => {
+  Dimensions.set({ window: { width: 480, height: 270, scale: 2, fontScale: 1.5 } });
+  await render(<PlayableHarness inkArt muted />);
+  const wave = screen.getByRole('button', { name: 'Give a wave' });
+  const buzz = screen.getByRole('button', { name: 'Make a gentle buzz' });
+  expect(within(wave).getByTestId('story-choice-picture-0', { includeHiddenElements: true })).toBeOnTheScreen();
+  expect(within(buzz).getByTestId('story-choice-picture-1', { includeHiddenElements: true })).toBeOnTheScreen();
+  await fireEvent.press(wave);
+  expect(screen.getByRole('button', { name: 'Next page' })).toBeEnabled();
 });
