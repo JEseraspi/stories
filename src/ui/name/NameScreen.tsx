@@ -12,6 +12,8 @@ import { useSceneMeasurements } from '@/layout/useSceneMeasurements';
 import { NameScene } from '@/scenes/NameScene';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
+import { InkPlate } from '@/ui/art/InkPlate';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
 import { HomeButton } from '@/ui/home/HomeButton';
 import { largerTextMultiplier, typography } from '@/ui/typography';
@@ -22,6 +24,7 @@ export type NameScreenProps = {
   active?: boolean;
   gentleMotion?: boolean;
   largerText?: boolean;
+  inkArt?: boolean;
   saving?: boolean;
   saveError?: string | null;
   musicControl?: ReactNode;
@@ -29,7 +32,7 @@ export type NameScreenProps = {
 };
 
 /** Native form owns draft text; the root profile coordinator owns persistence. */
-export function NameScreen({ active = true, gentleMotion = true, largerText = false, saving = false,
+export function NameScreen({ active = true, gentleMotion = true, largerText = false, inkArt = false, saving = false,
   saveError = null, musicControl, onSubmit }: NameScreenProps) {
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -56,6 +59,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
   const short = height - insets.top - insets.bottom < 560;
   const textScale = largerText ? largerTextMultiplier : 1;
   const logoWidth = short ? 180 : 300;
+  const compactInk = inkArt && short;
   const busy = saving || localSaving;
   const { motionEnabled } = useSceneActivity(active, gentleMotion);
   const layoutRevision = `${width}:${height}:${fontScale}:${largerText}:${availableHeight}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
@@ -112,7 +116,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
       <ScrollView testID="name-scroll-content" bounces={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
         contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View testID="name-composition" ref={sceneRef} collapsable={false} style={[styles.composition, {
-          minHeight: Math.max(availableHeight, 400),
+          minHeight: inkArt ? availableHeight : Math.max(availableHeight, 400),
           flexDirection: 'row',
         }]}
           onLayout={event => {
@@ -120,16 +124,17 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
             setSceneSize(current => current.width === next.width && current.height === next.height
               ? current : { width: next.width, height: next.height });
           }}>
-          <NameScene width={sceneSize.width} height={sceneSize.height}
+          {inkArt ? <InkPlate scene="opening" /> : <NameScene width={sceneSize.width} height={sceneSize.height}
             bottomInset={insets.bottom + 22}
             motionEnabled={motionEnabled} submitting={busy} sceneryTop={brandBottom + 12}
             {...(measuredAreas?.[0] ? { protectedBrand: measuredAreas[0] } : {})}
             protectedForm={measuredAreas?.[1] ?? { x: 0, y: 0, width: sceneSize.width, height: sceneSize.height }}
-            {...(submissionAnchor ? { submissionAnchor } : {})} />
+            {...(submissionAnchor ? { submissionAnchor } : {})} />}
           <View style={[styles.welcome, {
             paddingTop: insets.top + 14,
             paddingLeft: insets.left + 24,
             paddingRight: 18,
+            ...(compactInk ? { width: '47%' } : {}),
           }]}>
             <View ref={brandRef} collapsable={false} style={[styles.brand, { maxWidth: logoWidth }]} onLayout={event => {
               const { y, height: brandHeight } = event.nativeEvent.layout;
@@ -151,20 +156,21 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                   <Ellipse cx="50" cy="50" rx="50" ry="50" fill={`url(#${brandShadowId})`} />
                 </Svg>
               </View>
-              <BrandLogo compact maxWidth={logoWidth} />
+              <BrandLogo compact maxWidth={logoWidth} inkArt={inkArt} />
             </View>
-            <View style={styles.scenicSpace} />
+            <View style={[styles.scenicSpace, compactInk && styles.inkScenicSpace]} />
           </View>
           <View ref={formRegionRef} collapsable={false} onLayout={event => setFormRegionRect(event.nativeEvent.layout)}
             style={[styles.formRegion, {
-            paddingLeft: 20,
-            paddingRight: insets.right + 20,
-            paddingTop: insets.top + 20,
-            paddingBottom: insets.bottom + (musicControl ? 64 : 24),
+            paddingLeft: compactInk ? 6 : 20,
+            paddingRight: insets.right + (compactInk ? 10 : 20),
+            ...(compactInk ? { width: '53%' } : {}),
+            paddingTop: insets.top + (compactInk ? 4 : 20),
+            paddingBottom: insets.bottom + (compactInk ? 8 : musicControl ? 64 : 24),
           }]}>
-            <View style={styles.form} onLayout={event => setFormRect(event.nativeEvent.layout)}>
-              <Text accessibilityRole="header" style={[styles.heading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{nameCopy.heading}</Text>
-              <Text style={[styles.prompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
+            <View style={[styles.form, inkArt && styles.inkForm]} onLayout={event => setFormRect(event.nativeEvent.layout)}>
+              <Text accessibilityRole="header" style={[styles.heading, inkArt && styles.inkHeading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{nameCopy.heading}</Text>
+              <Text style={[styles.prompt, inkArt && styles.inkPrompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
               <NameInput ref={input} accessibilityLabel={nameCopy.label}
                 accessibilityHint={`${validationError ?? nameCopy.nameHelp} ${nameCopy.inputHint}`}
                 descriptionId={feedbackId}
@@ -174,26 +180,26 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                 autoCapitalize="words" autoCorrect={false} autoComplete="off" textContentType="nickname"
                 editable={!busy} selectionColor="#946723" underlineColorAndroid="transparent"
                 invalid={validationError !== null}
-                style={[styles.nameField, largerText && { fontSize: 25 * textScale }]} />
-              <View style={styles.feedback}>
+                style={[styles.nameField, compactInk && styles.inkCompactField, largerText && { fontSize: 25 * textScale }]} />
+              <View style={[styles.feedback, compactInk && styles.inkFeedback]}>
                 <View style={[styles.message, error && styles.errorMessage]}>
                   {error && <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
                     style={styles.errorIcon}><Text allowFontScaling={false} style={styles.errorGlyph}>!</Text></View>}
                   <Text key={error ? submitAttempts : 'help'} nativeID={feedbackId}
                     accessibilityRole={error ? 'alert' : undefined} accessibilityLiveRegion="polite"
-                    style={[styles.feedbackText, error ? styles.errorText : styles.help,
+                    style={[styles.feedbackText, error ? styles.errorText : styles.help, inkArt && !error && styles.inkCopy, compactInk && styles.inkCompactCopy,
                       largerText && { fontSize: 16 * textScale, lineHeight: 22 * textScale }]}>{error ?? nameCopy.nameHelp}</Text>
                 </View>
               </View>
               <View onLayout={event => setActionRect(event.nativeEvent.layout)}>
                 <HomeButton label={busy ? nameCopy.saving : saveFailed && !validationError ? nameCopy.retry : nameCopy.start}
-                  icon="next" labelScale={textScale} motionEnabled={motionEnabled} loopGlow
+                  icon="next" inkArt={inkArt} compact={compactInk} labelScale={textScale} motionEnabled={motionEnabled} loopGlow
                   disabled={busy || !active} busy={busy} layoutRevision={layoutRevision}
                   onPress={() => { void submit(); }} />
               </View>
             </View>
           </View>
-          {active && musicControl && <PageMusicDock testID="name-music-dock">{musicControl}</PageMusicDock>}
+          {active && musicControl && <PageMusicDock testID="name-music-dock" side={inkArt ? "left" : "right"}>{musicControl}</PageMusicDock>}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -210,6 +216,15 @@ const styles = StyleSheet.create({
   scenicSpace: { flexGrow: 1, minHeight: 180 },
   formRegion: { width: '48%', alignItems: 'center', justifyContent: 'center' },
   form: { width: '100%', maxWidth: 410, paddingHorizontal: 12, paddingTop: 12 },
+  inkScenicSpace: { minHeight: 0 },
+  inkForm: { backgroundColor: inkPaint.paper, borderColor: '#b7a3a9', borderWidth: 1,
+    borderRadius: 20, paddingHorizontal: 9, paddingVertical: 8 },
+  inkHeading: { color: inkPaint.pencil, textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 0, fontSize: 23, lineHeight: 29 },
+  inkPrompt: { color: inkPaint.pencil, textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 0, fontSize: 16, lineHeight: 21, marginBottom: 6 },
+  inkCopy: { color: inkPaint.pencil, textShadowColor: 'transparent' },
+  inkCompactCopy: { fontSize: 14, lineHeight: 19 },
+  inkCompactField: { minHeight: 56, fontSize: 21, paddingVertical: 8 },
+  inkFeedback: { minHeight: 0, marginVertical: 1 },
   heading: { ...typography.heading, fontSize: 27, color: '#fff5dd', textAlign: 'center', lineHeight: 38,
     textShadowColor: '#27140d', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
   prompt: { ...typography.body, fontSize: 20, lineHeight: 30, textAlign: 'center', color: '#fff2d7', marginBottom: 12,

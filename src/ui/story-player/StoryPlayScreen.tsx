@@ -7,6 +7,8 @@ import { bibiBellaCopy } from '@/content/locales/en/bibiBella';
 import { bibiBellaStory } from '@/content/stories/bibiBella';
 import type { StoryCheckpoint } from '@/game/storyTypes';
 import { BibiBellaScene } from '@/scenes/BibiBellaScene';
+import { InkPlate } from '@/ui/art/InkPlate';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { ButtonSurface } from '@/ui/buttons/ButtonSurface';
 import { typography } from '@/ui/typography';
 import { MapPressable } from '@/ui/story-map/MapPressable';
@@ -19,6 +21,7 @@ type Props = {
   onChoose: (id: string, revision: number) => void; onNext: (revision: number) => void;
   onPause: () => Promise<boolean>; onResume: () => void; onLeave: () => void;
   onSettings: () => void; onRetry: () => void; onRestart: () => void;
+  inkArt?: boolean;
   onListen?: () => void; onShowChoices?: () => void; speaking?: boolean;
   spokenChoices?: boolean; onPreviewChoice?: (choiceId: string) => void; narrationError?: boolean;
   narrationMuted?: boolean; readTogether?: boolean; narrationFinished?: boolean; narrationReady?: boolean;
@@ -79,7 +82,7 @@ function ChoicePicture({ index, sceneId }: { index: number; sceneId: string }) {
 }
 
 export function StoryPlayScreen({ checkpoint, busy, loading, error, active, largerText, gentleMotion,
-  nickname, onChoose, onNext, onPause, onResume, onLeave, onSettings, onRetry, onRestart,
+  nickname, inkArt = false, onChoose, onNext, onPause, onResume, onLeave, onSettings, onRetry, onRestart,
   onListen, onShowChoices, speaking = false, spokenChoices = false, onPreviewChoice, narrationError = false,
   narrationMuted = false, readTogether = false, narrationFinished = true, narrationReady = true }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
@@ -94,6 +97,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   const scene = bibiBellaStory.scenes[sceneIndex]!;
   const copy = bibiBellaCopy as Readonly<Record<string, string>>;
   const paused = checkpoint?.paused ?? false;
+  const inkDewdrop = inkArt && scene.id === 'dewdrop';
   const feedback = checkpoint?.phase === 'feedback';
   const complete = checkpoint?.phase === 'complete';
   const overlay = paused || resting || restartConfirm;
@@ -202,14 +206,14 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             current?.width === measuredWidth && current.height === measuredHeight ? current
               : { width: measuredWidth, height: measuredHeight });
         }}>
-          <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
+          {inkDewdrop ? <InkPlate scene="dewdrop" /> : <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
             narrating={speaking}
             reactionKey={`${checkpoint?.runId ?? 'loading'}:${scene.id}:${scene.choiceSlotId}`}
             {...(checkpoint?.choices[`${scene.id}:${scene.choiceSlotId}`]
               ? { selectedChoiceId: checkpoint.choices[`${scene.id}:${scene.choiceSlotId}`] } : {})}
             active={active && !overlay} gentleMotion={gentleMotion}
-            width={stageSize?.width ?? stageWidth} height={stageSize?.height ?? stageHeight} />
-          <StorybookPaint />
+            width={stageSize?.width ?? stageWidth} height={stageSize?.height ?? stageHeight} />}
+          {!inkDewdrop && <StorybookPaint />}
           <View pointerEvents="none" style={styles.stageFrame}><StorybookCorners color="#f4d18a" inset={0} /></View>
           {!captionInReading && <View pointerEvents="none" accessible={false} accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants" style={styles.sceneCaption}>
@@ -219,8 +223,8 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             <Text accessible={false} style={styles.captionStar}>✧</Text>
           </View>}
         </View>
-        <View style={[styles.readingPanel, { width: panelWidth }]}>
-          <StorybookPaint paper />
+        <View style={[styles.readingPanel, { width: panelWidth }, inkDewdrop && { backgroundColor: inkPaint.paper }]}>
+          {!inkDewdrop && <StorybookPaint paper />}
           <StorybookSpine />
           <View pointerEvents="none" style={styles.pageFrame} />
           {!short && <StorybookCorners inset={10} size={44} />}

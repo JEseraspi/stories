@@ -5,6 +5,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { HomeButtonGlow } from '@/scenes/HomeButtonGlow';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { ButtonSurface, buttonMaterials } from '@/ui/buttons/ButtonSurface';
 import { typography } from '@/ui/typography';
 
@@ -24,6 +25,7 @@ type Props = {
   layoutRevision?: string;
   compact?: boolean;
   labelScale?: number;
+  inkArt?: boolean;
   onPress: () => void;
 };
 
@@ -32,7 +34,7 @@ const glyphs = { play: '▶', settings: '⚙', exit: '↪', moon: '☾', back: '
 /** A soft hover/focus glow leaves native button geometry still. */
 export function HomeButton({
   label, accessibilityLabel, icon, tone = 'gold', motionEnabled, loopGlow = false, disabled = false, busy = false,
-  layoutRevision, compact = false, labelScale = 1, onPress, ref,
+  layoutRevision, compact = false, labelScale = 1, inkArt = false, onPress, ref,
 }: Props) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [focused, setFocused] = useState(false);
@@ -42,7 +44,8 @@ export function HomeButton({
   const dimensions = useRef({ x: 0, y: 0, ...size });
   const cancelledPress = useRef(false);
   const pressActive = useRef(false);
-  const paint = buttonMaterials[tone];
+  const paint = inkArt ? { text: tone === 'gold' ? inkPaint.light : inkPaint.pencil }
+    : buttonMaterials[tone];
   const highlighted = !unavailable && (loopGlow || focused || hovered);
   const glow = useAnimatedStyle(() => ({
     opacity: unavailable ? 0 : motionEnabled ? attention.value : highlighted ? 1 : 0,
@@ -101,7 +104,7 @@ export function HomeButton({
       }}
       style={[styles.target, compact && styles.compactTarget,
         focused && !unavailable && styles.focused, unavailable && styles.disabled]}>
-      <ButtonSurface tone={tone} materialTestID="home-button-material"
+      <ButtonSurface flat={inkArt ? (tone === 'gold' ? 'ink' : 'paper') : undefined} tone={tone} materialTestID="home-button-material"
         style={[styles.visual, compact && styles.compactVisual]}
         onLayout={event => {
           const { width, height } = event.nativeEvent.layout;
@@ -112,7 +115,7 @@ export function HomeButton({
           <HomeButtonGlow width={size.width} height={size.height} active={highlighted} motionEnabled={motionEnabled} />
         </Animated.View>}>
         {icon === 'next' ? (
-          <View style={[styles.labelRow, styles.trailingRow, compact && styles.compactLabelRow]}>
+          <View style={[styles.labelRow, styles.trailingRow, compact && styles.compactLabelRow, inkArt && compact && styles.inkCompactRow]}>
             <Text accessible={false} style={[styles.trailingLabel,
               { color: paint.text, fontSize: (compact ? 20 : 24) * labelScale }]}>{label}</Text>
             <Text accessible={false} style={[styles.chevron,
@@ -120,14 +123,14 @@ export function HomeButton({
                 lineHeight: (compact ? 27 : 31) * labelScale }]}>{'\u203a'}</Text>
           </View>
         ) : (
-          <View style={[styles.labelRow, compact && styles.compactLabelRow]}>
+          <View style={[styles.labelRow, compact && styles.compactLabelRow, inkArt && compact && styles.inkCompactRow]}>
             <View>
-              <Text accessible={false} style={[styles.icon,
-                { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}</Text>
+              <Text accessible={false} style={[styles.icon, inkArt && compact && styles.inkCompactGlyph,
+                { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}{inkArt ? '\uFE0E' : ''}</Text>
             </View>
             <Text accessible={false} style={[styles.label,
               { color: paint.text, fontSize: (compact ? 20 : 25) * labelScale }]}>{label}</Text>
-            <View style={styles.balance} />
+            <View style={[styles.balance, inkArt && compact && styles.inkCompactBalance]} />
           </View>
         )}
       </ButtonSurface>
@@ -145,6 +148,9 @@ const styles = StyleSheet.create({
   halo: { ...StyleSheet.absoluteFill, borderRadius: 34 },
   labelRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 13, gap: 12 },
   compactLabelRow: { paddingVertical: 9 },
+  inkCompactRow: { paddingHorizontal: 10, paddingVertical: 6, gap: 7 },
+  inkCompactGlyph: { width: 24 },
+  inkCompactBalance: { width: 14 },
   icon: { width: 30, fontSize: 26, textAlign: 'center' },
   label: { ...typography.label, flex: 1, textAlign: 'center', fontSize: 25 },
   trailingRow: { justifyContent: 'center', paddingHorizontal: 16, gap: 8 },

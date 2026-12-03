@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react';
 import { useProfile } from '@/providers/ProfileProvider';
 import { useSettings } from '@/providers/SettingsProvider';
 import { useWelcomeMusic } from '@/providers/WelcomeMusicProvider';
+import { inkPilot } from '@/ui/art/inkPilot';
 import { WelcomeMusicControl } from '@/ui/audio/WelcomeMusicControl';
 import SettingsEntry from '@/ui/settings/SettingsEntry';
 
@@ -20,7 +21,7 @@ export default function SettingsRoute() {
     return () => { setActive(false); setWelcomeActive(false); };
   }, [setWelcomeActive]));
 
-  return <><StatusBar style="light" /><SettingsEntry active={active} settings={settings} status={status} saving={saving} error={error}
+  return <><StatusBar style="light" /><SettingsEntry inkArt={inkPilot} active={active} settings={settings} status={status} saving={saving} error={error}
     nickname={profile?.nickname ?? ''} onSaveNickname={saveNickname} onUpdate={update} onRetry={retry}
     musicControl={<WelcomeMusicControl status={musicStatus} onPress={toggleMusic} />}
     onRestoreDefaults={restoreDefaults} onBack={() => router.canGoBack() ? router.back() : router.replace('/')} /></>;

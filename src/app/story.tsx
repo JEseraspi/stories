@@ -6,6 +6,7 @@ import { useStorySession } from '@/game/session/StorySessionProvider';
 import { useProfile } from '@/providers/ProfileProvider';
 import { useSettings } from '@/providers/SettingsProvider';
 import { useWelcomeMusic } from '@/providers/WelcomeMusicProvider';
+import { inkPilot } from '@/ui/art/inkPilot';
 import { StoryPlayScreen } from '@/ui/story-player/StoryPlayScreen';
 
 /** Routing never owns a branch, a save, or an audio player. */
@@ -28,7 +29,7 @@ export default function StoryRoute() {
   const returnToBooks = useCallback(() => {
     void leave().then(saved => { if (saved) router.replace('/story-map'); });
   }, [leave, router]);
-  return <><StatusBar style="light" /><StoryPlayScreen
+  return <><StatusBar style="light" /><StoryPlayScreen inkArt={inkPilot}
     checkpoint={session.checkpoint} busy={session.busy} loading={session.status === 'loading'} error={session.error}
     active={active} largerText={settings.largerText} gentleMotion={settings.gentleMotion}
     {...(profile ? { nickname: profile.nickname } : {})}
