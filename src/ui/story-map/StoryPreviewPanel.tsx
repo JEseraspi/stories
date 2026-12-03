@@ -1,5 +1,5 @@
 import { type ComponentRef, type Ref, useId, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Defs, G, Image as SvgImage, LinearGradient, Mask, Path, Rect, Stop } from 'react-native-svg';
 
 import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
@@ -101,6 +101,7 @@ export function StoryPreviewPanel(props: StoryPreviewPanelProps) {
 
 function StoryPreviewContent({ selected, onClose, layoutRevision, width, height, largerText = false,
   headingRef, onStartStory, reading: controlledReading, onReadingChange, playableStatus, playActionLabel }: StoryPreviewPanelProps) {
+  const { fontScale } = useWindowDimensions();
   const [localReading, setLocalReading] = useState(false);
   const [bodyViewportHeight, setBodyViewportHeight] = useState<number | null>(null);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -112,20 +113,36 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
   const textScale = scale * (largerText ? 1.16 : 1);
   const playable = selected.availability === 'playable' && Boolean(onStartStory);
   const horizontalInset = Math.max(18, Math.min(48, width * 0.038));
-  const topInset = Math.max(16, height * 0.055);
-  const bottomInset = Math.max(16, height * 0.06);
+  const topInset = Math.max(height < 320 ? 8 : 16, height * 0.04);
+  const bottomInset = topInset;
   const columnGap = Math.max(16, Math.min(42, width * 0.035));
   const toolbarHeight = Math.max(56, 50 * scale);
   const bodyHeight = Math.max(1, height - topInset - bottomInset - toolbarHeight - 12 * scale);
-  const artworkWidth = Math.max(1, (width - horizontalInset * 2 - columnGap) * 0.52);
+  const artworkWidth = Math.max(1, (width - horizontalInset * 2 - columnGap) * (width < 620 ? 0.35 : 0.52));
   const artworkHeight = Math.max(1, bodyViewportHeight ?? bodyHeight);
+  const pinAction = !reading && !largerText && height < 420 && width >= 340 && fontScale <= 1.35;
+  const actionLabel = reading ? 'Return to story preview' : playable ? playActionLabel ?? storyMapCopy.startStory : 'Read preview';
+  const action = <MapPressable gold label={actionLabel} layoutRevision={layoutRevision} onPress={() => {
+    if (playable && !reading) onStartStory?.(selected.storyId);
+    else {
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
+      if (onReadingChange) onReadingChange(!reading);
+      else setLocalReading(value => !value);
+    }
+  }} style={[styles.action, pinAction ? styles.pinnedAction
+    : { minHeight: Math.max(56, 70 * scale), marginTop: reading ? 22 * scale : 0 }]}>
+    <Text accessible={false} style={[styles.actionText, pinAction ? styles.pinnedActionText
+      : { fontSize: Math.max(19, 28 * textScale), lineHeight: Math.max(28, 38 * textScale), paddingVertical: 12 * scale }]}>
+      {reading ? 'Back to preview' : actionLabel}
+    </Text>
+  </MapPressable>;
 
   return <View testID="story-map-preview" style={[styles.panel, { width, height }]} onAccessibilityEscape={onClose}>
     <Parchment width={width} height={height} gradientId={`${artworkId}-paper`} />
     <View testID="story-map-preview-viewport" style={[styles.viewport, {
       top: topInset, bottom: bottomInset, left: horizontalInset, right: horizontalInset,
     }]}>
-      <View testID="story-map-preview-toolbar" style={[styles.toolbar, { minHeight: toolbarHeight,
+      <View testID="story-map-preview-toolbar" style={[styles.toolbar, pinAction && styles.toolbarWithAction, { minHeight: toolbarHeight,
         marginBottom: 12 * scale }]}>
         <MapPressable gold label="Close story preview" layoutRevision={layoutRevision} onPress={onClose}
           style={[styles.close, { paddingHorizontal: 18 * scale, paddingVertical: 4 * scale,
@@ -136,6 +153,7 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
           </Svg>
           <Text accessible={false} style={[styles.closeText, { fontSize: Math.max(15, 19 * textScale) }]}>Close</Text>
         </MapPressable>
+        {pinAction && action}
       </View>
       <View testID="story-map-preview-columns" style={[styles.columns, { gap: columnGap }]}
         onLayout={event => {
@@ -182,20 +200,10 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
                 </Text>
               </View>
             </>}
-            <View style={styles.actionSpace} />
-            <MapPressable gold label={reading ? 'Return to story preview' : playable ? playActionLabel ?? storyMapCopy.startStory : 'Read preview'}
-              layoutRevision={layoutRevision} onPress={() => {
-                if (playable && !reading) onStartStory?.(selected.storyId);
-                else {
-                  scrollRef.current?.scrollTo({ y: 0, animated: false });
-                  if (onReadingChange) onReadingChange(!reading);
-                  else setLocalReading(value => !value);
-                }
-              }} style={[styles.action, { minHeight: Math.max(56, 70 * scale), marginTop: reading ? 22 * scale : 0 }]}>
-              <Text accessible={false} style={[styles.actionText, { fontSize: Math.max(19, 28 * textScale),
-                lineHeight: Math.max(28, 38 * textScale), paddingVertical: 12 * scale }]}>
-                {reading ? 'Back to preview' : playable ? playActionLabel ?? storyMapCopy.startStory : 'Read preview'}</Text>
-            </MapPressable>
+            {!pinAction && <>
+              <View style={styles.actionSpace} />
+              {action}
+            </>}
           </View>
         </ScrollView>
       </View>
@@ -210,6 +218,9 @@ const styles = StyleSheet.create({
   scroll: { flex: 1, minWidth: 0, minHeight: 0 },
   content: { flexGrow: 1 },
   toolbar: { flexDirection: 'row', justifyContent: 'flex-end', flexShrink: 0 },
+  toolbarWithAction: { justifyContent: 'space-between', gap: 12 },
+  pinnedAction: { minHeight: 56, minWidth: 0, flexShrink: 1, paddingHorizontal: 16 },
+  pinnedActionText: { fontSize: 17, lineHeight: 23 },
   close: { minWidth: 100, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 8 },
   closeText: { ...typography.label, color: buttonMaterials.gold.text },

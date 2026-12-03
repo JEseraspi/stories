@@ -17,26 +17,29 @@ export function getStoryLibraryGridLayout({ width, height, fontScale = 1, larger
   const cardWidth = Math.max(1, (safeWidth - padding - contentPaddingRight - gap * 2) / 3);
   const titleSize = clamp(safeWidth * 0.035, 28, 54);
   const headingHeight = Math.max(94, (titleSize * 1.25 + 21) * textScale + 34);
-  const footerHeight = Math.max(80, 46 * textScale + 24);
-  const scrollHeading = headingHeight + footerHeight > safeHeight * 0.48;
-  const headerHeight = scrollHeading ? 78 : headingHeight;
+  const compact = safeHeight < 440;
+  const footerHeight = Math.max(compact ? 64 : 80, 46 * textScale + (compact ? 12 : 24));
+  const headingInNavigation = compact && safeWidth >= 420 && textScale <= 1.35;
+  const scrollHeading = !headingInNavigation && headingHeight + footerHeight > safeHeight * 0.48;
+  const headerHeight = headingInNavigation ? 68 : scrollHeading ? (compact ? 66 : 78) : headingHeight;
+  const scrolledHeadingHeight = compact ? (titleSize * 1.25 + 21) * textScale + 8 : headingHeight;
   // Keep a portrait-shaped book and readable native caption. The minimum book
   // height deliberately allows vertical scrolling in short landscape windows.
-  const detailsHeight = 132 * textScale;
+  const detailsHeight = (compact ? 88 : 132) * textScale;
   const availableCardHeight = safeHeight - headerHeight - footerHeight - 16;
   const bookWidth = Math.max(1, Math.min(cardWidth - 12, 340,
-    Math.max(240, availableCardHeight - detailsHeight) / 1.32));
+    Math.max(compact ? 80 : 240, availableCardHeight - detailsHeight) / 1.32));
   const artworkHeight = bookWidth * 1.32;
   const cardHeight = artworkHeight + detailsHeight;
   const gridHeight = cardHeight;
   const contentHeight = Math.max(safeHeight - headerHeight - footerHeight,
-    gridHeight + 16 + (scrollHeading ? headingHeight : 0));
+    gridHeight + 16 + (scrollHeading ? scrolledHeadingHeight : 0));
   const panelWidth = Math.min(1280, safeWidth >= 1000 ? safeWidth * 0.8 : Math.max(1, safeWidth - 24));
   const panelHeight = Math.max(1, safeHeight >= 600 ? safeHeight * 0.72 : safeHeight - 24);
   return {
     columns: 3 as const, pageSize: 3 as const, width: safeWidth, height: safeHeight,
     padding, contentPaddingRight, gap, cardWidth, cardHeight, bookWidth, artworkHeight, headerHeight, footerHeight,
-    gridHeight, contentHeight, titleSize, labelScale, textScale, panelWidth, panelHeight, scrollHeading,
+    gridHeight, contentHeight, titleSize, labelScale, textScale, panelWidth, panelHeight, scrollHeading, scrolledHeadingHeight, compact, headingInNavigation,
     fox: foxHeight > 0 ? { x: safeWidth - foxHeight * 1.2 - 8, y: safeHeight - foxHeight - 4,
       width: foxHeight * 1.2, height: foxHeight } : null,
   };

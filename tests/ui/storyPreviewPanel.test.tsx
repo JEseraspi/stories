@@ -1,5 +1,6 @@
 import { expect, jest, test } from '@jest/globals';
-import { fireEvent, render, screen, within } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 
 import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
 import { storyCatalog } from '@/content/storyCatalog';
@@ -128,4 +129,16 @@ test('a playable registration starts only from its explicit action', async () =>
   expect(start).toHaveBeenCalledTimes(1);
   expect(start).toHaveBeenCalledWith(eagle.storyId);
   expect(screen.queryByTestId('story-map-reading-preview')).toBeNull();
+});
+
+test('short landscape exposes the playable action next to Close before any scrolling', async () => {
+  await act(() => Dimensions.set({ window: { width: 568, height: 320, scale: 2, fontScale: 1 } }));
+  const start = jest.fn();
+  await render(<StoryPreviewPanel {...panelProps} width={544} height={296}
+    selected={{ ...eagle, availability: 'playable' }} onStartStory={start} playActionLabel="Continue story" />);
+  const toolbar = within(screen.getByTestId('story-map-preview-toolbar'));
+  expect(toolbar.getByRole('button', { name: 'Close story preview' })).toBeOnTheScreen();
+  expect(within(screen.getByTestId('story-map-preview-scroll')).queryByRole('button', { name: 'Continue story' })).toBeNull();
+  await fireEvent.press(toolbar.getByRole('button', { name: 'Continue story' }));
+  expect(start).toHaveBeenCalledWith(eagle.storyId);
 });

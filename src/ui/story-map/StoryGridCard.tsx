@@ -35,7 +35,8 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
   const copy = storyMapStories[story.textKey];
   if (!copy) return null;
   const scale = layout.labelScale;
-  const baseWidth = Math.min(layout.cardWidth - 8, layout.bookWidth);
+  const compact = layout.compact;
+  const baseWidth = Math.max(1, Math.min(layout.cardWidth - 8, compact ? layout.cardWidth : layout.bookWidth));
   // Compact the paper while retaining room for large text in narrow windows.
   const paperboardWidth = Math.min(baseWidth, Math.max(baseWidth * paperboardScale, 150 * layout.textScale));
   const binding = bindings[index % bindings.length]!;
@@ -43,27 +44,27 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
     <MapPressable ref={target => onTarget(story.storyId, target)}
       label={`${copy.title}. ${story.availability === 'playable' ? 'Ready to play' : storyMapCopy.previewLabel}`} selected={selected} keyboardFocusOnly
       layoutRevision={revision} disabled={disabled} onPress={() => onSelect(story.storyId)}
-      style={styles.target}>
+      style={[styles.target, compact && styles.compactTarget]}>
       <StoryBookArtwork storyId={story.storyId} source={storyMapAssets[story.assetId]} title={copy.shortTitle}
         width={layout.bookWidth} height={layout.artworkHeight} labelScale={scale} binding={binding}
         selected={selected} clock={clock} motionEnabled={motionEnabled} phase={index * 0.23} />
       <View style={[styles.details, { width: paperboardWidth,
         // Keep the button and its shadow above the parchment's lower trim, including at larger text sizes.
-        paddingTop: 8 * scale * paperboardScale, paddingBottom: 24 * layout.textScale,
-        gap: 4 * scale * paperboardScale }]}>
+        paddingTop: (compact ? 5 : 8) * scale * paperboardScale, paddingBottom: (compact ? 10 : 24) * layout.textScale,
+        gap: (compact ? 2 : 4) * scale * paperboardScale }]}>
         <StoryBookNameplateArtwork selected={selected} />
-        <Text accessible={false} style={[styles.title, { fontSize: 20 * scale, lineHeight: 26 * scale }]}>
+        <Text accessible={false} style={[styles.title, { fontSize: (compact ? 16 : 20) * scale, lineHeight: (compact ? 20 : 26) * scale }]}>
           {copy.shortTitle}</Text>
         <View style={styles.estimate}>
-          <Svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#77402b"
+          <Svg width={compact ? 12 : 15} height={compact ? 12 : 15} viewBox="0 0 24 24" fill="none" stroke="#77402b"
             strokeWidth={1.8} accessible={false} focusable={false} aria-hidden>
             <Circle cx={12} cy={12} r={9} /><Path d="M12 6 V12 L16 14" />
           </Svg>
-          <Text accessible={false} style={[styles.duration, { fontSize: 14 * scale, lineHeight: 20 * scale }]}>
+          <Text accessible={false} style={[styles.duration, { fontSize: (compact ? 13 : 14) * scale, lineHeight: (compact ? 17 : 20) * scale }]}>
             {storyMapCopy.estimatedLength(story.estimatedMinutes)}</Text>
         </View>
-        <ButtonSurface style={styles.previewFace}>
-          <Text accessible={false} style={[styles.preview, { fontSize: 15 * scale, lineHeight: 22 * scale }]}>
+        <ButtonSurface style={[styles.previewFace, compact && styles.compactPreviewFace]}>
+          <Text accessible={false} style={[styles.preview, { fontSize: (compact ? 13 : 15) * scale, lineHeight: (compact ? 17 : 22) * scale }]}>
             {story.availability === 'playable' ? 'Play story' : storyMapCopy.previewAction}{' ›'}</Text>
         </ButtonSurface>
       </View>
@@ -73,6 +74,7 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
 
 const styles = StyleSheet.create({
   target: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 14, paddingVertical: 4 },
+  compactTarget: { paddingVertical: 2 },
   // The SVG owns the paper outline and shading; a wrapper shadow exposes a rectangle around it.
   details: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 * paperboardScale,
     marginTop: 2 },
@@ -81,5 +83,6 @@ const styles = StyleSheet.create({
   duration: { ...typography.body, color: '#713826', textAlign: 'center', flexShrink: 1 },
   previewFace: { alignSelf: 'center', minWidth: '65%', maxWidth: '100%', paddingVertical: 2, paddingHorizontal: 12,
     borderRadius: 20 },
+  compactPreviewFace: { paddingHorizontal: 6 },
   preview: { ...typography.label, color: buttonMaterials.gold.text, textAlign: 'center' },
 });

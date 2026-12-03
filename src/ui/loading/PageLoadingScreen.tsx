@@ -36,8 +36,8 @@ export function PageLoadingScreen({ message = 'Getting your story ready', gentle
   const availableWidth = Math.max(0, width - insets.left - insets.right - padding * 2);
   const usableHeight = Math.max(0, height - insets.top - insets.bottom);
   const short = usableHeight < 520;
-  const panelWidth = Math.min(440, availableWidth * 0.42);
-  const logoWidth = Math.min(panelWidth * (short ? 1.16 : 1.2), panelWidth + padding * 2, usableHeight * 0.7);
+  const panelWidth = Math.min(440, availableWidth, Math.max(220, availableWidth * 0.42));
+  const logoWidth = Math.min(panelWidth * (short ? 1.16 : 1.2), panelWidth + padding * 2, usableHeight * (short ? 0.6 : 0.7));
   const headingSize = Math.max(17, Math.min(short ? 22 : 25, panelWidth * 0.074));
 
   return (
@@ -49,7 +49,7 @@ export function PageLoadingScreen({ message = 'Getting your story ready', gentle
       {sceneryReady && !sceneryFailed
         && <LoadingFoxEyes width={width} height={height} motionEnabled={motionEnabled} />}
       <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, {
-        paddingTop: insets.top + (short ? 16 : 32), paddingBottom: insets.bottom + (short ? 16 : 32),
+        paddingTop: insets.top + (short ? 8 : 32), paddingBottom: insets.bottom + (short ? 8 : 32),
         paddingLeft: insets.left + padding, paddingRight: insets.right + padding,
       }]}>
         <View testID="loading-copy" style={[styles.panel, { width: panelWidth, gap: short ? 8 : 18 }]}>
