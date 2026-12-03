@@ -2,6 +2,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 const paths = {
   play: 'M8 5.5 18 12 8 18.5Z',
+  book: 'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14',
   settings: 'M12 3v3m0 12v3M3 12h3m12 0h3M5.65 5.65l2.1 2.1m8.5 8.5 2.1 2.1m0-12.7-2.1 2.1m-8.5 8.5-2.1 2.1',
   exit: 'M11 4H5v16h6M9 12h12m-4-4 4 4-4 4',
   moon: 'M19 15A8 8 0 0 1 9 5 8 8 0 1 0 19 15Z',

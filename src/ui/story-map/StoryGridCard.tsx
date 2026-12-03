@@ -8,6 +8,8 @@ import { storyMapAssets } from '@/content/storyMapAssets';
 import type { StoryMapEntry } from '@/game/storyCatalog';
 import type { getStoryLibraryGridLayout } from '@/layout/storyLibraryGrid';
 import { StoryBookArtwork } from '@/scenes/StoryBookArtwork';
+import { InkControlIcon } from '@/ui/art/InkControlIcon';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { ButtonSurface, buttonMaterials } from '@/ui/buttons/ButtonSurface';
 import { typography } from '@/ui/typography';
 
@@ -40,11 +42,23 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
   // Compact the paper while retaining room for large text in narrow windows.
   const paperboardWidth = Math.min(baseWidth, Math.max(baseWidth * paperboardScale, 150 * layout.textScale));
   const binding = bindings[index % bindings.length]!;
+  const playable = story.availability === 'playable';
+  const actionText = playable ? 'Play story' : storyMapCopy.previewAction;
+  const actionCue = layout.actionsAboveCovers ? (
+    <View testID={`story-card-action-${story.storyId}`}
+      style={[styles.topAction, playable ? styles.topPlay : styles.topPreview]}>
+      <InkControlIcon name={playable ? 'play' : 'book'} size={17}
+        color={playable ? inkPaint.light : inkPaint.pencil} />
+      <Text accessible={false} style={[styles.topActionText, { color: playable ? inkPaint.light : inkPaint.pencil,
+        fontSize: 14 * scale, lineHeight: 19 * scale }]}>{actionText}</Text>
+    </View>
+  ) : null;
   return <View testID={`book-${story.storyId}`} style={{ width: layout.cardWidth, minHeight: layout.cardHeight }}>
     <MapPressable ref={target => onTarget(story.storyId, target)}
       label={`${copy.title}. ${story.availability === 'playable' ? 'Ready to play' : storyMapCopy.previewLabel}`} selected={selected} keyboardFocusOnly
       layoutRevision={revision} disabled={disabled} onPress={() => onSelect(story.storyId)}
       style={[styles.target, compact && styles.compactTarget]}>
+      {actionCue}
       <StoryBookArtwork storyId={story.storyId} source={storyMapAssets[story.assetId]} title={copy.shortTitle}
         width={layout.bookWidth} height={layout.artworkHeight} labelScale={scale} binding={binding}
         selected={selected} clock={clock} motionEnabled={motionEnabled} phase={index * 0.23} />
@@ -63,10 +77,10 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
           <Text accessible={false} style={[styles.duration, { fontSize: (compact ? 13 : 14) * scale, lineHeight: (compact ? 17 : 20) * scale }]}>
             {storyMapCopy.estimatedLength(story.estimatedMinutes)}</Text>
         </View>
-        <ButtonSurface style={[styles.previewFace, compact && styles.compactPreviewFace]}>
+        {!layout.actionsAboveCovers && <ButtonSurface style={[styles.previewFace, compact && styles.compactPreviewFace]}>
           <Text accessible={false} style={[styles.preview, { fontSize: (compact ? 13 : 15) * scale, lineHeight: (compact ? 17 : 22) * scale }]}>
-            {story.availability === 'playable' ? 'Play story' : storyMapCopy.previewAction}{' ›'}</Text>
-        </ButtonSurface>
+            {actionText}{' ›'}</Text>
+        </ButtonSurface>}
       </View>
     </MapPressable>
   </View>;
@@ -75,6 +89,12 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
 const styles = StyleSheet.create({
   target: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 14, paddingVertical: 4 },
   compactTarget: { paddingVertical: 2 },
+  topAction: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 4, paddingHorizontal: 4, paddingVertical: 3, marginHorizontal: 4, marginBottom: 4,
+    borderWidth: 1, borderRadius: 12 },
+  topPlay: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.light },
+  topPreview: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
+  topActionText: { ...typography.label, textAlign: 'center', flexShrink: 1 },
   // The SVG owns the paper outline and shading; a wrapper shadow exposes a rectangle around it.
   details: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 * paperboardScale,
     marginTop: 2 },

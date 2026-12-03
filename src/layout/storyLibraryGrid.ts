@@ -18,6 +18,8 @@ export function getStoryLibraryGridLayout({ width, height, fontScale = 1, larger
   const titleSize = clamp(safeWidth * 0.035, 28, 54);
   const headingHeight = Math.max(94, (titleSize * 1.25 + 21) * textScale + 34);
   const compact = safeHeight < 440;
+  // On the shortest shelves, show each book's affordance before its cover.
+  const actionsAboveCovers = safeHeight <= 310;
   const footerHeight = Math.max(compact ? 64 : 80, 46 * textScale + (compact ? 12 : 24));
   const headingInNavigation = compact && safeWidth >= 420 && textScale <= 1.35;
   const scrollHeading = !headingInNavigation && headingHeight + footerHeight > safeHeight * 0.48;
@@ -39,7 +41,7 @@ export function getStoryLibraryGridLayout({ width, height, fontScale = 1, larger
   return {
     columns: 3 as const, pageSize: 3 as const, width: safeWidth, height: safeHeight,
     padding, contentPaddingRight, gap, cardWidth, cardHeight, bookWidth, artworkHeight, headerHeight, footerHeight,
-    gridHeight, contentHeight, titleSize, labelScale, textScale, panelWidth, panelHeight, scrollHeading, scrolledHeadingHeight, compact, headingInNavigation,
+    gridHeight, contentHeight, titleSize, labelScale, textScale, panelWidth, panelHeight, scrollHeading, scrolledHeadingHeight, compact, headingInNavigation, actionsAboveCovers,
     fox: foxHeight > 0 ? { x: safeWidth - foxHeight * 1.2 - 8, y: safeHeight - foxHeight - 4,
       width: foxHeight * 1.2, height: foxHeight } : null,
   };

@@ -86,3 +86,12 @@ test('small landscape shelves give more space to books while keeping paging targ
   expect(phone.footerHeight).toBeGreaterThanOrEqual(56);
   expect(phone.artworkHeight).toBeLessThan(taller.artworkHeight);
 });
+
+test('the shortest landscape shelves show the action before the cover, without changing the book count', () => {
+  const small = getStoryLibraryGridLayout({ width: 480, height: 270 });
+  const roomier = getStoryLibraryGridLayout({ width: 568, height: 320 });
+  expect(small.actionsAboveCovers).toBe(true);
+  expect(roomier.actionsAboveCovers).toBe(false);
+  expect(small.pageSize).toBe(3);
+  expect(small.footerHeight).toBeGreaterThanOrEqual(56);
+});
