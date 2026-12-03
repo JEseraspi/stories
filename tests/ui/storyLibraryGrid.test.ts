@@ -32,10 +32,11 @@ test.each([[1280, 720], [1366, 1024], [1920, 1080]])(
   },
 );
 
-test('short windows and larger text reserve vertical overflow instead of shrinking text controls', () => {
+test('short windows make room for vertical scrolling when text is enlarged', () => {
   const ordinary = getStoryLibraryGridLayout({ width: 844, height: 390 });
   const enlarged = getStoryLibraryGridLayout({ width: 844, height: 390, fontScale: 2, largerText: true });
-  expect(ordinary.contentHeight + ordinary.headerHeight + ordinary.footerHeight).toBeGreaterThan(390);
+  expect(ordinary.contentHeight + ordinary.headerHeight + ordinary.footerHeight).toBeLessThanOrEqual(390);
+  expect(enlarged.contentHeight + enlarged.headerHeight + enlarged.footerHeight).toBeGreaterThan(390);
   expect(enlarged.cardHeight - enlarged.artworkHeight).toBeGreaterThan(ordinary.cardHeight - ordinary.artworkHeight);
   expect(enlarged.contentHeight).toBeGreaterThan(ordinary.contentHeight);
   expect(enlarged.labelScale).toBeGreaterThan(ordinary.labelScale);
@@ -74,3 +75,14 @@ test.each([[844, 390], [1024, 768], [1280, 540]])(
     expect(layout.padding * 2 + layout.cardWidth * 3 + layout.gap * 2).toBeCloseTo(width);
   },
 );
+
+test('small landscape shelves give more space to books while keeping paging targets reachable', () => {
+  const phone = getStoryLibraryGridLayout({ width: 568, height: 320 });
+  const taller = getStoryLibraryGridLayout({ width: 568, height: 480 });
+
+  expect(phone.headingInNavigation).toBe(true);
+  expect(phone.scrollHeading).toBe(false);
+  expect(phone.headerHeight + phone.footerHeight).toBeLessThan(320 / 2);
+  expect(phone.footerHeight).toBeGreaterThanOrEqual(56);
+  expect(phone.artworkHeight).toBeLessThan(taller.artworkHeight);
+});

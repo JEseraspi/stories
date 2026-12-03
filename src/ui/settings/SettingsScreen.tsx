@@ -47,6 +47,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   const short = availableCardHeight < 680;
   const cardWidth = Math.min(short ? 700 : 460, Math.max(0, width - insets.left - insets.right - (short ? 40 : 32)));
   const cardHeight = Math.min(short ? 282 : 700, availableCardHeight);
+  const twoColumns = short && cardWidth >= (settings.largerText ? 460 : 430) && fontScale <= 1.4;
   const scale = Math.min(460, cardWidth) / 408;
   const titleTop = 27 * scale;
   const bodyTop = Math.max(99 * scale, titleTop + titleHeight + 26 * scale);
@@ -101,12 +102,12 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
             style={[styles.title, { top: titleTop, fontSize: short ? 29 : Math.max(29, 36 * scale) },
               short && styles.horizontalTitle]}>{copy.title}</Text>
           <ScrollView testID="settings-panel-scroll" style={styles.panelScroll} contentContainerStyle={styles.panelContent}
-            bounces={false} showsVerticalScrollIndicator={false}>
+            bounces={false} showsVerticalScrollIndicator={short}>
           {status !== 'ready' ? <View style={styles.recovery}>
             <Text accessibilityRole={status === 'error' ? 'alert' : 'text'} style={styles.message}>{status === 'error' ? copy.loadError : copy.loading}</Text>
             {status === 'error' && <SettingsButton label={copy.retry} onPress={onRetry} />}
-          </View> : <View testID="settings-control-groups" style={[styles.sections, short && styles.horizontalSections]}>
-            <View testID="settings-sound-column" style={[styles.sections, short && styles.horizontalColumn]}>
+          </View> : <View testID="settings-control-groups" style={[styles.sections, twoColumns && styles.horizontalSections]}>
+            <View testID="settings-sound-column" style={[styles.sections, twoColumns && styles.horizontalColumn]}>
             <View>
               <View style={styles.labelRow}><SettingsIcon name="voice" size={25} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.voice}</Text></View>
               <View style={[styles.voiceRow, short && styles.horizontalVoiceRow]}>
@@ -128,7 +129,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
               <SettingsVolume compact label={copy.volume} value={settings.volume} onChange={volume => update({ volume })} />
             </View>
             </View>
-            <View testID="settings-preferences-column" style={[styles.sections, short && styles.horizontalColumn]}>
+            <View testID="settings-preferences-column" style={[styles.sections, twoColumns && styles.horizontalColumn]}>
             <View style={short && styles.horizontalLanguage}>
               <View style={styles.labelRow}><SettingsIcon name="language" size={25} /><Text style={[styles.label, { fontSize: textSize }]}>{copy.language}</Text></View>
               <SettingsPressable accessibilityRole="button" accessibilityLabel={`${copy.language}: ${copy.english}`} onPress={() => setSheet('language')} focusStyle={styles.focus}

@@ -246,7 +246,7 @@ test('music scrolls inside the background and preserves the name draft through k
   expect(within(dock).getByRole('button', { name: 'Mute music' })).toBeOnTheScreen();
   expect(within(screen.getByTestId('name-composition')).getByTestId('name-music-dock')).toBe(dock);
   expect(within(screen.getByTestId('name-scroll-content')).getByRole('button', { name: 'Mute music' })).toBeOnTheScreen();
-  expect(dock).toHaveStyle({ position: 'absolute', bottom: 42, right: 20 });
+  expect(dock).toHaveStyle({ position: 'absolute', bottom: 42, left: 20 });
   await fireEvent.changeText(screen.getByLabelText('Your name or nickname'), 'Mia');
   await fireEvent(screen.getByTestId('name-layout-root'), 'layout', {
     persist: jest.fn(),

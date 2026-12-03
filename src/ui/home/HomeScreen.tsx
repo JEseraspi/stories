@@ -47,7 +47,12 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
   const actionsRef = useRef<ComponentRef<typeof View>>(null);
   const { motionEnabled } = useSceneActivity(active && !dialog && !resting, gentleMotion);
   const short = height - insets.top - insets.bottom < 560;
-  const logoWidth = short ? Math.min(160, width * 0.25) : 392;
+  const safeWidth = Math.max(0, width - insets.left - insets.right);
+  const panelWidth = Math.min(460, safeWidth - (short ? 24 : 44),
+    short ? Math.max(safeWidth * 0.51, Math.min(258, safeWidth * 0.68)) : safeWidth * 0.43);
+  const wideDialog = short && safeWidth >= 420 && fontScale <= 1.4;
+  const brandLane = Math.max(0, safeWidth - panelWidth - 28);
+  const logoWidth = short ? Math.min(160, brandLane) : 392;
   const layoutRevision = `${width}:${height}:${fontScale}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
   const measurementTargets = useMemo(() => short ? [panelRef, brandRef] : [panelRef], [short]);
   const measurementRevision = JSON.stringify([layoutRevision, contentHeight, interfaceRect, panelRect,
@@ -113,7 +118,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
             {short && <View ref={brandRef} collapsable={false} testID="home-brand-bounds"
               onLayout={event => setBrandRect(event.nativeEvent.layout)}
               style={{ position: 'absolute', left: insets.left + 16, top: insets.top + 8,
-                width: Math.max(0, width * 0.52 - insets.left - 32), alignItems: 'center' }}>
+                width: brandLane, alignItems: 'center' }}>
               <BrandLogo compact maxWidth={logoWidth} />
             </View>}
             <View ref={panelRef} collapsable={false} testID="home-menu-panel" onLayout={event => {
@@ -121,7 +126,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
               setPanelRect(current => current?.x === next.x && current.y === next.y
                 && current.width === next.width && current.height === next.height ? current : next);
             }} style={[styles.menuPanel, short && styles.shortPanel,
-              { width: Math.min(460, width * 0.43), maxWidth: 460 }]}>
+              { width: Math.max(0, panelWidth) }]}>
               <HomePanelFrame width={panelRect?.width ?? 0} height={panelRect?.height ?? 0}
                 motionEnabled={motionEnabled} />
               <View testID="home-heading" onLayout={event => setHeadingRect(event.nativeEvent.layout)}
@@ -159,13 +164,13 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true,
           paddingLeft: insets.left + 24, paddingRight: insets.right + 24,
         }]}>
           <ScrollView contentContainerStyle={styles.modalScroll} bounces={false}>
-            <View accessibilityViewIsModal style={[styles.dialog, short && styles.shortDialog]}>
-              <View style={[styles.dialogWords, short && styles.shortDialogWords]}>
+            <View accessibilityViewIsModal style={[styles.dialog, wideDialog && styles.shortDialog]}>
+              <View style={[styles.dialogWords, wideDialog && styles.shortDialogWords]}>
               <Text accessible={false} style={[styles.dialogMoon, short && styles.shortDialogMoon]}>☾</Text>
               <Text accessibilityRole="header" style={[styles.dialogTitle, short && styles.shortDialogTitle]}>{dialogTitle}</Text>
               <Text style={[styles.dialogMessage, short && styles.shortDialogMessage]}>{dialogMessage}</Text>
               </View>
-              <View style={[styles.dialogActions, short && styles.shortDialogActions]}>
+              <View style={[styles.dialogActions, wideDialog && styles.shortDialogActions]}>
                 {dialog === 'exit' && (
                   <HomeButton label={homeCopy.goodnight} icon="moon" compact={short} motionEnabled={false}
                     onPress={() => { setDialog(null); setResting(true); onRestingChange?.(true); }} />

@@ -28,6 +28,7 @@ function SmallIcon({ name, color = '#573c34', size = 25 }: { name: string; color
   return <Svg accessible={false} width={size} height={size} viewBox="0 0 24 24" fill="none"
     stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
     {name === 'pause' ? <Path d="M8 5V19M16 5V19" strokeWidth={4} />
+      : name === 'stop' ? <Rect x={6} y={6} width={12} height={12} rx={2} fill={color} />
       : name === 'sound' ? <><Path d="M4 9H8L13 5V19L8 15H4Z" /><Path d="M17 8Q22 12 17 16M16 11Q18 12 16 13" /></>
       : name === 'next' ? <Path d="M4 12H20M14 6L20 12L14 18" />
       : name === 'moon' ? <Path d="M19 15A8 8 0 0 1 9 5A8 8 0 1 0 19 15Z" />
@@ -99,13 +100,16 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   const usableWidth = Math.max(0, width - insets.left - insets.right);
   const usableHeight = Math.max(0, height - insets.top - insets.bottom);
   const short = usableHeight < 470;
-  const wideDialog = usableWidth >= 640;
+  const wideDialog = usableWidth >= (short ? 540 : 640) && fontScale <= 1.4;
   const dialogTextScale = largerText ? 1.16 : 1;
-  const dialogLinkWidth = 120 * Math.max(1, fontScale) * dialogTextScale;
+  const dialogLinkWidth = (short && wideDialog ? 104 : 120) * Math.max(1, fontScale) * dialogTextScale;
   const compactToolbar = usableWidth < 740 || fontScale > 1.6;
+  const showToolbarLabels = !compactToolbar || (usableWidth >= 420 && fontScale <= 1.25);
   const bookInset = short ? 8 : usableWidth >= 900 ? 20 : 12;
   const spreadWidth = Math.max(1, usableWidth - bookInset * 2 - 2);
-  const panelWidth = Math.min(spreadWidth, 520, Math.max(Math.min(300, spreadWidth * .6), spreadWidth * (short ? .48 : .4)));
+  const panelWidth = Math.min(spreadWidth, 520, Math.max(
+    Math.min(300, spreadWidth * 0.68), spreadWidth * (short ? 0.52 : 0.4)));
+  const narrowReading = panelWidth < 320;
   const simpleChoices = panelWidth < 280 || fontScale > 1.3;
   const stageWidth = Math.max(1, spreadWidth - panelWidth);
   const stageHeight = Math.max(1, usableHeight - (short ? 66 : 88) - bookInset - 8);
@@ -150,7 +154,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   const button = (label: string, action: () => void, icon?: string, secondary = false, dialogAction = false) =>
     <MapPressable label={label} layoutRevision={revision} disabled={busy || !active}
       onPress={action} style={[styles.action, secondary && styles.secondary,
-        dialogAction && styles.modalAction, simpleChoices && !dialogAction && styles.simpleAction]}>
+        dialogAction ? styles.modalAction : short && styles.shortAction, simpleChoices && !dialogAction && styles.simpleAction]}>
       <ButtonSurface tone={secondary ? 'teal' : 'gold'} style={[StyleSheet.absoluteFill, styles.actionPaint]} />
       <Text accessible={false} style={[styles.actionLabel, secondary && styles.secondaryLabel,
         dialogAction && { fontSize: 20 * dialogTextScale, lineHeight: 29 * dialogTextScale }]}>{label}</Text>
@@ -166,9 +170,9 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
       <View testID="story-play-toolbar" style={[styles.topBar, { minHeight: short ? 66 : 88 },
         compactToolbar && styles.compactToolbar]}>
         <MapPressable label="Pause story" layoutRevision={revision} onPress={onPause} disabled={disabled || complete}
-          style={[styles.toolbarButton, !compactToolbar && styles.pauseButton]}>
+          style={[styles.toolbarButton, showToolbarLabels && styles.pauseButton]}>
           <SmallIcon name="pause" color="#ffdf9c" size={20} />
-          {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>Pause</Text>}
+          {showToolbarLabels && <Text accessible={false} style={styles.narrationButtonText}>Pause</Text>}
         </MapPressable>
         {!compactToolbar && <View style={styles.heading}>
           <Text style={styles.bookTitle}>Bibi & Bella</Text>
@@ -188,9 +192,9 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
         </View>
         {onListen && <MapPressable label={listenLabel}
           layoutRevision={revision} onPress={onListen} disabled={disabled || !narrationReady}
-          style={[styles.toolbarButton, !compactToolbar && styles.narrationButton]}>
-          <SmallIcon name={speaking ? 'pause' : 'sound'} color="#ffdf9c" size={21} />
-          {!compactToolbar && <Text accessible={false} style={styles.narrationButtonText}>{listenText}</Text>}
+          style={[styles.toolbarButton, showToolbarLabels && styles.narrationButton]}>
+          <SmallIcon name={speaking ? 'stop' : 'sound'} color="#ffdf9c" size={21} />
+          {showToolbarLabels && <Text accessible={false} style={styles.narrationButtonText}>{listenText}</Text>}
         </MapPressable>}
       </View>
       <View style={[styles.storyBody, { paddingHorizontal: bookInset, paddingBottom: bookInset }]}>
@@ -224,21 +228,21 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
           <View pointerEvents="none" style={styles.pageFrame} />
           {!short && <StorybookCorners inset={10} size={44} />}
           <ScrollView ref={readingScroll} testID="story-play-reading"
-            style={[styles.readingScroll, { marginVertical: short ? 12 : 22 }]} bounces={false}
-            contentContainerStyle={[styles.readingContent, { paddingHorizontal: short ? 22 : 36,
-              paddingTop: short ? 12 : 16, paddingBottom: short ? 12 : 16 }]}>
+            style={[styles.readingScroll, { marginVertical: short ? 6 : 22 }]} bounces={false}
+            contentContainerStyle={[styles.readingContent, { paddingHorizontal: narrowReading ? 12 : short ? 18 : 36,
+              paddingTop: short ? 8 : 16, paddingBottom: short ? 8 : 16 }]}>
             {loading || !checkpoint ? <View style={styles.message}>
               <Text accessibilityRole="header" style={styles.panelTitle}>{error ? 'A little pause' : 'Opening our story…'}</Text>
               <Text style={styles.helper}>{error ?? 'Bibi and Bella will be here in a moment.'}</Text>
               {error && button('Try again', onRetry)}
               {error && button('Storybooks', onLeave, 'back', true)}
             </View> : <>
-              <View style={styles.readingHeader}>
-                <View style={styles.chapterBadge}><SmallIcon name={complete ? 'moon' : 'book'} color="#956c2b" size={18} /></View>
+              <View style={[styles.readingHeader, short && styles.shortReadingHeader]}>
+                {!short && <View style={styles.chapterBadge}><SmallIcon name={complete ? 'moon' : 'book'} color="#956c2b" size={18} /></View>}
                 <Text style={styles.partLabel}>{complete ? 'SWEET DREAMS' : `CHAPTER ${['ONE', 'TWO', 'THREE', 'FOUR'][sceneIndex]}`}</Text>
                 <View style={styles.headerRule} />
               </View>
-              {!complete && <Text accessibilityRole="header" style={[styles.chapterTitle,
+              {!complete && <Text accessibilityRole="header" style={[styles.chapterTitle, short && styles.shortChapterTitle,
                 short && !largerText && fontScale <= 1.2 && { fontSize: 25, lineHeight: 33 }]}>{copy[scene.titleKey]}</Text>}
               {!speaking && onListen && (narrationMuted || readTogether || narrationError) && <View style={styles.narrationCard}>
                 <Text accessibilityLiveRegion="polite" style={styles.helper}>
@@ -268,19 +272,19 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
                   <Text accessible={false} style={styles.textButtonLabel}>Read again</Text></MapPressable>
               </> : <>
                 <Text accessibilityLiveRegion="polite" style={[styles.storyText,
-                  { fontSize: textSize, lineHeight: textSize * 1.55 }]}>
+                  { fontSize: textSize, lineHeight: textSize * 1.55, marginBottom: short ? 8 : 0 }]}>
                   {feedback && checkpoint.responseTextKey ? copy[checkpoint.responseTextKey] : copy[scene.textKey]}</Text>
-                <View style={styles.divider}><StorybookRule /></View>
+                {!short && <View style={styles.divider}><StorybookRule /></View>}
                 {feedback ? <>
                   <Text style={styles.helper}>{sceneIndex === 3 ? 'Our friends are ready to rest.' : 'What a lovely choice.'}</Text>
                   <MapPressable label={sceneIndex === 3 ? 'Finish story' : 'Next page'} layoutRevision={revision}
-                    onPress={() => onNext(checkpoint.revision)} disabled={disabled} style={styles.action}>
+                    onPress={() => onNext(checkpoint.revision)} disabled={disabled} style={[styles.action, short && styles.shortAction]}>
                     <ButtonSurface style={[StyleSheet.absoluteFill, styles.actionPaint]} />
                     <Text accessible={false} style={styles.actionLabel}>{sceneIndex === 3 ? 'Sleep tight' : 'Next page'}</Text>
                     <SmallIcon name={sceneIndex === 3 ? 'moon' : 'next'} />
                   </MapPressable>
                 </> : speaking && !previewedChoiceId && onShowChoices ? <>
-                  <Text style={styles.helper}>Listen with Bibi and Bella, or pick a choice.</Text>
+                  {!short && <Text style={styles.helper}>Listen with Bibi and Bella, or pick a choice.</Text>}
                   {button('Show choices', onShowChoices)}
                 </> : <>
                   <Text accessibilityRole="header" style={[styles.prompt, { fontSize: largerText ? 23 : 20 }]}>{copy[scene.promptKey]}</Text>
@@ -414,11 +418,13 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: '#c6a36180', borderRadius: 12 },
   readingScroll: { flex: 1 }, readingContent: { flexGrow: 1, paddingBottom: 28 },
   readingHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 18 },
+  shortReadingHeader: { marginBottom: 6 },
   chapterBadge: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: '#c6a367', borderRadius: 15, backgroundColor: '#f5e6c6' },
   headerRule: { height: 1, flex: 1, backgroundColor: '#cfb57e' },
   partLabel: { ...typography.label, fontSize: 10, letterSpacing: 2, color: '#806137', flexShrink: 1 },
   chapterTitle: { ...typography.brand, color: '#553b30', fontSize: 31, lineHeight: 41, marginBottom: 16 },
+  shortChapterTitle: { marginBottom: 8 },
   panelTitle: { ...typography.brand, fontSize: 32, lineHeight: 44, color: '#553b30', marginBottom: 16 },
   storyText: { ...typography.body, color: '#574236' },
   divider: { marginVertical: 21 },
@@ -439,6 +445,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18, paddingVertical: 13, borderRadius: 30, backgroundColor: '#f6cf74',
     borderColor: '#b88b36', minHeight: 62, marginTop: 14 },
   actionPaint: { borderRadius: 28, elevation: 0, shadowOpacity: 0 },
+  shortAction: { paddingVertical: 7, minHeight: 56, marginTop: 8 },
   simpleAction: { paddingHorizontal: 12 },
   actionLabel: { ...typography.label, fontSize: 20, lineHeight: 29, color: '#55351e', textAlign: 'center', flexShrink: 1 },
   secondary: { backgroundColor: '#125758', borderColor: '#8f9b79' }, secondaryLabel: { color: '#fff3d4' },

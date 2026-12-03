@@ -53,7 +53,9 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
   const inFlight = useRef(false);
   const mounted = useRef(true);
   const short = height - insets.top - insets.bottom < 560;
-  const logoWidth = short ? 180 : 300;
+  const safeWidth = Math.max(0, width - insets.left - insets.right);
+  const formWidth = Math.min(safeWidth * 0.76, Math.max(safeWidth * 0.48, 290));
+  const logoWidth = short ? Math.min(180, safeWidth * 0.32) : 300;
   const busy = saving || localSaving;
   const { motionEnabled } = useSceneActivity(active, gentleMotion);
   const layoutRevision = `${width}:${height}:${fontScale}:${availableHeight}:${insets.top}:${insets.bottom}:${insets.left}:${insets.right}`;
@@ -110,7 +112,7 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
       <ScrollView testID="name-scroll-content" bounces={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
         contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View testID="name-composition" ref={sceneRef} collapsable={false} style={[styles.composition, {
-          minHeight: Math.max(availableHeight, 400),
+          minHeight: availableHeight,
           flexDirection: 'row',
         }]}
           onLayout={event => {
@@ -126,8 +128,9 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
             {...(submissionAnchor ? { submissionAnchor } : {})} />
           <View style={[styles.welcome, {
             paddingTop: insets.top + 14,
-            paddingLeft: insets.left + 24,
-            paddingRight: 18,
+            width: safeWidth - formWidth + insets.left,
+            paddingLeft: insets.left + (short ? 8 : 24),
+            paddingRight: short ? 8 : 18,
           }]}>
             <View ref={brandRef} collapsable={false} style={[styles.brand, { maxWidth: logoWidth }]} onLayout={event => {
               const { y, height: brandHeight } = event.nativeEvent.layout;
@@ -151,18 +154,19 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
               </View>
               <BrandLogo compact maxWidth={logoWidth} />
             </View>
-            <View style={styles.scenicSpace} />
+            <View style={[styles.scenicSpace, short && styles.shortScenicSpace]} />
           </View>
           <View ref={formRegionRef} collapsable={false} onLayout={event => setFormRegionRect(event.nativeEvent.layout)}
             style={[styles.formRegion, {
-            paddingLeft: 20,
-            paddingRight: insets.right + 20,
-            paddingTop: insets.top + 20,
-            paddingBottom: insets.bottom + (musicControl ? 64 : 24),
+            width: formWidth + insets.right,
+            paddingLeft: short ? 8 : 20,
+            paddingRight: insets.right + (short ? 12 : 20),
+            paddingTop: insets.top + (short ? 8 : 20),
+            paddingBottom: insets.bottom + (short ? 8 : musicControl ? 64 : 24),
           }]}>
-            <View style={styles.form} onLayout={event => setFormRect(event.nativeEvent.layout)}>
-              <Text accessibilityRole="header" style={styles.heading}>{nameCopy.heading}</Text>
-              <Text style={styles.prompt}>{nameCopy.prompt}</Text>
+            <View style={[styles.form, short && styles.shortForm]} onLayout={event => setFormRect(event.nativeEvent.layout)}>
+              <Text accessibilityRole="header" style={[styles.heading, short && styles.shortHeading]}>{nameCopy.heading}</Text>
+              <Text style={[styles.prompt, short && styles.shortPrompt]}>{nameCopy.prompt}</Text>
               <NameInput ref={input} accessibilityLabel={nameCopy.label}
                 accessibilityHint={`${validationError ?? nameCopy.nameHelp} ${nameCopy.inputHint}`}
                 descriptionId={feedbackId}
@@ -172,8 +176,8 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
                 autoCapitalize="words" autoCorrect={false} autoComplete="off" textContentType="nickname"
                 editable={!busy} selectionColor="#946723" underlineColorAndroid="transparent"
                 invalid={validationError !== null}
-                style={styles.nameField} />
-              <View style={styles.feedback}>
+                style={[styles.nameField, short && styles.shortField]} />
+              <View style={[styles.feedback, short && styles.shortFeedback]}>
                 <View style={[styles.message, error && styles.errorMessage]}>
                   {error && <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
                     style={styles.errorIcon}><Text allowFontScaling={false} style={styles.errorGlyph}>!</Text></View>}
@@ -184,13 +188,13 @@ export function NameScreen({ active = true, gentleMotion = true, saving = false,
               </View>
               <View onLayout={event => setActionRect(event.nativeEvent.layout)}>
                 <HomeButton label={busy ? nameCopy.saving : saveFailed && !validationError ? nameCopy.retry : nameCopy.start}
-                  icon="next" motionEnabled={motionEnabled} loopGlow
+                  icon="next" compact={short} motionEnabled={motionEnabled} loopGlow
                   disabled={busy || !active} busy={busy} layoutRevision={layoutRevision}
                   onPress={() => { void submit(); }} />
               </View>
             </View>
           </View>
-          {active && musicControl && <PageMusicDock testID="name-music-dock">{musicControl}</PageMusicDock>}
+          {active && musicControl && <PageMusicDock testID="name-music-dock" side={short ? 'left' : 'right'}>{musicControl}</PageMusicDock>}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -201,12 +205,18 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#09172d' },
   scrollContent: { flexGrow: 1 },
   composition: { flexGrow: 1, overflow: 'hidden', backgroundColor: '#09172d' },
-  welcome: { width: '52%', flexGrow: 1 },
+  welcome: { minWidth: 0 },
   brand: { width: '100%', alignSelf: 'center', alignItems: 'center' },
   brandShadow: { position: 'absolute', left: '-16%', top: '-8%', width: '132%', height: '126%' },
   scenicSpace: { flexGrow: 1, minHeight: 180 },
-  formRegion: { width: '48%', alignItems: 'center', justifyContent: 'center' },
+  shortScenicSpace: { minHeight: 72 },
+  formRegion: { minWidth: 0, alignItems: 'center', justifyContent: 'center' },
   form: { width: '100%', maxWidth: 410, paddingHorizontal: 12, paddingTop: 12 },
+  shortForm: { paddingHorizontal: 4, paddingTop: 0 },
+  shortHeading: { fontSize: 23, lineHeight: 31 },
+  shortPrompt: { fontSize: 17, lineHeight: 24, marginBottom: 8 },
+  shortField: { minHeight: 52, fontSize: 21, paddingVertical: 8 },
+  shortFeedback: { minHeight: 48, marginTop: 4, marginBottom: 6 },
   heading: { ...typography.heading, fontSize: 27, color: '#fff5dd', textAlign: 'center', lineHeight: 38,
     textShadowColor: '#27140d', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
   prompt: { ...typography.body, fontSize: 20, lineHeight: 30, textAlign: 'center', color: '#fff2d7', marginBottom: 12,

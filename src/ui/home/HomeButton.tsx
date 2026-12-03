@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   compactVisual: { minHeight: 52 },
   halo: { ...StyleSheet.absoluteFill, borderRadius: 34 },
   labelRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 13, gap: 12 },
-  compactLabelRow: { paddingVertical: 9 },
+  compactLabelRow: { paddingVertical: 9, paddingHorizontal: 10, gap: 6 },
   icon: { width: 30, fontSize: 26, textAlign: 'center' },
   label: { ...typography.label, flex: 1, textAlign: 'center', fontSize: 25 },
   trailingRow: { justifyContent: 'center', paddingHorizontal: 16, gap: 8 },
