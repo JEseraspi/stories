@@ -60,6 +60,17 @@ function StorybookPaint({ paper = false }: { paper?: boolean }) {
   </View>;
 }
 
+function BeeChoiceGlyph({ buzzing }: { buzzing: boolean }) {
+  return <>
+    <Path d="M17 17C8 15 7 6 12 7C17 7 19 12 20 16M20 16C19 10 21 5 25 6C30 8 26 14 23 17"
+      fill="#fff4df" />
+    <Path d="M8 23Q10 17 17 17H24A7 7 0 0 1 24 31H17Q10 31 8 25L5 26V23Z" fill="#f3cf83" />
+    <Path d="M14 19Q11 24 14 29M19 18Q16 24 19 30M27 18L30 14M23 17L24 13" />
+    <Circle cx={26} cy={23} r={0.7} />
+    {buzzing && <Path d="M32 9Q36 11 35 15M35 6Q40 10 38 16" />}
+  </>;
+}
+
 /** Large picture cues accompany short, native labels. No scenic precision tap is required. */
 function ChoicePicture({ index, sceneId, compact = false, inkArt = false }: {
   index: number; sceneId: string; compact?: boolean; inkArt?: boolean;
@@ -71,18 +82,27 @@ function ChoicePicture({ index, sceneId, compact = false, inkArt = false }: {
       { backgroundColor: inkArt ? inkPaint.tint : index === 0 ? '#fff0be' : '#e2f3f9' }]}>
     <Svg accessible={false} width={size} height={size} viewBox="0 0 40 40" fill="none" stroke={color}
       strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-      {sceneId === 'dewdrop' ? index === 0
+      {sceneId === 'dewdrop' && (index === 0
         ? <Path d="M20 5C17 12 10 18 10 25A10 10 0 0 0 30 25C30 18 23 12 20 5ZM15 25Q15 29 19 30" fill="#a8dceb" />
-        : <><Path d="M6 29Q6 7 33 8Q34 32 6 29Z" fill="#b7d59a" /><Path d="M9 27L28 13M16 20L16 13M23 17L29 19" /></>
-        : sceneId === 'goodnight-promise' && index === 1
-          ? <Path d="M20 32L7 20C-2 9 13 2 20 13C27 2 42 9 33 20Z" fill="#edb3a7" />
-          : sceneId === 'evening-path' && index === 0
-            ? <><Path d="M16 32Q12 23 20 19Q29 16 27 8" strokeWidth={5} /><Circle cx={13} cy={12} r={3} fill="#f6d775" /></>
-            : sceneId === 'evening-path' && index === 1
-              ? <><Path d="M20 20C2-3 1 28 19 22C4 39 24 36 20 20C37-3 39 28 21 22C36 39 16 36 20 20Z" fill="#a6d3eb" /><Path d="M20 16V28" /></>
-              : index === 1
-                ? <><Path d="M7 24Q15 16 24 22M11 31Q19 23 32 29M9 14Q16 7 27 12" /><Circle cx={30} cy={10} r={3} fill="#f1d77b" /></>
-                : <><Path d="M12 24V15Q12 12 15 14L18 20V8Q18 4 21 8V19L24 7Q27 4 28 9L26 21L30 14Q33 12 33 16L31 29Q29 36 21 35Q15 34 11 29L6 23Q5 19 9 21Z" fill="#f3cf83" /></>}
+        : <>
+          <Path d="M5 20Q17 10 35 20Q21 30 5 20Z" fill="#a8dceb" />
+          <Path d="M5 20Q19 25 35 20Q30 35 19 34Q10 33 5 20Z" fill="#b7d59a" />
+          <Path d="M5 20L2 17M12 25Q20 31 28 25M18 28L16 31M23 28L25 30" />
+        </>)}
+      {sceneId === 'evening-path' && (index === 0
+        ? <BeeChoiceGlyph buzzing={false} />
+        : <>
+          <Path d="M20 20C2-3 1 28 19 22C4 39 24 36 20 20C37-3 39 28 21 22C36 39 16 36 20 20Z" fill="#a6d3eb" />
+          <Path d="M20 16V28" />
+        </>)}
+      {sceneId === 'daisy-garden' && index === 1 && <BeeChoiceGlyph buzzing />}
+      {sceneId === 'goodnight-promise' && index === 1 && <>
+        <Path d="M4 25Q9 17 13 22Q17 18 23 25Q14 36 4 25Z" fill="#edb3a7" />
+        <Path d="M4 25Q11 28 16 25Q19 24 23 25" />
+        <Path d="M29 19L23 12C19 6 26 3 29 8C32 3 39 6 35 12Z" fill="#edb3a7" />
+      </>}
+      {(sceneId === 'daisy-garden' || sceneId === 'goodnight-promise') && index === 0 &&
+        <Path d="M12 24V15Q12 12 15 14L18 20V8Q18 4 21 8V19L24 7Q27 4 28 9L26 21L30 14Q33 12 33 16L31 29Q29 36 21 35Q15 34 11 29L6 23Q5 19 9 21Z" fill="#f3cf83" />}
     </Svg>
   </View>;
 }
