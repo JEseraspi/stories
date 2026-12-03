@@ -75,7 +75,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
 
   if (resting) {
     return (
-      <View style={styles.resting}>
+      <View style={[styles.resting, inkArt && styles.inkResting]}>
         <ScrollView contentContainerStyle={[styles.restingContent, {
           paddingTop: insets.top + (short ? 16 : 48), paddingBottom: insets.bottom + (short ? 16 : 32),
           paddingLeft: insets.left + 28, paddingRight: insets.right + 28,
@@ -117,7 +117,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
             alignItems: 'flex-end',
             justifyContent: 'center',
           }]}>
-            {short && <View ref={brandRef} collapsable={false} testID="home-brand-bounds"
+            {short && !inkArt && <View ref={brandRef} collapsable={false} testID="home-brand-bounds"
               onLayout={event => setBrandRect(event.nativeEvent.layout)}
               style={{ position: 'absolute', left: insets.left + 16, top: insets.top + 8,
                 width: Math.max(0, width * 0.52 - insets.left - 32), alignItems: 'center' }}>
@@ -128,12 +128,12 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
               setPanelRect(current => current?.x === next.x && current.y === next.y
                 && current.width === next.width && current.height === next.height ? current : next);
             }} style={[styles.menuPanel, short && styles.shortPanel, inkArt && styles.inkMenu, inkArt && short && styles.inkShortMenu,
-              { width: Math.min(460, width * 0.43), maxWidth: 460 }]}>
+              { width: Math.min(460, width * (inkArt ? 0.48 : 0.43)), maxWidth: 460 }]}>
               {!inkArt && <HomePanelFrame width={panelRect?.width ?? 0} height={panelRect?.height ?? 0}
                 motionEnabled={motionEnabled} />}
               <View testID="home-heading" onLayout={event => setHeadingRect(event.nativeEvent.layout)}
                 style={[styles.heading, short && styles.shortHeading, inkArt && short && styles.inkShortHeading]}>
-                {!short && <View ref={brandRef} collapsable={false} testID="home-brand-bounds"
+                {!short && !inkArt && <View ref={brandRef} collapsable={false} testID="home-brand-bounds"
                   onLayout={event => setBrandRect(event.nativeEvent.layout)}
                   style={[styles.brandBounds, { maxWidth: 392 }]}>
                   <BrandLogo maxWidth={392} inkArt={inkArt} inkOnPaper={inkArt} />
@@ -146,11 +146,11 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
               </View>
               <View ref={actionsRef} collapsable={false} testID="home-actions"
                 onLayout={event => setActionsRect(event.nativeEvent.layout)} style={[styles.actions, short && styles.shortActions]}>
-                <HomeButton label={homeCopy.play} icon="play" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} loopGlow layoutRevision={layoutRevision}
+                <HomeButton label={inkArt ? 'Storybooks' : homeCopy.play} icon={inkArt ? 'book' : 'play'} compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} loopGlow layoutRevision={layoutRevision}
                   onPress={() => onOpenStoryMap ? onOpenStoryMap() : setDialog('map')} />
                 <HomeButton label={homeCopy.settings} icon="settings" tone="violet" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
                   onPress={() => onOpenSettings ? onOpenSettings() : setDialog('settings')} />
-                <HomeButton label={homeCopy.exit} icon="exit" tone="teal" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
+                <HomeButton label={inkArt ? 'Goodnight' : homeCopy.exit} icon={inkArt ? 'moon' : 'exit'} tone="teal" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
                   onPress={() => setDialog('exit')} />
               </View>
               <View style={{ height: short ? inkArt ? 1 : 8 : 26 }} />
@@ -168,7 +168,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
           <ScrollView contentContainerStyle={styles.modalScroll} bounces={false}>
             <View accessibilityViewIsModal style={[styles.dialog, short && styles.shortDialog, inkArt && styles.inkDialog]}>
               <View style={[styles.dialogWords, short && styles.shortDialogWords]}>
-              <Text accessible={false} style={[styles.dialogMoon, short && styles.shortDialogMoon]}>☾</Text>
+              <Text accessible={false} style={[styles.dialogMoon, short && styles.shortDialogMoon, inkArt && styles.inkMoon]}>☾</Text>
               <Text accessibilityRole="header" style={[styles.dialogTitle, short && styles.shortDialogTitle, scaledText(short ? 24 : 28, short ? 32 : 38)]}>{dialogTitle}</Text>
               <Text style={[styles.dialogMessage, short && styles.shortDialogMessage, scaledText(short ? 16 : 18, short ? 24 : 27)]}>{dialogMessage}</Text>
               </View>
@@ -220,6 +220,8 @@ const styles = StyleSheet.create({
   dialogMessage: { ...typography.body, fontSize: 18, lineHeight: 27, color: '#51413c', textAlign: 'center', marginVertical: 18 },
   dialogActions: { alignSelf: 'stretch', gap: 14, marginTop: 8 },
   resting: { flex: 1, backgroundColor: '#0b1629' },
+  inkResting: { backgroundColor: inkPaint.midnight },
+  inkMoon: { color: inkPaint.accent },
   restingContent: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 24 },
   restingWords: { flex: 1, justifyContent: 'center', maxWidth: 520, gap: 22 },
   restingMoon: { textAlign: 'center', fontSize: 92, color: '#d6c6a5' },

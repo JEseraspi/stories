@@ -10,24 +10,22 @@ import type { getStoryLibraryGridLayout } from '@/layout/storyLibraryGrid';
 import { StoryBookArtwork } from '@/scenes/StoryBookArtwork';
 import { InkControlIcon } from '@/ui/art/InkControlIcon';
 import { inkPaint } from '@/ui/art/inkPilot';
-import { ButtonSurface, buttonMaterials } from '@/ui/buttons/ButtonSurface';
 import { typography } from '@/ui/typography';
 
 import { MapPressable } from './MapPressable';
-import { StoryBookNameplateArtwork } from './StoryBookNameplateArtwork';
 
 const paperboardScale = 0.8;
 
 const bindings = [
-  { leather: '#06483f', spine: '#032926', ribbon: '#f4bd4c', motif: 'moon' },
-  { leather: '#472060', spine: '#200b3a', ribbon: '#ffbf45', motif: 'cloud' },
-  { leather: '#7e343d', spine: '#381627', ribbon: '#f5c665', motif: 'leaf' },
-  { leather: '#224c87', spine: '#10274a', ribbon: '#f4bd4c', motif: 'shell' },
-  { leather: '#356536', spine: '#19371e', ribbon: '#f5c665', motif: 'leaf' },
-  { leather: '#9b6028', spine: '#4e2c13', ribbon: '#ffbf45', motif: 'moon' },
+  { leather: '#4e675e', spine: '#032926', ribbon: '#f4bd4c', motif: 'moon' },
+  { leather: '#655477', spine: '#200b3a', ribbon: '#ffbf45', motif: 'cloud' },
+  { leather: '#865758', spine: '#381627', ribbon: '#f5c665', motif: 'leaf' },
+  { leather: '#4e6280', spine: '#10274a', ribbon: '#f4bd4c', motif: 'shell' },
+  { leather: '#667351', spine: '#19371e', ribbon: '#f5c665', motif: 'leaf' },
+  { leather: '#966849', spine: '#4e2c13', ribbon: '#ffbf45', motif: 'moon' },
 ] as const;
 
-/** One stable native target wraps the dimensional book and its live caption. */
+/** One stable native target wraps the illustrated book and its live caption. */
 export function StoryGridCard({ story, index, layout, revision, clock, motionEnabled, disabled, selected, onSelect, onTarget }: {
   story: StoryMapEntry; index: number; layout: ReturnType<typeof getStoryLibraryGridLayout>;
   clock: SharedValue<number>; motionEnabled: boolean;
@@ -44,7 +42,7 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
   const binding = bindings[index % bindings.length]!;
   const playable = story.availability === 'playable';
   const actionText = playable ? 'Play story' : storyMapCopy.previewAction;
-  const actionCue = layout.actionsAboveCovers ? (
+  const actionCue = (
     <View testID={`story-card-action-${story.storyId}`}
       style={[styles.topAction, playable ? styles.topPlay : styles.topPreview]}>
       <InkControlIcon name={playable ? 'play' : 'book'} size={17}
@@ -52,57 +50,47 @@ export function StoryGridCard({ story, index, layout, revision, clock, motionEna
       <Text accessible={false} style={[styles.topActionText, { color: playable ? inkPaint.light : inkPaint.pencil,
         fontSize: 14 * scale, lineHeight: 19 * scale }]}>{actionText}</Text>
     </View>
-  ) : null;
-  return <View testID={`book-${story.storyId}`} style={{ width: layout.cardWidth, minHeight: layout.cardHeight }}>
+  );
+  return <View testID={`book-${story.storyId}`} style={{ width: layout.cardWidth, minHeight: layout.actionsAboveCovers ? 0 : layout.cardHeight }}>
     <MapPressable ref={target => onTarget(story.storyId, target)}
       label={`${copy.title}. ${story.availability === 'playable' ? 'Ready to play' : storyMapCopy.previewLabel}`} selected={selected} keyboardFocusOnly
       layoutRevision={revision} disabled={disabled} onPress={() => onSelect(story.storyId)}
       style={[styles.target, compact && styles.compactTarget]}>
-      {actionCue}
-      <StoryBookArtwork storyId={story.storyId} source={storyMapAssets[story.assetId]} title={copy.shortTitle}
-        width={layout.bookWidth} height={layout.artworkHeight} labelScale={scale} binding={binding}
+      {layout.actionsAboveCovers && actionCue}
+      <StoryBookArtwork inkArt storyId={story.storyId} source={storyMapAssets[story.assetId]} title={copy.shortTitle}
+        width={compact ? Math.min(layout.cardWidth - 12, layout.artworkHeight * 1.3) : layout.bookWidth} height={layout.actionsAboveCovers ? 54 : layout.artworkHeight} labelScale={scale} binding={binding}
         selected={selected} clock={clock} motionEnabled={motionEnabled} phase={index * 0.23} />
       <View style={[styles.details, { width: paperboardWidth,
-        // Keep the button and its shadow above the parchment's lower trim, including at larger text sizes.
         paddingTop: (compact ? 5 : 8) * scale * paperboardScale, paddingBottom: (compact ? 10 : 24) * layout.textScale,
         gap: (compact ? 2 : 4) * scale * paperboardScale }]}>
-        <StoryBookNameplateArtwork selected={selected} />
         <Text accessible={false} style={[styles.title, { fontSize: (compact ? 16 : 20) * scale, lineHeight: (compact ? 20 : 26) * scale }]}>
           {copy.shortTitle}</Text>
-        <View style={styles.estimate}>
+        {!layout.actionsAboveCovers && <View style={styles.estimate}>
           <Svg width={compact ? 12 : 15} height={compact ? 12 : 15} viewBox="0 0 24 24" fill="none" stroke="#77402b"
             strokeWidth={1.8} accessible={false} focusable={false} aria-hidden>
             <Circle cx={12} cy={12} r={9} /><Path d="M12 6 V12 L16 14" />
           </Svg>
           <Text accessible={false} style={[styles.duration, { fontSize: (compact ? 13 : 14) * scale, lineHeight: (compact ? 17 : 20) * scale }]}>
             {storyMapCopy.estimatedLength(story.estimatedMinutes)}</Text>
-        </View>
-        {!layout.actionsAboveCovers && <ButtonSurface style={[styles.previewFace, compact && styles.compactPreviewFace]}>
-          <Text accessible={false} style={[styles.preview, { fontSize: (compact ? 13 : 15) * scale, lineHeight: (compact ? 17 : 22) * scale }]}>
-            {actionText}{' ›'}</Text>
-        </ButtonSurface>}
+        </View>}
+        {!layout.actionsAboveCovers && actionCue}
       </View>
     </MapPressable>
   </View>;
 }
 
 const styles = StyleSheet.create({
-  target: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 14, paddingVertical: 4 },
+  target: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 16, paddingVertical: 5, borderWidth: 1.5, borderColor: inkPaint.border, backgroundColor: inkPaint.paper },
   compactTarget: { paddingVertical: 2 },
-  topAction: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 4, paddingHorizontal: 4, paddingVertical: 3, marginHorizontal: 4, marginBottom: 4,
+  topAction: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 4, paddingHorizontal: 9, paddingVertical: 3, marginHorizontal: 4, marginBottom: 4,
     borderWidth: 1, borderRadius: 12 },
-  topPlay: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.light },
+  topPlay: { backgroundColor: inkPaint.indigo, borderColor: inkPaint.indigo },
   topPreview: { backgroundColor: inkPaint.paper, borderColor: inkPaint.border },
   topActionText: { ...typography.label, textAlign: 'center', flexShrink: 1 },
-  // The SVG owns the paper outline and shading; a wrapper shadow exposes a rectangle around it.
   details: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 * paperboardScale,
     marginTop: 2 },
-  title: { ...typography.label, color: '#57261f', textAlign: 'center' },
+  title: { ...typography.label, color: inkPaint.pencil, textAlign: 'center' },
   estimate: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', columnGap: 5 },
-  duration: { ...typography.body, color: '#713826', textAlign: 'center', flexShrink: 1 },
-  previewFace: { alignSelf: 'center', minWidth: '65%', maxWidth: '100%', paddingVertical: 2, paddingHorizontal: 12,
-    borderRadius: 20 },
-  compactPreviewFace: { paddingHorizontal: 6 },
-  preview: { ...typography.label, color: buttonMaterials.gold.text, textAlign: 'center' },
+  duration: { ...typography.body, color: inkPaint.quiet, textAlign: 'center', flexShrink: 1 },
 });

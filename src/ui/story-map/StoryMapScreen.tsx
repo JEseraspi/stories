@@ -9,12 +9,10 @@ import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
 import { storyCatalog, type StoryMapEntry } from '@/content/storyCatalog';
 import { storyMapWideBackground } from '@/content/storyMapAssets';
 import { getStoryLibraryGridLayout } from '@/layout/storyLibraryGrid';
-import { StoryLibraryFox } from '@/scenes/StoryLibraryFox';
-import { StoryLibraryLights } from '@/scenes/StoryLibraryLights';
 import { motion } from '@/scenes/motion';
 import { useAmbientCycle } from '@/scenes/useAmbientCycle';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
-import { buttonMaterials } from '@/ui/buttons/ButtonSurface';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
 import { MapNavigationIcon } from './MapNavigationIcon';
@@ -127,7 +125,7 @@ export function StoryMapScreen({ entries = storyCatalog, active = true, largerTe
       <Image testID="story-map-scenery" source={storyMapWideBackground}
         accessible={false} resizeMode="cover" style={styles.baseScenery} />
       <View pointerEvents="none" accessible={false} style={styles.sceneryShade} />
-      <StoryLibraryLights width={layout.width} height={layout.height} motionEnabled={motionEnabled} />
+
       {layout.scrollHeading || layout.headingInNavigation ? <View style={{ height: layout.headerHeight }} /> : heading}
       <ScrollView ref={pageScroll} testID="story-library-page" bounces={false} showsVerticalScrollIndicator={layout.compact}
         {...backgroundA11y} style={styles.page} contentContainerStyle={{ minHeight: layout.contentHeight,
@@ -151,28 +149,28 @@ export function StoryMapScreen({ entries = storyCatalog, active = true, largerTe
         {availableEntries.length > 0 && <View testID="story-shelf-controls" style={[styles.pageControls,
           { gap: Math.min(28, layout.width * 0.018), paddingLeft: layout.padding,
             paddingRight: layout.contentPaddingRight }]}>
-          <MapPressable gold label={storyMapCopy.previousBooks} layoutRevision={revision}
+          <MapPressable appearance="paper" label={storyMapCopy.previousBooks} layoutRevision={revision}
             disabled={!active || previewOpen || currentPage === 0} onPress={() => changePage(-1)} style={styles.pageButton}>
-            <MapNavigationIcon name="back" color={buttonMaterials.gold.text} size={19} />
+            <MapNavigationIcon name="back" color={inkPaint.pencil} size={19} />
             <Text accessible={false} style={[styles.pageButtonText, { fontSize: 18 * scale }]}>{storyMapCopy.previousPage}</Text>
           </MapPressable>
           <Text accessibilityLiveRegion="polite" style={[styles.pageCount, layout.headingInNavigation && styles.compactPageCount, { fontSize: (layout.compact ? 15 : 17) * scale }]}>
             {storyMapCopy.collectionPage(currentPage + 1, pageCount)}</Text>
-          <MapPressable gold label={storyMapCopy.nextBooks} layoutRevision={revision}
+          <MapPressable appearance="paper" label={storyMapCopy.nextBooks} layoutRevision={revision}
             disabled={!active || previewOpen || currentPage === pageCount - 1} onPress={() => changePage(1)} style={styles.pageButton}>
             <Text accessible={false} style={[styles.pageButtonText, { fontSize: 18 * scale }]}>{storyMapCopy.nextPage}</Text>
-            <View style={styles.forwardArrow}><MapNavigationIcon name="back" color={buttonMaterials.gold.text} size={19} /></View>
+            <View style={styles.forwardArrow}><MapNavigationIcon name="back" color={inkPaint.pencil} size={19} /></View>
           </MapPressable>
         </View>}
       </View>
       {layout.fox && <View pointerEvents="none" accessible={false} style={[styles.fox,
         { left: layout.fox.x, top: layout.fox.y, width: layout.fox.width, height: layout.fox.height }]}>
-        <StoryLibraryFox bounds={{ ...layout.fox, x: 0, y: 0 }} motionEnabled={motionEnabled} />
+        <Image source={require('@/assets/art/ink/reading-fox.jpg')} accessible={false} style={styles.foxPortrait} />
       </View>}
       <View testID="story-map-fixed-navigation" style={[styles.fixedNavigation, layout.compact && styles.compactNavigation]} {...backgroundA11y}>
-        <MapPressable gold label={storyMapCopy.backHome} layoutRevision={revision} onPress={onBack}
+        <MapPressable appearance="paper" label={storyMapCopy.backHome} layoutRevision={revision} onPress={onBack}
           disabled={!active || previewOpen} style={styles.navButton}>
-          <MapNavigationIcon name="back" color={buttonMaterials.gold.text} size={21} />
+          <MapNavigationIcon name="back" color={inkPaint.pencil} size={21} />
           <Text accessible={false} style={[styles.navText, { fontSize: 18 * scale }]}>{storyMapCopy.back}</Text>
         </MapPressable>
         {layout.headingInNavigation && <Text accessibilityRole="header"
@@ -181,9 +179,9 @@ export function StoryMapScreen({ entries = storyCatalog, active = true, largerTe
         </Text>}
         <View style={styles.navigationTools}>
           {active && !previewOpen && musicControl && <View testID="story-map-music-dock">{musicControl}</View>}
-          <MapPressable gold label={storyMapCopy.settings} layoutRevision={revision} onPress={onOpenSettings}
+          <MapPressable appearance="paper" label={storyMapCopy.settings} layoutRevision={revision} onPress={onOpenSettings}
             disabled={!active || previewOpen} style={styles.settingsButton}>
-            <MapNavigationIcon name="settings" size={23} color={buttonMaterials.gold.text} />
+            <MapNavigationIcon name="settings" size={23} color={inkPaint.pencil} />
           </MapPressable>
         </View>
       </View>
@@ -210,27 +208,28 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#101725', overflow: 'hidden' },
   scene: { flex: 1, overflow: 'hidden' },
   baseScenery: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
-  sceneryShade: { ...StyleSheet.absoluteFill, backgroundColor: '#10112455' },
+  sceneryShade: { ...StyleSheet.absoluteFill, backgroundColor: '#f8ebd738' },
   header: { alignItems: 'center', justifyContent: 'center', paddingVertical: 10, flexShrink: 0 },
-  title: { ...typography.heading, color: '#fff1b4', textAlign: 'center',
-    textShadowColor: '#164b92', textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 8 },
+  title: { ...typography.heading, color: inkPaint.pencil, textAlign: 'center',
+    textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 8 },
   headingOrnament: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 14 },
-  ornamentLine: { width: 54, height: 1, backgroundColor: '#d6ab50' },
-  ornamentStar: { fontSize: 15, color: '#f6d781' },
-  subtitle: { ...typography.body, color: '#fff5dd', textAlign: 'center',
-    textShadowColor: '#164b92', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 },
+  ornamentLine: { width: 54, height: 1, backgroundColor: inkPaint.border },
+  ornamentStar: { fontSize: 15, color: inkPaint.indigo },
+  subtitle: { ...typography.body, color: inkPaint.pencil, textAlign: 'center',
+    textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 },
   page: { flex: 1, minHeight: 0 },
   gridRow: { flexDirection: 'row', alignItems: 'stretch', justifyContent: 'center' },
-  footer: { flexShrink: 0, justifyContent: 'center', backgroundColor: '#1e0d0744', paddingVertical: 8 },
+  footer: { flexShrink: 0, justifyContent: 'center', backgroundColor: inkPaint.paper, paddingVertical: 8 },
   pageControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   pageButton: { minHeight: 56, flexShrink: 1, minWidth: 56, maxWidth: 240, flexBasis: 200,
     paddingHorizontal: 12, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 5 },
-  pageButtonText: { ...typography.label, color: buttonMaterials.gold.text, textAlign: 'center', flexShrink: 1 },
-  pageCount: { ...typography.label, color: '#fff4df', textAlign: 'center', flexShrink: 1,
-    textShadowColor: '#14090d', textShadowRadius: 4 },
+  pageButtonText: { ...typography.label, color: inkPaint.pencil, textAlign: 'center', flexShrink: 1 },
+  pageCount: { ...typography.label, color: inkPaint.pencil, textAlign: 'center', flexShrink: 1,
+    textShadowColor: 'transparent', textShadowRadius: 4 },
   compactPageCount: { flexShrink: 0 },
   forwardArrow: { transform: [{ rotate: '180deg' }] },
+  foxPortrait: { width: '100%', height: '100%', borderRadius: 60, borderWidth: 2, borderColor: inkPaint.indigo },
   fox: { position: 'absolute' },
   fixedNavigation: { position: 'absolute', top: 10, left: 14, right: 14, zIndex: 5,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -239,10 +238,10 @@ const styles = StyleSheet.create({
   navigationTools: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   navButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4,
     paddingHorizontal: 14, minHeight: 56 },
-  navText: { ...typography.label, color: buttonMaterials.gold.text, includeFontPadding: false },
+  navText: { ...typography.label, color: inkPaint.pencil, includeFontPadding: false },
   settingsButton: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center' },
   empty: { flex: 1, minHeight: 180, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
   emptyTitle: { ...typography.heading, color: '#fff0c5', fontSize: 25, textAlign: 'center' },
   emptyMessage: { ...typography.body, color: '#fff0d2', fontSize: 18, textAlign: 'center' },
-  modalBackdrop: { flex: 1, backgroundColor: '#061129c9', justifyContent: 'center', alignItems: 'center' },
+  modalBackdrop: { flex: 1, backgroundColor: '#27223dc9', justifyContent: 'center', alignItems: 'center' },
 });

@@ -8,6 +8,7 @@ import type { Settings } from '@/game/settings';
 import { useSceneMeasurements } from '@/layout/useSceneMeasurements';
 import { SettingsRoom } from '@/scenes/SettingsRoom';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
+import { InkControlIcon } from '@/ui/art/InkControlIcon';
 import { InkPlate } from '@/ui/art/InkPlate';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
@@ -48,8 +49,11 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   const navigationTop = insets.top + (height - insets.top - insets.bottom < 780 ? 4 : 16);
   const availableCardHeight = Math.max(0, height - Math.max(navigationHeight, navigationTop + 56) - 4 - insets.bottom - 8);
   const short = availableCardHeight < 680;
-  const cardWidth = Math.min(short ? 700 : 460, Math.max(0, width - insets.left - insets.right - (short ? 40 : 32)));
-  const cardHeight = Math.min(short ? 282 : 700, availableCardHeight);
+  const safeWidth = Math.max(1, width - insets.left - insets.right);
+  const cardWidth = inkArt ? Math.min(440, safeWidth * (short ? 0.53 : 0.46))
+    : Math.min(short ? 700 : 460, Math.max(0, safeWidth - (short ? 40 : 32)));
+  const cardHeight = inkArt ? Math.min(settings.largerText ? 430 : 360, height - insets.top - insets.bottom - 12)
+    : Math.min(short ? 282 : 700, availableCardHeight);
   const scale = Math.min(460, cardWidth) / 408;
   const titleTop = 27 * scale;
   const bodyTop = Math.max(99 * scale, titleTop + titleHeight + 26 * scale);
@@ -65,7 +69,8 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   const protectedAreas = useSceneMeasurements(compositionRef, measurementTargets, measurementRevision)
     ?? [{ x: 0, y: 0, width, height }];
   const textSize = settings.largerText ? 23 : short ? 18 : Math.max(18, 22 * scale);
-  const close = () => { setSheet(null); setAnswer(''); setGateError(false); setReadingQuestion(false); };
+  const close = () => {
+    setSheet(inkArt && (sheet === 'language' || sheet === 'voice' || sheet === 'preview') ? 'grownups' : null); setAnswer(''); setGateError(false); setReadingQuestion(false); };
   const openGrownups = () => { setDraftName(nickname); setNameStatus('idle'); setSheet('grownups'); };
   const update = (patch: Partial<Omit<Settings, 'schemaVersion'>>) => onUpdate(patch);
   const title = sheet === 'voice' || sheet === 'preview' ? copy.voice : sheet === 'language' ? copy.language
@@ -77,7 +82,8 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
         {inkArt ? <InkPlate scene="settings" motionEnabled={motionEnabled} /> : <SettingsRoom width={width} height={height} artwork={artwork}
           transform={{ x: roomLeft, y: roomTop, scale: roomScale }} motionEnabled={motionEnabled} protectedAreas={protectedAreas} />}
         <View testID="settings-navigation" style={[styles.navigation, {
-          paddingTop: navigationTop, paddingLeft: insets.left + 20, paddingRight: insets.right + 20,
+          paddingTop: navigationTop, paddingLeft: insets.left + (inkArt ? 12 : 20), paddingRight: insets.right + (inkArt ? 12 : 20),
+          ...(inkArt ? { position: 'absolute', left: 0, top: 0, width: width - cardWidth - 14, zIndex: 1 } : {}),
         }]} onLayout={({ nativeEvent: { layout } }) => setNavigationHeight(layout.height)}>
           <View ref={backRef} collapsable={false} style={styles.backBounds}>
             <SettingsPressable accessibilityRole="button" accessibilityLabel={copy.back} onPress={onBack} focusStyle={inkArt ? styles.inkFocus : styles.focus}
@@ -91,13 +97,16 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
         <View ref={cardRef} collapsable={false} testID="settings-card" style={[styles.card, { width: cardWidth, height: cardHeight,
           alignSelf: 'flex-start', marginLeft: short ? insets.left + 20 : Math.max(insets.left + 24, width * 0.07),
           marginTop: 4,
-        }, short && styles.horizontalCard, inkArt && styles.inkCard]}
+        }, short && styles.horizontalCard, inkArt && [styles.inkCard, {
+          alignSelf: 'flex-end', marginLeft: 0, marginRight: insets.right + 8,
+          marginTop: insets.top + Math.max(4, (height - insets.top - insets.bottom - cardHeight) / 2),
+        }]]}
           onLayout={({ nativeEvent: { layout } }) => setPanel(current => current.width === layout.width && current.height === layout.height
             ? current : { width: layout.width, height: layout.height })}>
           {!short && !inkArt && <SettingsPanelFrame width={panel.width} height={panel.height} bodyTop={bodyTop} />}
           <View style={[styles.cardContent, {
             paddingTop: short || inkArt ? 6 : bodyTop + 12,
-            paddingBottom: short ? 6 : Math.max(32, 36 * scale),
+            paddingBottom: inkArt ? 6 : short ? 6 : Math.max(32, 36 * scale),
             paddingHorizontal: short ? 18 : Math.max(24, 30 * scale),
           }]}>
           <Text accessibilityRole="header" onLayout={({ nativeEvent: { layout } }) => setTitleHeight(layout.height)}
@@ -108,6 +117,20 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           {status !== 'ready' ? <View style={styles.recovery}>
             <Text accessibilityRole={status === 'error' ? 'alert' : 'text'} style={styles.message}>{status === 'error' ? copy.loadError : copy.loading}</Text>
             {status === 'error' && <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.retry} onPress={onRetry} />}
+          </View> : inkArt ? <View style={styles.inkRows}>
+            <SettingsToggle inkArt largerText={settings.largerText} label="Sound" value={!settings.muted}
+              onChange={sound => update({ muted: !sound })}>
+              <InkControlIcon name={settings.muted ? 'mute' : 'sound'} color={inkPaint.indigo} />
+            </SettingsToggle>
+            <SettingsToggle inkArt largerText={settings.largerText} label={copy.gentleMotion} value={settings.gentleMotion}
+              onChange={gentleMotion => update({ gentleMotion })}>
+              <SettingsIcon name="leaf" size={22} color={inkPaint.indigo} />
+            </SettingsToggle>
+            <SettingsToggle inkArt largerText={settings.largerText} label="Larger text" value={settings.largerText}
+              onChange={largerText => update({ largerText })}>
+              <Text accessible={false} style={styles.letterIcon}>Aa</Text>
+            </SettingsToggle>
+            <SettingsButton inkArt largerText={settings.largerText} label={copy.grownups} onPress={() => setSheet('gate')} />
           </View> : <View testID="settings-control-groups" style={[styles.sections, short && styles.horizontalSections]}>
             <View testID="settings-sound-column" style={[styles.sections, short && styles.horizontalColumn]}>
             <View>
@@ -192,6 +215,11 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
               }} />
               {nameStatus === 'error' && <Text accessibilityRole="alert" style={styles.smallText}>Use 1–24 letters or characters. If the name looks right, try saving again.</Text>}
               {nameStatus === 'saved' && <Text accessibilityRole="status" style={styles.smallText}>Name saved.</Text>}
+              {inkArt && <>
+                <SettingsButton inkArt label={`${copy.voice}: ${copy.warmVoice}`} onPress={() => setSheet('voice')} />
+                <SettingsButton inkArt label="Preview voice" onPress={() => setSheet('preview')} />
+                <SettingsButton inkArt label={`${copy.language}: ${copy.english}`} onPress={() => setSheet('language')} />
+              </>}
               <Text accessibilityRole="header" style={styles.subheading}>Sound</Text>
               <SettingsToggle inkArt={inkArt} largerText={inkArt && settings.largerText} label="Mute all sound" value={settings.muted} onChange={muted => update({ muted })} />
               <Text style={styles.message}>Narration</Text><SettingsVolume inkArt={inkArt} label="Narration volume" value={settings.volume} onChange={volume => update({ volume })} />
@@ -224,6 +252,8 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
 }
 
 const styles = StyleSheet.create({
+  inkRows: { flexGrow: 1, justifyContent: 'center', gap: 2 },
+  letterIcon: { ...typography.heading, fontSize: 17, color: inkPaint.indigo },
   root: { flex: 1, minHeight: 0, maxHeight: '100%', overflow: 'hidden', backgroundColor: '#11182b' },
   composition: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
   card: { flexShrink: 0 },
@@ -233,7 +263,7 @@ const styles = StyleSheet.create({
   navigation: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   horizontalCard: { backgroundColor: '#fff1d8', borderColor: '#d5a660', borderWidth: 2, borderRadius: 26,
     boxShadow: '0px 5px 18px #170d1555' },
-  title: { ...typography.heading, color: '#793e26', textAlign: 'center', position: 'absolute', left: 20, right: 20 },
+  title: { ...typography.heading, color: inkPaint.pencil, textAlign: 'center', position: 'absolute', left: 20, right: 20 },
   inkInput: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, color: inkPaint.pencil },
   inkText: { color: inkPaint.pencil },
   inkSelect: { backgroundColor: inkPaint.light, borderColor: inkPaint.border },
@@ -272,11 +302,11 @@ const styles = StyleSheet.create({
   saveError: { gap: 10, marginTop: 18 }, backdrop: { flex: 1, backgroundColor: '#071024d9' },
   modalScroll: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
   sheet: { width: '100%', maxWidth: 480, borderRadius: 30, borderWidth: 2, borderColor: '#d6a35a', padding: 25, gap: 16, backgroundColor: '#fff3db' },
-  sheetTitle: { ...typography.heading, fontSize: 29, textAlign: 'center', color: '#793e26', marginBottom: 6 },
-  subheading: { ...typography.heading, fontSize: 22, color: '#793e26', marginTop: 14 },
-  message: { ...typography.body, fontSize: 18, lineHeight: 27, color: '#51351f' },
-  smallText: { ...typography.body, fontSize: 16, lineHeight: 24, color: '#65442b' },
+  sheetTitle: { ...typography.heading, fontSize: 29, textAlign: 'center', color: inkPaint.pencil, marginBottom: 6 },
+  subheading: { ...typography.heading, fontSize: 22, color: inkPaint.pencil, marginTop: 14 },
+  message: { ...typography.body, fontSize: 18, lineHeight: 27, color: inkPaint.pencil },
+  smallText: { ...typography.body, fontSize: 16, lineHeight: 24, color: inkPaint.pencil },
   input: { ...typography.body, minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 15,
-    backgroundColor: '#fffcf2', borderWidth: 1, borderColor: '#a77b42', fontSize: 20, color: '#51351f' },
+    backgroundColor: '#fffcf2', borderWidth: 1, borderColor: '#a77b42', fontSize: 20, color: inkPaint.pencil },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
 });

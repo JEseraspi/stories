@@ -32,6 +32,15 @@ export function SettingsButton({ label, onPress, children, selected = false, dis
 export function SettingsToggle({ label, value, onChange, children, inkArt = false, largerText = false }: {
   label: string; value: boolean; onChange: (value: boolean) => void; children?: ReactNode; inkArt?: boolean; largerText?: boolean;
 }) {
+  if (inkArt) return <SettingsPressable accessibilityRole="switch" accessibilityLabel={label}
+    aria-checked={value} accessibilityState={{ checked: value }} onPress={() => onChange(!value)} focusStyle={styles.inkFocus}
+    style={({ pressed }) => [styles.inkToggle, pressed && styles.inkPressed]}>
+    {children}
+    <Text accessible={false} style={[styles.toggleLabel, styles.inkText, largerText && { fontSize: 21 }]}>{label}</Text>
+    <View accessible={false} style={[styles.track, value && styles.trackOn]}>
+      <View style={styles.thumb} />
+    </View>
+  </SettingsPressable>;
   return <View style={styles.toggleRow}>
     {children}
     <Text style={[styles.toggleLabel, inkArt && styles.inkText, largerText && { fontSize: 18 * largerTextMultiplier }]}>{label}</Text>
@@ -72,6 +81,12 @@ const styles = StyleSheet.create({
   inkFocus: { outlineColor: inkPaint.focus, outlineWidth: 3, outlineOffset: 2 },
   disabled: { opacity: 0.55 },
   buttonText: { ...typography.label, fontSize: 17, color: '#663a25', textAlign: 'center' },
+  inkToggle: { minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4,
+    borderBottomWidth: 1, borderColor: '#c9b9c4' },
+  track: { width: 42, height: 24, borderRadius: 12, padding: 2, borderWidth: 1, alignItems: 'flex-start',
+    borderColor: inkPaint.accent, backgroundColor: inkPaint.trackOff },
+  trackOn: { backgroundColor: inkPaint.indigo, alignItems: 'flex-end' },
+  thumb: { width: 18, height: 18, borderRadius: 9, backgroundColor: inkPaint.light },
   toggleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, gap: 12 },
   toggleLabel: { ...typography.body, color: '#352015', fontSize: 18, flex: 1 },
   volumeRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, gap: 10 },

@@ -41,8 +41,8 @@ test('first launch shows Name; Home appears with the name only after durable sav
   await fireEvent.press(screen.getByRole('button', { name: 'Mute music' }));
   expect(mockMusic.toggleMusic).toHaveBeenCalledTimes(1);
   await fireEvent.changeText(await screen.findByLabelText('Your name or nickname'), '  Mia  ');
-  await fireEvent.press(screen.getByRole('button', { name: 'Start my story' }));
-  expect(screen.queryByRole('button', { name: 'Play game' })).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
+  expect(screen.queryByRole('button', { name: 'Storybooks' })).toBeNull();
   expect(screen.getByRole('button', { name: 'Opening your story…' })).toBeDisabled();
   await act(() => finish());
   expect(await screen.findByText('Welcome back, Mia')).toBeOnTheScreen();
@@ -64,7 +64,7 @@ test('a returning profile opens Home without showing or resaving Name', async ()
   expect(screen.queryByLabelText('Your name or nickname')).toBeNull();
   expect(repository.save).not.toHaveBeenCalled();
   expect(screen.getByRole('button', { name: 'Mute music' })).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('button', { name: 'Play game' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Storybooks' }));
   expect(mockPush).toHaveBeenCalledWith('/story-map');
 });
 
@@ -94,9 +94,9 @@ test('Larger text reaches Name and Home and preserves access to the compact acti
     const input = await screen.findByLabelText('Your name or nickname');
     expect(input).toHaveStyle({ fontSize: 25 * 1.16 });
     await fireEvent.changeText(input, 'Mia');
-    await fireEvent.press(screen.getByRole('button', { name: 'Start my story' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
     expect(await screen.findByText('Welcome back, Mia')).toHaveStyle({ fontSize: 18 * 1.16 });
-    expect(screen.getByRole('button', { name: 'Play game' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Storybooks' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Settings' })).toBeEnabled();
   } finally {
     mockLargerText = false;

@@ -12,6 +12,7 @@ import { useSceneMeasurements } from '@/layout/useSceneMeasurements';
 import { NameScene } from '@/scenes/NameScene';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
+import { InkSprig } from '@/ui/art/InkSprig';
 import { InkPlate } from '@/ui/art/InkPlate';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
@@ -136,7 +137,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
             paddingRight: 18,
             ...(compactInk ? { width: '47%' } : {}),
           }]}>
-            <View ref={brandRef} collapsable={false} style={[styles.brand, { maxWidth: logoWidth }]} onLayout={event => {
+            {!inkArt && <View ref={brandRef} collapsable={false} style={[styles.brand, { maxWidth: logoWidth }]} onLayout={event => {
               const { y, height: brandHeight } = event.nativeEvent.layout;
               setBrandBottom(y + brandHeight);
               setBrandRect(event.nativeEvent.layout);
@@ -157,7 +158,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                 </Svg>
               </View>
               <BrandLogo compact maxWidth={logoWidth} inkArt={inkArt} />
-            </View>
+            </View>}
             <View style={[styles.scenicSpace, compactInk && styles.inkScenicSpace]} />
           </View>
           <View ref={formRegionRef} collapsable={false} onLayout={event => setFormRegionRect(event.nativeEvent.layout)}
@@ -169,8 +170,9 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
             paddingBottom: insets.bottom + (compactInk ? 8 : musicControl ? 64 : 24),
           }]}>
             <View style={[styles.form, inkArt && styles.inkForm]} onLayout={event => setFormRect(event.nativeEvent.layout)}>
-              <Text accessibilityRole="header" style={[styles.heading, inkArt && styles.inkHeading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{nameCopy.heading}</Text>
-              <Text style={[styles.prompt, inkArt && styles.inkPrompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
+              <Text accessibilityRole="header" style={[inkArt ? styles.inkHeading : styles.heading, inkArt && !compactInk && styles.inkWideHeading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{inkArt ? nameCopy.title : nameCopy.heading}</Text>
+              {inkArt && <View style={{ alignItems: 'center' }}><InkSprig size={compactInk ? 28 : 52} /></View>}
+              <Text style={[inkArt ? styles.inkPrompt : styles.prompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>
               <NameInput inkArt={inkArt} ref={input} accessibilityLabel={nameCopy.label}
                 accessibilityHint={`${validationError ?? nameCopy.nameHelp} ${nameCopy.inputHint}`}
                 descriptionId={feedbackId}
@@ -178,7 +180,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                 onChangeText={setDraft}
                 onSubmitEditing={() => { void submit(); }} returnKeyType="done" submitBehavior="submit"
                 autoCapitalize="words" autoCorrect={false} autoComplete="off" textContentType="nickname"
-                editable={!busy} selectionColor="#946723" underlineColorAndroid="transparent"
+                editable={!busy} selectionColor={inkArt ? inkPaint.accent : "#946723"} underlineColorAndroid="transparent"
                 invalid={validationError !== null}
                 style={[styles.nameField, inkArt && styles.inkField, compactInk && styles.inkCompactField, largerText && { fontSize: 25 * textScale }]} />
               <View style={[styles.feedback, compactInk && styles.inkFeedback]}>
@@ -192,7 +194,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                 </View>
               </View>
               <View onLayout={event => setActionRect(event.nativeEvent.layout)}>
-                <HomeButton label={busy ? nameCopy.saving : saveFailed && !validationError ? nameCopy.retry : nameCopy.start}
+                <HomeButton label={busy ? nameCopy.saving : saveFailed && !validationError ? nameCopy.retry : inkArt ? 'Start' : nameCopy.start}
                   icon="next" inkArt={inkArt} compact={compactInk} labelScale={textScale} motionEnabled={motionEnabled} loopGlow
                   disabled={busy || !active} busy={busy} layoutRevision={layoutRevision}
                   onPress={() => { void submit(); }} />
@@ -218,10 +220,11 @@ const styles = StyleSheet.create({
   form: { width: '100%', maxWidth: 410, paddingHorizontal: 12, paddingTop: 12 },
   inkScenicSpace: { minHeight: 0 },
   inkForm: { backgroundColor: inkPaint.paper, borderColor: '#b7a3a9', borderWidth: 1,
-    borderRadius: 20, paddingHorizontal: 9, paddingVertical: 8 },
-  inkHeading: { color: inkPaint.pencil, textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 0, fontSize: 23, lineHeight: 29 },
-  inkPrompt: { color: inkPaint.pencil, textShadowColor: 'transparent', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 0, fontSize: 16, lineHeight: 21, marginBottom: 6 },
-  inkCopy: { color: inkPaint.pencil, textShadowColor: 'transparent' },
+    borderRadius: 24, paddingHorizontal: 12, paddingVertical: 10 },
+  inkHeading: { ...typography.heading, textAlign: 'center', color: inkPaint.pencil, fontSize: 29, lineHeight: 34 },
+  inkWideHeading: { fontSize: 42, lineHeight: 51 },
+  inkPrompt: { ...typography.body, textAlign: 'center', color: inkPaint.pencil, fontSize: 16, lineHeight: 21, marginBottom: 6 },
+  inkCopy: { color: inkPaint.quiet, textShadowColor: 'transparent', textShadowRadius: 0, textShadowOffset: { width: 0, height: 0 } },
   inkCompactCopy: { fontSize: 14, lineHeight: 19 },
   inkField: { backgroundColor: inkPaint.light, borderColor: inkPaint.border, color: inkPaint.pencil },
   inkCompactField: { minHeight: 56, fontSize: 21, paddingVertical: 8 },

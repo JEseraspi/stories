@@ -3,11 +3,20 @@ import { Animated, Easing, Image, Platform, StyleSheet, View } from 'react-nativ
 import Svg, { Path } from 'react-native-svg';
 
 const plates = {
+  'daisy-garden': require('@/assets/art/ink/daisy-garden.jpg'),
+  'evening-path': require('@/assets/art/ink/evening-path.jpg'),
+  'goodnight-promise': require('@/assets/art/ink/goodnight-promise.jpg'),
+  ending: require('@/assets/art/ink/ending.jpg'),
   opening: require('@/assets/art/ink/opening.jpg'),
   home: require('@/assets/art/ink/home.jpg'),
-  settings: require('@/assets/art/ink/settings.jpg'),
+  settings: require('@/assets/art/ink/garden-settings.jpg'),
   dewdrop: require('@/assets/art/ink/dewdrop.jpg'),
 } as const;
+
+export const storyPlates: Readonly<Record<string, keyof typeof plates>> = {
+  'daisy-garden': 'daisy-garden', dewdrop: 'dewdrop',
+  'evening-path': 'evening-path', 'goodnight-promise': 'goodnight-promise',
+};
 
 const animateNatively = Platform.OS !== 'web';
 const dewdropArt = { width: 1440, height: 810, glintX: 757, glintY: 464 };

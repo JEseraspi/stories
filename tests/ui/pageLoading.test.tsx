@@ -25,7 +25,7 @@ beforeEach(() => {
 });
 afterEach(() => { jest.useRealTimers(); });
 
-test('the scenic landscape loader keeps its logo, copy, and one live loading status native', async () => {
+test('the scenic landscape loader keeps its title, copy, and one live loading status native', async () => {
   await render(<PageLoadingScreen message="Opening the story map…" />);
   expect(screen.getByRole('header', { name: 'Moonlit Tales' })).toBeOnTheScreen();
   expect(screen.getByText('A little magic is on its way')).toBeOnTheScreen();
@@ -42,11 +42,8 @@ test('the scenic landscape loader keeps its logo, copy, and one live loading sta
   expect(screen.queryAllByRole('button')).toHaveLength(0);
 });
 
-test('a logo decoding error keeps a readable title and the current loading status', async () => {
+test('system typography renders the title and loading status as live text', async () => {
   await render(<PageLoadingScreen message="Turning the page…" systemText />);
-  await fireEvent(screen.getByRole('header', { name: 'Moonlit Tales' }), 'error', {
-    nativeEvent: { error: 'The bundled image could not be decoded.' },
-  });
   expect(screen.getByRole('header', { name: 'Moonlit Tales' })).toHaveTextContent('Moonlit Tales');
   expect(screen.getByRole('status')).toHaveTextContent('Turning the page…');
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ text: 'Loading' });
@@ -60,18 +57,6 @@ test('a scenery decoding error preserves native branding, status, and progress',
   expect(screen.getByRole('header', { name: 'Moonlit Tales' })).toBeOnTheScreen();
   expect(screen.getByRole('status')).toHaveTextContent('Getting your story ready');
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ text: 'Loading' });
-});
-
-test('the fox eyelids wait for the background and disappear if scenery fails', async () => {
-  const hidden = { includeHiddenElements: true };
-  await render(<PageLoadingScreen />);
-  expect(screen.queryByTestId('loading-fox-eyelids', hidden)).toBeNull();
-  const scenery = screen.getByTestId('loading-scenery', hidden);
-  await fireEvent(scenery, 'load');
-  expect(screen.getByTestId('loading-fox-eyelids', hidden)).toBeTruthy();
-  await fireEvent(scenery, 'error', { nativeEvent: { error: 'Decode failed' } });
-  expect(screen.queryByTestId('loading-fox-eyelids', hidden)).toBeNull();
-  expect(screen.getByRole('status')).toHaveTextContent('Getting your story ready');
 });
 
 test('context preference, local preference, and inactive pages all stop decorative progress motion', async () => {

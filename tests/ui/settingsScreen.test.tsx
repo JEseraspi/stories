@@ -169,3 +169,23 @@ test.each([
     expect(screen.getByRole('button', { name: 'Done' })).toBeOnTheScreen();
   },
 );
+
+test('the Ink settings expose the current preferences and update them directly', async () => {
+  const onUpdate = jest.fn();
+  const props: SettingsScreenProps = {
+    inkArt: true, settings: { ...DEFAULT_SETTINGS }, status: 'ready', saving: false,
+    error: null, onUpdate, onRetry: jest.fn(), onRestoreDefaults: jest.fn(), onBack: jest.fn(),
+    nickname: 'Mia', onSaveNickname: jest.fn(async () => true),
+  };
+  const view = await render(<SettingsScreen {...props} />);
+  const sound = () => screen.getByRole('switch', { name: 'Sound' });
+  expect(sound()).toBeChecked();
+  await fireEvent.press(sound());
+  expect(onUpdate).toHaveBeenLastCalledWith({ muted: true });
+  await view.rerender(<SettingsScreen {...props} settings={{ ...props.settings, muted: true }} />);
+  expect(sound()).not.toBeChecked();
+  await fireEvent.press(screen.getByRole('switch', { name: 'Gentle motion' }));
+  expect(onUpdate).toHaveBeenLastCalledWith({ gentleMotion: false });
+  await fireEvent.press(screen.getByRole('switch', { name: 'Larger text' }));
+  expect(onUpdate).toHaveBeenLastCalledWith({ largerText: true });
+});

@@ -6,7 +6,6 @@ import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
 import { storyCatalog, type StoryMapEntry } from '@/content/storyCatalog';
 import { motion } from '@/scenes/motion';
 import { StoryBookArtwork } from '@/scenes/StoryBookArtwork';
-import { StoryLibraryLights } from '@/scenes/StoryLibraryLights';
 import { useAmbientCycle } from '@/scenes/useAmbientCycle';
 import { StoryMapScreen } from '@/ui/story-map/StoryMapScreen';
 
@@ -26,10 +25,6 @@ jest.mock('@/scenes/StoryBookArtwork', () => {
 jest.mock('@/scenes/useAmbientCycle', () => {
   const actual = jest.requireActual<typeof import('@/scenes/useAmbientCycle')>('@/scenes/useAmbientCycle');
   return { ...actual, useAmbientCycle: jest.fn(actual.useAmbientCycle) };
-});
-jest.mock('@/scenes/StoryLibraryLights', () => {
-  const actual = jest.requireActual<typeof import('@/scenes/StoryLibraryLights')>('@/scenes/StoryLibraryLights');
-  return { ...actual, StoryLibraryLights: jest.fn(() => null) };
 });
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => mockSafeAreaInsets }));
 
@@ -56,7 +51,7 @@ const expectBookMotion = (enabled: boolean) => {
 };
 
 test.each([{ width: 844, height: 390 }, { width: 1280, height: 720 }, { width: 1593, height: 1053 }])(
-  'the $width by $height collection begins with three dimensional books and no automatic preview', async dimensions => {
+  'the $width by $height collection begins with three illustrated books and no automatic preview', async dimensions => {
     await act(() => Dimensions.set({ window: { ...dimensions, scale: 2, fontScale: 1 } }));
     await render(<StoryMapScreen {...defaultActions} />);
     expect(screen.getByRole('header', { name: storyMapCopy.title })).toBeOnTheScreen();
@@ -68,8 +63,8 @@ test.each([{ width: 844, height: 390 }, { width: 1280, height: 720 }, { width: 1
       expect(within(grid).getByRole('button', { name: labelFor(story) })).toBeEnabled();
       expect(within(screen.getByTestId(`book-${story.storyId}`)).getAllByText(storyMapStories[story.textKey]!.shortTitle)[0])
         .toBeOnTheScreen();
-      expect(screen.getByTestId(`book-pages-${story.storyId}`, { includeHiddenElements: true })).toBeOnTheScreen();
-      expect(screen.getByTestId(`book-front-board-${story.storyId}`)).toBeOnTheScreen();
+      expect(screen.getByTestId(`ink-cover-image-${story.storyId}`, { includeHiddenElements: true })).toBeOnTheScreen();
+      expect(screen.getByTestId(`book-cover-${story.storyId}`)).toBeOnTheScreen();
     }
     expect(screen.getByText('Page 1 of 4')).toBeOnTheScreen();
     expect(screen.queryByTestId('story-map-preview')).toBeNull();
@@ -110,7 +105,7 @@ test('the first six books each have a distinct binding color', async () => {
   const colors: unknown[] = [];
   for (let page = 0; page < 2; page++) {
     for (const story of cardsOnPage()) {
-      colors.push(StyleSheet.flatten(screen.getByTestId(`book-front-board-${story.storyId}`).props.style).backgroundColor);
+      colors.push(StyleSheet.flatten(screen.getByTestId(`book-cover-${story.storyId}`).props.style).backgroundColor);
     }
     if (page === 0) await fireEvent.press(screen.getByRole('button', { name: storyMapCopy.nextBooks }));
   }
@@ -318,21 +313,15 @@ test('inactive routes disable selection and page controls, then restore accessib
 });
 
 test('library effects pause for the popup, an inactive route, and gentle motion', async () => {
-  const moving = () => jest.mocked(StoryLibraryLights).mock.calls.at(-1)![0].motionEnabled;
   await render(<StoryMapScreen {...defaultActions} />);
-  await waitFor(() => expect(moving()).toBe(true));
-  expectBookMotion(true);
+  await waitFor(() => expectBookMotion(true));
   await fireEvent.press(screen.getByRole('button', { name: labelFor(storyCatalog[0]!) }));
-  expect(moving()).toBe(false);
   expectBookMotion(false);
   await closePreview();
-  expect(moving()).toBe(true);
   expectBookMotion(true);
   await screen.rerender(<StoryMapScreen {...defaultActions} active={false} />);
-  expect(moving()).toBe(false);
   expectBookMotion(false);
   await screen.rerender(<StoryMapScreen {...defaultActions} gentleMotion={false} />);
-  expect(moving()).toBe(false);
   expectBookMotion(false);
   expect(screen.getByRole('button', { name: labelFor(storyCatalog[0]!) })).toBeEnabled();
 });
@@ -340,22 +329,16 @@ test('library effects pause for the popup, an inactive route, and gentle motion'
 test('library effects follow foreground and operating-system reduced-motion changes', async () => {
   const subscribeMotion = jest.spyOn(AccessibilityInfo, 'addEventListener');
   const subscribeLifecycle = jest.spyOn(AppState, 'addEventListener');
-  const moving = () => jest.mocked(StoryLibraryLights).mock.calls.at(-1)![0].motionEnabled;
   await render(<StoryMapScreen {...defaultActions} />);
-  await waitFor(() => expect(moving()).toBe(true));
-  expectBookMotion(true);
+  await waitFor(() => expectBookMotion(true));
   const preference = subscribeMotion.mock.calls.find(call => call[0] === 'reduceMotionChanged')?.[1];
   const lifecycle = subscribeLifecycle.mock.calls.find(call => call[0] === 'change')?.[1];
   await act(() => lifecycle?.('background'));
-  expect(moving()).toBe(false);
   expectBookMotion(false);
   await act(() => lifecycle?.('active'));
-  expect(moving()).toBe(true);
   expectBookMotion(true);
   await act(() => preference?.(true));
-  expect(moving()).toBe(false);
   expectBookMotion(false);
   await act(() => preference?.(false));
-  expect(moving()).toBe(true);
   expectBookMotion(true);
 });

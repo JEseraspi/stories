@@ -17,7 +17,7 @@ const paths = {
 export function InkControlIcon({ name, color, size = 21 }: {
   name: keyof typeof paths; color: string; size?: number;
 }) {
-  return <Svg testID={`ink-control-icon-${name}`} width={size} height={size} viewBox="0 0 24 24"
+  return <Svg testID={`ink-control-icon-${name}`} style={{ position: 'relative' }} width={size} height={size} viewBox="0 0 24 24"
     accessible={false} focusable={false} aria-hidden fill="none"
     stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
     <Path d={paths[name]} />

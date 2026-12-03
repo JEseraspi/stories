@@ -5,6 +5,7 @@ import Svg, { ClipPath, Defs, Ellipse, G, Image as SvgImage, Line, LinearGradien
 
 import { storyMapBookLeatherTexture, storyMapBookPaperTexture } from '@/content/storyMapAssets';
 import { getStoryBookGeometry, sampleStoryBookMotion } from '@/layout/storyBookPresentation';
+import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
 import { BookCoverDepth, BookIllustrationInset } from './BookCoverDepth';
@@ -14,12 +15,33 @@ import { StoryBookSelectionGlow } from './StoryBookSelectionGlow';
 export type StoryBookBinding = { leather: string; spine: string; ribbon: string; magic?: string; motif?: BookSpineMotif };
 export type StoryBookArtworkProps = {
   storyId: string; source: ImageSourcePropType | undefined; title: string; width: number; height: number;
-  labelScale: number; binding: StoryBookBinding; selected: boolean;
+  inkArt?: boolean; labelScale: number; binding: StoryBookBinding; selected: boolean;
   clock: SharedValue<number>; motionEnabled: boolean; phase: number;
 };
 
 /** A closed, dimensional book: the native activation frame and its plaque stay still. */
-export function StoryBookArtwork({ storyId, source, title, width, height, labelScale, binding, selected,
+export function StoryBookArtwork(props: StoryBookArtworkProps) {
+  return props.inkArt ? <InkBookCover {...props} /> : <BoundBookCover {...props} />;
+}
+
+function InkBookCover({ storyId, source, width, height, binding, selected, clock, phase, motionEnabled }: StoryBookArtworkProps) {
+  const lift = useAnimatedStyle(() => ({
+    transform: [{ translateY: sampleStoryBookMotion(clock.value, phase, motionEnabled, 2).lift }],
+  }));
+  return <Animated.View testID={`book-cover-${storyId}`} pointerEvents="none" accessible={false}
+    style={[ink.cover, { width, height, backgroundColor: binding.leather }, selected && ink.selected, lift]}>
+    <Image testID={`ink-cover-image-${storyId}`} source={source} accessible={false} resizeMode="cover" style={ink.illustration} />
+  </Animated.View>;
+}
+
+const ink = StyleSheet.create({
+  cover: { borderRadius: 7, padding: 3, paddingLeft: 6, borderWidth: 1.5,
+    backgroundColor: inkPaint.indigo, borderColor: inkPaint.pencil },
+  selected: { borderWidth: 2.5, borderColor: inkPaint.focus },
+  illustration: { width: '100%', height: '100%', borderRadius: 3 },
+});
+
+function BoundBookCover({ storyId, source, title, width, height, labelScale, binding, selected,
   clock, motionEnabled, phase }: StoryBookArtworkProps) {
   const geometry = getStoryBookGeometry(width, height);
   const { inset, volumeTop, maxLift, volumeWidth, volumeHeight, frontWidth, frontHeight, pageDepth, bottomDepth, spineWidth } = geometry;

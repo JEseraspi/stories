@@ -17,7 +17,7 @@ type Props = {
   ref?: Ref<ComponentRef<typeof Pressable>>;
   label: string;
   accessibilityLabel?: string;
-  icon: 'play' | 'settings' | 'exit' | 'moon' | 'back' | 'next';
+  icon: 'book' | 'play' | 'settings' | 'exit' | 'moon' | 'back' | 'next';
   tone?: Tone;
   motionEnabled: boolean;
   loopGlow?: boolean;
@@ -30,7 +30,7 @@ type Props = {
   onPress: () => void;
 };
 
-const glyphs = { play: '▶', settings: '⚙', exit: '↪', moon: '☾', back: '‹' };
+const glyphs = { book: '▤', play: '▶', settings: '⚙', exit: '↪', moon: '☾', back: '‹' };
 
 /** A soft hover/focus glow leaves native button geometry still. */
 export function HomeButton({
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   inkPressed: { opacity: 0.86 },
   inkFocus: { borderColor: inkPaint.focus, outlineColor: inkPaint.focus, outlineWidth: 2, outlineOffset: 2 },
   focused: { borderColor: '#fff9de' },
-  disabled: { opacity: 0.8 },
+  disabled: { opacity: 0.5 },
   visual: { flex: 1, minHeight: 64 },
   compactVisual: { minHeight: 52 },
   halo: { ...StyleSheet.absoluteFill, borderRadius: 34 },

@@ -31,7 +31,7 @@ export function ButtonSurface({ tone = 'gold', children, underlay, style, onLayo
     ? configuredRadius : parseFloat(configuredRadius) * shortSide / 100));
 
   const flatPaint = flat ? { backgroundColor: flat === 'ink' ? inkPaint.indigo : inkPaint.paper,
-    borderColor: inkPaint.border, borderWidth: 1, shadowOpacity: 0.16, elevation: 2 } : undefined;
+    borderColor: inkPaint.border, borderWidth: 1.5, shadowOpacity: 0, shadowRadius: 0, elevation: 0 } : undefined;
   return <View pointerEvents="none" style={[styles.surface, { backgroundColor: paint.fill }, style, flatPaint]}
     onLayout={event => {
       const { width, height } = event.nativeEvent.layout;

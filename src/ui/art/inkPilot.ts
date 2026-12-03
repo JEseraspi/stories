@@ -1,4 +1,4 @@
-/** This review branch enables the art pilot without changing the remaining stories. */
+/** Shared art direction and colors for the storybook routes. */
 export const inkPilot = true;
 export const inkPaint = {
   midnight: '#24233e',

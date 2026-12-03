@@ -34,11 +34,11 @@ test('keyboard focus is visible, pointer use clears it, and keyboard use restore
   await renderBook();
   const button = screen.getByRole('button');
   await fireEvent(button, 'focus', focusEvent(true));
-  expect(button).toHaveStyle({ borderColor: '#fff9d9', outlineStyle: 'solid', outlineWidth: 2 });
+  expect(button).toHaveStyle({ borderColor: '#4c3268', outlineStyle: 'solid', outlineWidth: 2 });
   await fireEvent(button, 'pointerDown');
   expect(button).toHaveStyle({ borderColor: 'transparent', outlineWidth: 0 });
   await fireEvent(button, 'keyDownCapture', { key: 'Enter' });
-  expect(button).toHaveStyle({ borderColor: '#fff9d9', outlineStyle: 'solid', outlineWidth: 2 });
+  expect(button).toHaveStyle({ borderColor: '#4c3268', outlineStyle: 'solid', outlineWidth: 2 });
   await fireEvent(button, 'blur');
   expect(button).toHaveStyle({ borderColor: 'transparent', outlineWidth: 0 });
 });
@@ -61,7 +61,7 @@ test('native focus retains its visible cue for accessible navigation', async () 
   const onPress = await renderBook();
   const button = screen.getByRole('button');
   await fireEvent(button, 'focus');
-  expect(button).toHaveStyle({ borderColor: '#fff9d9' });
+  expect(button).toHaveStyle({ borderColor: '#4c3268' });
   await fireEvent.press(button);
   expect(onPress).toHaveBeenCalledTimes(1);
   await fireEvent(button, 'blur');

@@ -1,6 +1,6 @@
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-/** Three dimensional books occupy one landscape row. Short windows overflow vertically instead
+/** Illustrated books occupy one landscape row. Short windows overflow vertically instead
  * of reducing type or making the native navigation targets smaller. */
 export function getStoryLibraryGridLayout({ width, height, fontScale = 1, largerText = false }: {
   width: number; height: number; fontScale?: number; largerText?: boolean;
@@ -32,7 +32,7 @@ export function getStoryLibraryGridLayout({ width, height, fontScale = 1, larger
   const bookWidth = Math.max(1, Math.min(cardWidth - 12, 340,
     Math.max(compact ? 80 : 240, availableCardHeight - detailsHeight) / 1.32));
   const artworkHeight = bookWidth * 1.32;
-  const cardHeight = artworkHeight + detailsHeight;
+  const cardHeight = actionsAboveCovers ? 54 + 62 * textScale : artworkHeight + detailsHeight;
   const gridHeight = cardHeight;
   const contentHeight = Math.max(safeHeight - headerHeight - footerHeight,
     gridHeight + 16 + (scrollHeading ? scrolledHeadingHeight : 0));
