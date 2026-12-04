@@ -20,7 +20,7 @@ export function InkControlIcon({ name, color, size = 21, filled = false }: {
   return <Svg testID={`ink-control-icon-${name}`} style={{ position: 'relative' }} width={size} height={size} viewBox="0 0 24 24"
     accessible={false} focusable={false} aria-hidden fill="none"
     stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-    <Path d={paths[name]} fill={filled ? color : undefined} />
+    <Path d={paths[name]} fill={filled ? color : 'none'} />
     {name === 'settings' && <Circle cx={12} cy={12} r={4.3} />}
   </Svg>;
 }
