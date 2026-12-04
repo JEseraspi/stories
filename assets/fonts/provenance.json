@@ -70,6 +70,17 @@
       "path": "assets/fonts/fraunces/OFL.txt",
       "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/fraunces/OFL.txt",
       "sha256": "6732d6cc72c5d09292ff754dc1f39d9ea14918f74e87a17afa3f00a5120c3d48"
+    },
+    {
+      "path": "assets/fonts/fraunces/Fraunces-Italic.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/fraunces/Fraunces-Italic%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "axes": {
+        "SOFT": 55,
+        "WONK": 1,
+        "opsz": 18,
+        "wght": 400
+      },
+      "sha256": "803e76ad6ea29dd626becf2132248c51752a88575899f9451dfbd4ea0dc1c59f"
     }
   ]
 }

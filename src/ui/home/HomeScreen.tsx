@@ -123,7 +123,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
               onLayout={event => setBrandRect(event.nativeEvent.layout)}
               style={{ position: 'absolute', left: insets.left + 16, top: insets.top + 8,
                 width: Math.max(0, width * 0.52 - insets.left - 32), alignItems: 'center' }}>
-              <BrandLogo compact maxWidth={logoWidth} inkArt={inkArt} />
+              <BrandLogo compact maxWidth={logoWidth} />
             </View>}
             <View ref={panelRef} collapsable={false} testID="home-menu-panel" onLayout={event => {
               const next = event.nativeEvent.layout;
@@ -139,7 +139,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
                 {!short && !inkArt && <View ref={brandRef} collapsable={false} testID="home-brand-bounds"
                   onLayout={event => setBrandRect(event.nativeEvent.layout)}
                   style={[styles.brandBounds, { maxWidth: 392 }]}>
-                  <BrandLogo maxWidth={392} inkArt={inkArt} inkOnPaper={inkArt} />
+                  <BrandLogo maxWidth={392} />
                 </View>}
                 <View ref={welcomeRef} collapsable={false} testID="home-welcome"
                   onLayout={event => setWelcomeRect(event.nativeEvent.layout)}

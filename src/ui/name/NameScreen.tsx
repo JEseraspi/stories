@@ -4,7 +4,7 @@ import {
   useWindowDimensions, View, type LayoutRectangle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, Ellipse, RadialGradient, Stop, Path } from 'react-native-svg';
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 
 import { nameCopy } from '@/content/locales/en/name';
 import { validateNickname } from '@/game/profile';
@@ -17,6 +17,7 @@ import { InkPlate } from '@/ui/art/InkPlate';
 import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { BrandLogo } from '@/ui/branding/BrandLogo';
+import { MoonlitWordmark } from '@/ui/branding/MoonlitWordmark';
 import { HomeButton } from '@/ui/home/HomeButton';
 import { largerTextMultiplier, typography } from '@/ui/typography';
 
@@ -158,7 +159,7 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
                   <Ellipse cx="50" cy="50" rx="50" ry="50" fill={`url(#${brandShadowId})`} />
                 </Svg>
               </View>
-              <BrandLogo compact maxWidth={logoWidth} inkArt={inkArt} />
+              <BrandLogo compact maxWidth={logoWidth} />
             </View>}
             <View style={[styles.scenicSpace, compactInk && styles.inkScenicSpace]} />
           </View>
@@ -172,15 +173,15 @@ export function NameScreen({ active = true, gentleMotion = true, largerText = fa
           }]}>
             <View style={[styles.form, inkArt && styles.inkForm]} onLayout={event => setFormRect(event.nativeEvent.layout)}>
               {inkArt && <PaperArtwork />}
-              <Text accessibilityRole="header" accessibilityLabel={inkArt ? nameCopy.title : undefined} style={[inkArt ? styles.inkHeading : styles.heading, inkArt && !compactInk && styles.inkWideHeading, largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{inkArt ? 'Moonlit\nTales' : nameCopy.heading}</Text>
-              {inkArt ? <View pointerEvents="none" style={styles.inkOrnament}>
-                <View style={styles.mirroredSprig}><InkSprig size={compactInk ? 44 : 65} /></View>
-                <Svg accessible={false} aria-hidden width={compactInk ? 72 : 100} height={22} viewBox="0 0 100 24">
-                  <Path fill={inkPaint.accent} d="M4 5Q30 24 66 1Q54 23 32 22Q14 22 4 5Z" />
-                  <Path fill="#e7a334" d="M84 3l3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1Z" />
-                </Svg>
-                <InkSprig size={compactInk ? 44 : 65} />
-              </View> : <Text style={[styles.prompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>{nameCopy.prompt}</Text>}
+              {inkArt ? <View style={styles.inkBrand}>
+                <MoonlitWordmark maxWidth={compactInk ? 226 : 280} />
+              </View> : <>
+                <Text accessibilityRole="header" style={[styles.heading,
+                  largerText && { fontSize: 27 * textScale, lineHeight: 38 * textScale }]}>{nameCopy.heading}</Text>
+                <Text style={[styles.prompt, largerText && { fontSize: 20 * textScale, lineHeight: 30 * textScale }]}>
+                  {nameCopy.prompt}
+                </Text>
+              </>}
               <NameInput inkArt={inkArt} ref={input} accessibilityLabel={nameCopy.label}
                 accessibilityHint={`${validationError ?? nameCopy.nameHelp} ${nameCopy.inputHint}`}
                 descriptionId={feedbackId}
@@ -233,9 +234,7 @@ const styles = StyleSheet.create({
   inkScenicSpace: { minHeight: 0 },
   inkForm: { maxWidth: 360, paddingHorizontal: 27, paddingVertical: 21, borderRadius: 30, overflow: 'hidden',
     },
-  inkHeading: { ...typography.heading, textAlign: 'center', color: inkPaint.pencil, fontSize: 44, lineHeight: 44 },
-  inkWideHeading: { fontSize: 57, lineHeight: 57 },
-  inkOrnament: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, marginBottom: 14 },
+  inkBrand: { marginBottom: 12 },
   inkCorners: { position: 'absolute', bottom: 9, left: 9, right: 9, flexDirection: 'row', justifyContent: 'space-between' },
   mirroredSprig: { transform: [{ scaleX: -1 }] },
   inkStart: { alignSelf: 'center', width: '94%', marginTop: 8 },

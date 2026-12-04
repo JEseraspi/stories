@@ -5,7 +5,7 @@ import { useLoadingProgress } from '@/scenes/useLoadingProgress';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
-import { InkSprig } from '@/ui/art/InkSprig';
+import { MoonlitWordmark } from '@/ui/branding/MoonlitWordmark';
 import { typography } from '@/ui/typography';
 
 import { LoadingMotionContext } from './loadingMotion';
@@ -47,9 +47,7 @@ export function PageLoadingScreen({ message = 'Getting your story ready', gentle
       }]}>
         <View testID="loading-copy" style={[styles.panel, { width: panelWidth, gap: short ? 8 : 18 }]}>
           <PaperArtwork />
-          <Text accessibilityRole="header" style={[styles.title, !systemText && typography.heading,
-            { fontSize: short ? 27 : 38 }]}>Moonlit Tales</Text>
-          <InkSprig />
+          <MoonlitWordmark maxWidth={short ? 128 : 168} />
           <View style={[styles.copy, { gap: short ? 6 : 9 }]}>
             <Text style={[styles.headline, { fontSize: headingSize, lineHeight: headingSize * 1.4 },
               !systemText && typography.heading]}>A little magic is on its way</Text>
@@ -70,7 +68,6 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', alignItems: 'flex-end' },
   panel: { alignItems: 'center', padding: 17 },
-  title: { color: inkPaint.pencil, textAlign: 'center' },
   copy: { alignItems: 'center', width: '100%' },
   headline: { color: inkPaint.pencil, textAlign: 'center' },
   message: { color: inkPaint.quiet, textAlign: 'center' },

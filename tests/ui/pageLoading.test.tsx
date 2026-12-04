@@ -42,9 +42,9 @@ test('the scenic landscape loader keeps its title, copy, and one live loading st
   expect(screen.queryAllByRole('button')).toHaveLength(0);
 });
 
-test('system typography renders the title and loading status as live text', async () => {
+test('the vector title and live loading status work before fonts are loaded', async () => {
   await render(<PageLoadingScreen message="Turning the page…" systemText />);
-  expect(screen.getByRole('header', { name: 'Moonlit Tales' })).toHaveTextContent('Moonlit Tales');
+  expect(screen.getByRole('header', { name: 'Moonlit Tales' })).toHaveProp('testID', 'moonlit-wordmark');
   expect(screen.getByRole('status')).toHaveTextContent('Turning the page…');
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ text: 'Loading' });
 });

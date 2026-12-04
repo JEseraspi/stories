@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
   endingRule: { width: '72%', marginTop: 16 },
   pageFolio: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 13, marginTop: 'auto', paddingTop: 25 },
   folioLine: { width: 28, height: 1, backgroundColor: '#c5a86e' },
-  folioText: { ...typography.body, color: '#846b44', fontSize: 13, lineHeight: 21, fontStyle: 'italic' },
+  folioText: { ...typography.italic, color: '#846b44', fontSize: 13, lineHeight: 21 },
   modalBackdrop: { flex: 1, backgroundColor: '#0a1b29e8', paddingHorizontal: 20 },
   modalViewport: { flex: 1, minHeight: 0 },
   modalScroll: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },

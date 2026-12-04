@@ -1,12 +1,8 @@
-# Shared logo and lantern glow
+# Moonlit Tales wordmark
 
-Name and Home use the same bundled logo through `src/ui/branding/BrandLogo.tsx`. Its gold two-line lettering, crescent, purple castle, and stars follow the user's supplied crop and the original Name panel in the Word proposal. This is generated artwork recreated from that raster design; it is not a claim of pixel-identical extraction or identification of its original typeface.
+The shared `MoonlitWordmark` component draws the two-line lettering, crescent, star, and leaves as SVG paths. It exposes one accessible heading, scales to its container, and can use light ink on dark scenery. The opening form and loading screens use it directly. `BrandLogo` pairs it with the live tagline where the layout calls for both.
 
-The transparent PNG lives at `assets/brand/moonlit-tales-logo.png`, registered by a literal import in `src/content/brandAssets.ts`. It is 1536 × 1024, approximately 6 MiB decoded before renderer overhead. The image uses contain sizing with a default 280-logical-unit maximum width, shrinking with its container. Name allows 300 units in taller landscape windows and 180 units when the safe-area height is below 560. A subtle dark radial shadow fades to transparent behind Name's logo and live tagline. Layout accounts for clear padding below the image so the live tagline sits close to the lettering without cropping ink. The Name wrapper retains its existing layout measurement so scenery remains below the brand. The Home personalized greeting remains below the logo.
-
-The image exposes one native header named “Moonlit Tales.” Its tagline stays live, scalable native Lora text, with the small gold rule/star ornament hidden from accessibility. If the image reports a decoding error, a live Berkshire Swash title replaces it, preserving one title and one tagline. Functional controls and narrative text remain native text.
-
-Full image-generation prompt, stable asset ID, inspected proposal entry/hash, dimensions, alpha bounds, and output provenance are in [production.json](../assets/brand/production.json). Production used the built-in image generation tool. The file is bundled locally; no runtime image service or remote font is added.
+The lettering uses individually positioned and shaped Fraunces outlines based on the supplied Ink & Colored Pencil reference. `assets/brand/moonlit-tales-wordmark.json` holds the app's path geometry. [The standalone SVG](../public/moonlit-tales-wordmark.svg) contains the same dark-ink artwork and works without a font installation. The older illustrated PNG and its provenance remain in `assets/brand/`.
 
 ## Lanterns
 
