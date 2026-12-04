@@ -27,6 +27,7 @@ type Props = {
   compact?: boolean;
   labelScale?: number;
   inkArt?: boolean;
+  trailingIcon?: boolean;
   onPress: () => void;
 };
 
@@ -35,7 +36,7 @@ const glyphs = { book: '▤', play: '▶', settings: '⚙', exit: '↪', moon: '
 /** A soft hover/focus glow leaves native button geometry still. */
 export function HomeButton({
   label, accessibilityLabel, icon, tone = 'gold', motionEnabled, loopGlow = false, disabled = false, busy = false,
-  layoutRevision, compact = false, labelScale = 1, inkArt = false, onPress, ref,
+  layoutRevision, compact = false, labelScale = 1, inkArt = false, trailingIcon = false, onPress, ref,
 }: Props) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [focused, setFocused] = useState(false);
@@ -116,23 +117,23 @@ export function HomeButton({
           style={[styles.halo, glow]}>
           <HomeButtonGlow width={size.width} height={size.height} active={highlighted} motionEnabled={motionEnabled} />
         </Animated.View>}>
-        {icon === 'next' ? (
+        {icon === 'next' || trailingIcon ? (
           <View style={[styles.labelRow, styles.trailingRow, compact && styles.compactLabelRow, inkArt && compact && styles.inkCompactRow]}>
             <Text accessible={false} style={[styles.trailingLabel,
-              { color: paint.text, fontSize: (compact ? 20 : 24) * labelScale }]}>{label}</Text>
-            {inkArt ? <InkControlIcon name="next" color={paint.text} /> : <Text accessible={false} style={[styles.chevron,
+              { color: paint.text, fontSize: (trailingIcon ? (compact ? 27 : 32) : compact ? 20 : 24) * labelScale }]}>{label}</Text>
+            {inkArt ? <InkControlIcon name={icon} color={paint.text} filled={trailingIcon} size={trailingIcon ? 27 : 21} /> : <Text accessible={false} style={[styles.chevron,
               { color: paint.text, fontSize: (compact ? 27 : 31) * labelScale,
                 lineHeight: (compact ? 27 : 31) * labelScale }]}>{'\u203a'}</Text>}
           </View>
         ) : (
-          <View style={[styles.labelRow, compact && styles.compactLabelRow, inkArt && compact && styles.inkCompactRow]}>
+          <View style={[styles.labelRow, compact && styles.compactLabelRow, inkArt && styles.inkLeadingRow, inkArt && compact && styles.inkCompactRow]}>
             <View style={inkArt && (compact ? styles.inkCompactGlyph : styles.inkGlyph)}>
               {inkArt ? <InkControlIcon name={icon} color={paint.text} /> : <Text accessible={false} style={[styles.icon,
                 { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}</Text>}
             </View>
-            <Text accessible={false} style={[styles.label,
+            <Text accessible={false} style={[styles.label, inkArt && styles.inkLabel,
               { color: paint.text, fontSize: (compact ? 20 : 25) * labelScale }]}>{label}</Text>
-            <View style={[styles.balance, inkArt && compact && styles.inkCompactBalance]} />
+            {!inkArt && <View style={styles.balance} />}
           </View>
         )}
       </ButtonSurface>
@@ -155,7 +156,8 @@ const styles = StyleSheet.create({
   inkCompactRow: { paddingHorizontal: 10, paddingVertical: 6, gap: 7 },
   inkGlyph: { width: 30, alignItems: 'center' },
   inkCompactGlyph: { width: 24, alignItems: 'center' },
-  inkCompactBalance: { width: 14 },
+  inkLeadingRow: { justifyContent: 'center' },
+  inkLabel: { flexGrow: 0, flexShrink: 1, flexBasis: 'auto' },
   icon: { width: 30, fontSize: 26, textAlign: 'center' },
   label: { ...typography.label, flex: 1, textAlign: 'center', fontSize: 25 },
   trailingRow: { justifyContent: 'center', paddingHorizontal: 16, gap: 8 },

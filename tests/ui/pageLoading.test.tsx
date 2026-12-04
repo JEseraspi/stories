@@ -78,8 +78,8 @@ test('context preference, local preference, and inactive pages all stop decorati
 test('system text remains usable before bundled fonts and the default message stays live', async () => {
   await render(<PageLoadingScreen systemText />);
   expect(screen.getByRole('status')).toHaveTextContent('Getting your story ready');
-  expect(screen.getByRole('status')).not.toHaveStyle({ fontFamily: 'Lora-Regular' });
-  expect(screen.getByText('A little magic is on its way')).not.toHaveStyle({ fontFamily: 'Lora-Bold' });
+  expect(screen.getByRole('status')).not.toHaveStyle({ fontFamily: 'Fraunces-Regular' });
+  expect(screen.getByText('A little magic is on its way')).not.toHaveStyle({ fontFamily: 'Fraunces-Bold' });
 });
 
 test('semantic transition progress does not rerender the decorative artwork or invent resource percentages', async () => {

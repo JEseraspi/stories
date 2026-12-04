@@ -1,37 +1,75 @@
-﻿{
-    "retrieved":  "2026-10-21",
-    "expoGoogleFontsRevision":  "4cbb54769a92d16f7b4032aa7154cc3112c1396d",
-    "googleFontsRevision":  "47d54ca1ebb14fd864695f1d39dc734f39017c33",
-    "files":  [
-                  {
-                      "path":  "assets/fonts/lora/Lora-Regular.ttf",
-                      "source":  "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/400Regular/Lora_400Regular.ttf",
-                      "sha256":  "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827"
-                  },
-                  {
-                      "path":  "assets/fonts/lora/Lora-SemiBold.ttf",
-                      "source":  "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/600SemiBold/Lora_600SemiBold.ttf",
-                      "sha256":  "be01a859620401d734e8ca062fb42fd5dbf533355c76f70c2a1d5435a9f3a7b7"
-                  },
-                  {
-                      "path":  "assets/fonts/lora/Lora-Bold.ttf",
-                      "source":  "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/700Bold/Lora_700Bold.ttf",
-                      "sha256":  "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87"
-                  },
-                  {
-                      "path":  "assets/fonts/lora/OFL.txt",
-                      "source":  "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/LICENSE_FONT",
-                      "sha256":  "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716"
-                  },
-                  {
-                      "path":  "assets/fonts/berkshire-swash/BerkshireSwash-Regular.ttf",
-                      "source":  "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/berkshireswash/BerkshireSwash-Regular.ttf",
-                      "sha256":  "f0c80837dc6f32b89b10894a7e39295db4a00ab697cada682a3f5942c342fe00"
-                  },
-                  {
-                      "path":  "assets/fonts/berkshire-swash/OFL.txt",
-                      "source":  "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/berkshireswash/OFL.txt",
-                      "sha256":  "d941aa56e280b4f204272c4b1add01a8ebc7af3e8e69ba8ba9118aa2a5306dde"
-                  }
-              ]
+{
+  "retrieved": "2026-10-21",
+  "expoGoogleFontsRevision": "4cbb54769a92d16f7b4032aa7154cc3112c1396d",
+  "googleFontsRevision": "47d54ca1ebb14fd864695f1d39dc734f39017c33",
+  "files": [
+    {
+      "path": "assets/fonts/lora/Lora-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/400Regular/Lora_400Regular.ttf",
+      "sha256": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827"
+    },
+    {
+      "path": "assets/fonts/lora/Lora-SemiBold.ttf",
+      "source": "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/600SemiBold/Lora_600SemiBold.ttf",
+      "sha256": "be01a859620401d734e8ca062fb42fd5dbf533355c76f70c2a1d5435a9f3a7b7"
+    },
+    {
+      "path": "assets/fonts/lora/Lora-Bold.ttf",
+      "source": "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/700Bold/Lora_700Bold.ttf",
+      "sha256": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87"
+    },
+    {
+      "path": "assets/fonts/lora/OFL.txt",
+      "source": "https://raw.githubusercontent.com/expo/google-fonts/4cbb54769a92d16f7b4032aa7154cc3112c1396d/font-packages/lora/LICENSE_FONT",
+      "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716"
+    },
+    {
+      "path": "assets/fonts/berkshire-swash/BerkshireSwash-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/berkshireswash/BerkshireSwash-Regular.ttf",
+      "sha256": "f0c80837dc6f32b89b10894a7e39295db4a00ab697cada682a3f5942c342fe00"
+    },
+    {
+      "path": "assets/fonts/berkshire-swash/OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/berkshireswash/OFL.txt",
+      "sha256": "d941aa56e280b4f204272c4b1add01a8ebc7af3e8e69ba8ba9118aa2a5306dde"
+    },
+    {
+      "path": "assets/fonts/fraunces/Fraunces-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "axes": {
+        "SOFT": 55,
+        "WONK": 1,
+        "opsz": 18,
+        "wght": 400
+      },
+      "sha256": "dfa73f3de57b625eaed70b892b57242337688593af7dcd31a4e7c7e4435e0779"
+    },
+    {
+      "path": "assets/fonts/fraunces/Fraunces-SemiBold.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "axes": {
+        "SOFT": 55,
+        "WONK": 1,
+        "opsz": 18,
+        "wght": 600
+      },
+      "sha256": "597c51c6be0971fe351c3065f6fa6a9a15d5c30cc80a3bda4a61ed20c4181833"
+    },
+    {
+      "path": "assets/fonts/fraunces/Fraunces-Bold.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "axes": {
+        "SOFT": 55,
+        "WONK": 1,
+        "opsz": 18,
+        "wght": 700
+      },
+      "sha256": "c37f00ce0624b092be8270eaf9e29b5896cc583cb6671eaf8ffa560eaca0aec3"
+    },
+    {
+      "path": "assets/fonts/fraunces/OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/fraunces/OFL.txt",
+      "sha256": "6732d6cc72c5d09292ff754dc1f39d9ea14918f74e87a17afa3f00a5120c3d48"
+    }
+  ]
 }

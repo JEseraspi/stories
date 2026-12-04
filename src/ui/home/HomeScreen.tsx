@@ -115,7 +115,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
           <View testID="home-interface" onLayout={event => setInterfaceRect(event.nativeEvent.layout)} style={[styles.interface, {
             paddingTop: insets.top + (short ? 8 : 20),
             paddingBottom: insets.bottom + (short ? 8 : musicControl ? 64 : 14),
-            paddingLeft: insets.left + (short ? 12 : 22), paddingRight: insets.right + (short ? 12 : 22),
+            paddingLeft: insets.left + (short ? 12 : 22), paddingRight: insets.right + (inkArt ? Math.max(16, width * 0.045) : short ? 12 : 22),
             alignItems: 'flex-end',
             justifyContent: 'center',
           }]}>
@@ -130,7 +130,7 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
               setPanelRect(current => current?.x === next.x && current.y === next.y
                 && current.width === next.width && current.height === next.height ? current : next);
             }} style={[styles.menuPanel, short && styles.shortPanel, inkArt && styles.inkMenu, inkArt && short && styles.inkShortMenu,
-              { width: Math.min(460, width * (inkArt ? 0.48 : 0.43)), maxWidth: 460 }]}>
+              { width: Math.min(inkArt ? 420 : 460, width * (inkArt ? 0.41 : 0.43)), maxWidth: 460 }]}>
               {inkArt && <PaperArtwork />}
               {!inkArt && <HomePanelFrame width={panelRect?.width ?? 0} height={panelRect?.height ?? 0}
                 motionEnabled={motionEnabled} />}
@@ -148,13 +148,13 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
                 </View>
               </View>
               <View ref={actionsRef} collapsable={false} testID="home-actions"
-                onLayout={event => setActionsRect(event.nativeEvent.layout)} style={[styles.actions, short && styles.shortActions]}>
+                onLayout={event => setActionsRect(event.nativeEvent.layout)} style={[styles.actions, short && styles.shortActions, inkArt && styles.inkActions]}>
                 <HomeButton label={inkArt ? 'Storybooks' : homeCopy.play} icon={inkArt ? 'book' : 'play'} compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} loopGlow layoutRevision={layoutRevision}
                   onPress={() => onOpenStoryMap ? onOpenStoryMap() : setDialog('map')} />
-                <HomeButton label={homeCopy.settings} icon="settings" tone="violet" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
-                  onPress={() => onOpenSettings ? onOpenSettings() : setDialog('settings')} />
-                <HomeButton label={inkArt ? 'Goodnight' : homeCopy.exit} icon={inkArt ? 'moon' : 'exit'} tone="teal" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
-                  onPress={() => setDialog('exit')} />
+                <View style={inkArt && styles.inkSecondaryAction}><HomeButton label={homeCopy.settings} icon="settings" tone="violet" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
+                  onPress={() => onOpenSettings ? onOpenSettings() : setDialog('settings')} /></View>
+                <View style={inkArt && styles.inkSecondaryAction}><HomeButton label={inkArt ? 'Goodnight' : homeCopy.exit} icon={inkArt ? 'moon' : 'exit'} tone="teal" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
+                  onPress={() => setDialog('exit')} /></View>
               </View>
               <View style={{ height: short ? inkArt ? 1 : 8 : 26 }} />
             </View>
@@ -207,14 +207,16 @@ const styles = StyleSheet.create({
   brandBounds: { width: '100%', alignSelf: 'center' },
   welcomePanel: { backgroundColor: '#10213d', borderRadius: 18, paddingVertical: 9, paddingHorizontal: 18,
     borderWidth: 1, borderColor: '#a7b8d733' },
-  inkMenu: { minHeight: 0 },
-  inkShortMenu: { paddingVertical: 10, paddingHorizontal: 14 },
+  inkMenu: { minHeight: 0, paddingHorizontal: 24 },
+  inkShortMenu: { paddingVertical: 16 },
   inkShortHeading: { paddingTop: 4, paddingBottom: 4 },
   inkShortWelcome: { fontSize: 16, lineHeight: 22 },
   inkWelcomePanel: { backgroundColor: 'transparent', borderColor: 'transparent' },
   inkDialog: { backgroundColor: 'transparent', borderColor: 'transparent' },
   welcome: { ...typography.body, fontSize: 20, color: '#fff6e4', textAlign: 'center', lineHeight: 30 },
   actions: { gap: 14 },
+  inkActions: { width: '100%', maxWidth: 330, alignSelf: 'center' },
+  inkSecondaryAction: { width: '88%', alignSelf: 'center' },
   modalBackdrop: { flex: 1, backgroundColor: '#030b1bd9', justifyContent: 'center' },
   modalScroll: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
   dialog: { width: '100%', maxWidth: 460, padding: 22, borderRadius: 32,

@@ -1,17 +1,16 @@
-/** Named static faces keep native and web weights consistent without synthetic bold. */
+/** Static weights from the same serif family keep native and web rendering consistent. */
 export const typography = {
-  brand: { fontFamily: 'BerkshireSwash-Regular' },
-  heading: { fontFamily: 'Lora-Bold' },
-  body: { fontFamily: 'Lora-Regular' },
-  label: { fontFamily: 'Lora-SemiBold' },
+  brand: { fontFamily: 'Fraunces-Bold' },
+  heading: { fontFamily: 'Fraunces-Bold' },
+  body: { fontFamily: 'Fraunces-Regular' },
+  label: { fontFamily: 'Fraunces-SemiBold' },
 } as const;
 
 export const largerTextMultiplier = 1.16;
 
-/** Literal local assets: no font service or network request is needed at runtime. */
+/** Bundled assets keep the lettering available offline. */
 export const fontAssets = {
-  'BerkshireSwash-Regular': require('@/assets/fonts/berkshire-swash/BerkshireSwash-Regular.ttf'),
-  'Lora-Regular': require('@/assets/fonts/lora/Lora-Regular.ttf'),
-  'Lora-SemiBold': require('@/assets/fonts/lora/Lora-SemiBold.ttf'),
-  'Lora-Bold': require('@/assets/fonts/lora/Lora-Bold.ttf'),
+  'Fraunces-Regular': require('@/assets/fonts/fraunces/Fraunces-Regular.ttf'),
+  'Fraunces-SemiBold': require('@/assets/fonts/fraunces/Fraunces-SemiBold.ttf'),
+  'Fraunces-Bold': require('@/assets/fonts/fraunces/Fraunces-Bold.ttf'),
 };

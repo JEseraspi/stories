@@ -185,7 +185,7 @@ test('reflow and a font-mode update retain the elapsed deadline and readable nat
   expect(remaining).toBeLessThan(100);
   await view.rerender(<View style={{ width: 480 }}><LoadingCountdown duration={1450} systemText /></View>);
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now: remaining });
-  expect(screen.getByText(`${remaining}%`)).not.toHaveStyle({ fontFamily: 'Lora-SemiBold' });
+  expect(screen.getByText(`${remaining}%`)).not.toHaveStyle({ fontFamily: 'Fraunces-SemiBold' });
   await act(() => jest.advanceTimersByTime(730));
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now: 0 });
 });
