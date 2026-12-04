@@ -53,10 +53,12 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   const short = availableCardHeight < 680;
   const compactPaper = inkArt && height - insets.top - insets.bottom < 320;
   const safeWidth = Math.max(1, width - insets.left - insets.right);
-  const cardWidth = inkArt ? Math.min(440, safeWidth * (short ? 0.53 : 0.46))
+  const cardWidth = inkArt ? safeWidth * 0.56
     : Math.min(short ? 700 : 460, Math.max(0, safeWidth - (short ? 40 : 32)));
-  const cardHeight = inkArt ? Math.min(settings.largerText ? 430 : 360, height - insets.top - insets.bottom - 12)
+  const cardHeight = inkArt ? (height - insets.top - insets.bottom) * 0.94
     : Math.min(short ? 282 : 700, availableCardHeight);
+  const paperScale = Math.min(cardWidth / 425, cardHeight / 360);
+  const rowSize = Math.max(16, 25 * paperScale) * (settings.largerText ? 1.16 : 1);
   const scale = Math.min(460, cardWidth) / 408;
   const titleTop = 27 * scale;
   const bodyTop = Math.max(99 * scale, titleTop + titleHeight + 26 * scale);
@@ -91,12 +93,15 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           <View ref={backRef} collapsable={false} style={styles.backBounds}>
             <SettingsPressable accessibilityRole="button" accessibilityLabel={copy.back} onPress={onBack} focusStyle={inkArt ? styles.inkFocus : styles.focus}
               style={({ pressed }) => [styles.backTarget, pressed && styles.pressed]}>
-              <View style={[styles.backPill, inkArt && styles.inkBack]}><SettingsIcon name="back" size={20} color="#fff6e0" />
-                <Text style={styles.backText}>{copy.back}</Text></View>
+              <View style={[styles.backPill, inkArt && styles.inkBack]}><SettingsIcon name="back" size={20} color={inkArt ? inkPaint.pencil : "#fff6e0"} />
+                <Text style={[styles.backText, inkArt && styles.inkText]}>{inkArt ? copy.title.toUpperCase() : copy.back}</Text></View>
             </SettingsPressable>
           </View>
           {sheet === null && musicControl && <View testID="settings-music-dock">{musicControl}</View>}
         </View>
+        {inkArt && status === 'ready' && <View style={[styles.grownupsDock, { left: insets.left + 12, bottom: insets.bottom + 8 }]}>
+          <SettingsButton inkArt compact largerText={settings.largerText} label={copy.grownups} onPress={() => setSheet('gate')} />
+        </View>}
         <View ref={cardRef} collapsable={false} testID="settings-card" style={[styles.card, { width: cardWidth, height: cardHeight,
           alignSelf: 'flex-start', marginLeft: short ? insets.left + 20 : Math.max(insets.left + 24, width * 0.07),
           marginTop: 4,
@@ -109,36 +114,35 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           {inkArt && <PaperArtwork variant="scroll" />}
           {!short && !inkArt && <SettingsPanelFrame width={panel.width} height={panel.height} bodyTop={bodyTop} />}
           <View style={[styles.cardContent, {
-            paddingTop: inkArt ? compactPaper ? 14 : 23 : short ? 6 : bodyTop + 12,
-            paddingBottom: inkArt ? compactPaper ? 12 : 23 : short ? 6 : Math.max(32, 36 * scale),
-            paddingHorizontal: short ? 18 : Math.max(24, 30 * scale),
+            paddingTop: inkArt ? cardHeight * 0.125 : short ? 6 : bodyTop + 12,
+            paddingBottom: inkArt ? cardHeight * 0.1 : short ? 6 : Math.max(32, 36 * scale),
+            paddingHorizontal: inkArt ? cardWidth * 0.105 : short ? 18 : Math.max(24, 30 * scale),
           }]}>
           {inkArt ? <View style={styles.inkTitleRow}>
-            <InkSprig size={23} />
-            <Text accessibilityRole="header" style={styles.inkTitle}>{copy.title}</Text>
-            <InkSprig size={23} />
+            <InkSprig size={34 * paperScale} />
+            <Text accessibilityRole="header" style={[styles.inkTitle, { fontSize: 44 * paperScale, lineHeight: 54 * paperScale }]}>{copy.title}</Text>
+            <InkSprig size={34 * paperScale} />
           </View> : <Text accessibilityRole="header" onLayout={({ nativeEvent: { layout } }) => setTitleHeight(layout.height)}
             style={[styles.title, { top: titleTop, fontSize: short ? 29 : Math.max(29, 36 * scale) },
               short && styles.horizontalTitle]}>{copy.title}</Text>}
-          <ScrollView testID="settings-panel-scroll" style={styles.panelScroll} contentContainerStyle={[styles.panelContent, compactPaper && styles.compactPanelContent]}
+          <ScrollView testID="settings-panel-scroll" style={styles.panelScroll} contentContainerStyle={[styles.panelContent, inkArt && styles.paperBody, compactPaper && styles.compactPanelContent]}
             bounces={false} showsVerticalScrollIndicator={false}>
           {status !== 'ready' ? <View style={styles.recovery}>
             <Text accessibilityRole={status === 'error' ? 'alert' : 'text'} style={styles.message}>{status === 'error' ? copy.loadError : copy.loading}</Text>
             {status === 'error' && <SettingsButton inkArt={inkArt} largerText={inkArt && settings.largerText} label={copy.retry} onPress={onRetry} />}
           </View> : inkArt ? <View style={styles.inkRows}>
-            <SettingsToggle inkArt largerText={settings.largerText} label="Sound" value={!settings.muted}
+            <SettingsToggle inkArt fontSize={rowSize} label="Sound" value={!settings.muted}
               onChange={sound => update({ muted: !sound })}>
-              <InkControlIcon name={settings.muted ? 'mute' : 'sound'} color={inkPaint.indigo} />
+              <InkControlIcon name={settings.muted ? 'mute' : 'sound'} color={inkPaint.indigo} filled size={rowSize * 1.45} />
             </SettingsToggle>
-            <SettingsToggle inkArt largerText={settings.largerText} label={copy.gentleMotion} value={settings.gentleMotion}
+            <SettingsToggle inkArt fontSize={rowSize} label={copy.gentleMotion} value={settings.gentleMotion}
               onChange={gentleMotion => update({ gentleMotion })}>
-              <SettingsIcon name="leaf" size={22} color={inkPaint.indigo} />
+              <InkControlIcon name="play" size={rowSize * 1.45} filled color={inkPaint.indigo} />
             </SettingsToggle>
-            <SettingsToggle inkArt largerText={settings.largerText} label="Larger text" value={settings.largerText}
+            <SettingsToggle inkArt lastRow fontSize={rowSize} label="Larger text" value={settings.largerText}
               onChange={largerText => update({ largerText })}>
-              <Text accessible={false} style={styles.letterIcon}>Aa</Text>
+              <Text accessible={false} style={[styles.letterIcon, { fontSize: rowSize }]}>Aa</Text>
             </SettingsToggle>
-            <SettingsButton inkArt compact={compactPaper} largerText={settings.largerText} label={copy.grownups} onPress={() => setSheet('gate')} />
           </View> : <View testID="settings-control-groups" style={[styles.sections, short && styles.horizontalSections]}>
             <View testID="settings-sound-column" style={[styles.sections, short && styles.horizontalColumn]}>
             <View>
@@ -261,7 +265,9 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
 }
 
 const styles = StyleSheet.create({
-  inkRows: { flexGrow: 1, justifyContent: 'center', gap: 2 },
+  grownupsDock: { position: 'absolute' },
+  paperBody: { flexGrow: 1 },
+  inkRows: { flexGrow: 1 },
   letterIcon: { ...typography.heading, fontSize: 17, color: inkPaint.indigo },
   root: { flex: 1, minHeight: 0, maxHeight: '100%', overflow: 'hidden', backgroundColor: '#11182b' },
   composition: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
@@ -278,7 +284,7 @@ const styles = StyleSheet.create({
   inkText: { color: inkPaint.pencil },
   inkSelect: { backgroundColor: inkPaint.light, borderColor: inkPaint.border },
   inkFocus: { outlineColor: inkPaint.focus, outlineWidth: 3, outlineOffset: 2 },
-  inkBack: { borderColor: inkPaint.border, backgroundColor: inkPaint.indigo },
+  inkBack: { borderColor: inkPaint.border, backgroundColor: inkPaint.light },
   inkPreviewOuter: { borderColor: inkPaint.border, backgroundColor: inkPaint.light },
   inkPreviewInner: { borderColor: inkPaint.indigo, backgroundColor: inkPaint.indigo, boxShadow: 'none' },
   inkCard: { backgroundColor: 'transparent', borderColor: 'transparent', borderWidth: 0, boxShadow: 'none' },

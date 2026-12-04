@@ -9,7 +9,7 @@ const plates = {
   ending: require('@/assets/art/ink/ending.jpg'),
   opening: require('@/assets/art/ink/opening.jpg'),
   home: require('@/assets/art/ink/home.jpg'),
-  settings: require('@/assets/art/ink/garden-settings.jpg'),
+  settings: require('@/assets/art/ink/owl-settings.jpg'),
   dewdrop: require('@/assets/art/ink/dewdrop.jpg'),
 } as const;
 
