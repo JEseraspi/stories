@@ -19,7 +19,7 @@ export const storyPlates: Readonly<Record<string, keyof typeof plates>> = {
 };
 
 const animateNatively = Platform.OS !== 'web';
-const dewdropArt = { width: 1440, height: 810, glintX: 757, glintY: 464 };
+const dewdropArt = { width: 1440, height: 810, glintX: 740, glintY: 480 };
 
 type Props = {
   scene: keyof typeof plates;
@@ -104,5 +104,5 @@ export function InkPlate({ scene, motionEnabled = false, feedback = false }: Pro
 const styles = StyleSheet.create({
   image: { width: '100%', height: '100%' },
   glintAnchor: { position: 'absolute' },
-  approximateAnchor: { left: '53%', top: '56%', marginTop: -14, marginLeft: -4 },
+  approximateAnchor: { left: '51.39%', top: '59.26%', marginTop: -12, marginLeft: -13 },
 });

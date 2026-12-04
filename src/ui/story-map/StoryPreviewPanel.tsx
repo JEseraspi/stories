@@ -3,13 +3,14 @@ import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from '
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
-import { storyMapAssets } from '@/content/storyMapAssets';
+import { storyMapAssets, storyPreviewScenes } from '@/content/storyMapAssets';
 import type { StoryMapEntry } from '@/game/storyCatalog';
 import { InkControlIcon } from '@/ui/art/InkControlIcon';
 import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
 import { typography } from '@/ui/typography';
 
+import { CocoFernObjects } from './CocoFernObjects';
 import { MapPressable } from './MapPressable';
 
 export type StoryPreviewPanelProps = {
@@ -58,6 +59,9 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
   const bodyHeight = Math.max(1, height - topInset - bottomInset - toolbarHeight - 12 * scale);
   const artworkWidth = Math.max(1, (width - horizontalInset * 2 - columnGap) * (width < 620 ? 0.35 : 0.52));
   const artworkHeight = Math.max(1, bodyViewportHeight ?? bodyHeight);
+  const imageWidth = Math.max(1, Math.min(artworkWidth - 2, (artworkHeight - 2) * 16 / 9));
+  const imageHeight = imageWidth * 9 / 16;
+  const scene = reading ? storyPreviewScenes[selected.assetId] : undefined;
   const pinAction = width >= 340 && fontScale <= 1.35;
   const actionLabel = reading ? 'Return to story preview' : playable ? playActionLabel ?? storyMapCopy.startStory : 'Read preview';
   const action = <MapPressable appearance={reading ? "paper" : "ink"} label={actionLabel} layoutRevision={layoutRevision} onPress={() => {
@@ -101,9 +105,12 @@ function StoryPreviewContent({ selected, onClose, layoutRevision, width, height,
           setBodyViewportHeight(current => current === next ? current : next);
         }}>
         <View testID="story-map-preview-artwork" style={[styles.artworkFrame, {
-          width: artworkWidth, height: artworkHeight }]}>
-          <Image source={storyMapAssets[selected.assetId]} accessible={false} resizeMode="cover"
-            style={{ width: artworkWidth, height: artworkHeight }} />
+          width: imageWidth + 2, height: imageHeight + 2, marginHorizontal: (artworkWidth - imageWidth - 2) / 2 }]}>
+          <View style={{ width: imageWidth, height: imageHeight }}>
+            <Image source={scene ?? storyMapAssets[selected.assetId]} accessible={false} resizeMode="contain"
+              style={{ width: imageWidth, height: imageHeight }} />
+            {selected.storyId === 'coco-fern' && !reading && <CocoFernObjects width={imageWidth} />}
+          </View>
         </View>
         <ScrollView ref={scrollRef} key={selected.storyId} testID="story-map-preview-scroll" style={styles.scroll}
           bounces={false} showsVerticalScrollIndicator
@@ -172,7 +179,7 @@ const styles = StyleSheet.create({
     marginTop: 12, marginBottom: 6 },
   dividerLine: { flex: 1, height: 1, backgroundColor: inkPaint.border },
   dividerStar: { color: inkPaint.accent, fontSize: 19, lineHeight: 25 },
-  artworkFrame: { borderRadius: 14, borderWidth: 1, borderColor: inkPaint.border, flexShrink: 0, overflow: 'hidden' },
+  artworkFrame: { alignSelf: 'center', borderRadius: 14, borderWidth: 1, borderColor: inkPaint.border, flexShrink: 0, overflow: 'hidden' },
   description: { ...typography.body, color: inkPaint.pencil },
   estimate: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 9 },
   estimateText: { ...typography.body, color: inkPaint.pencil, flexShrink: 1 },

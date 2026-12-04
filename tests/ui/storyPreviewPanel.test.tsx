@@ -6,7 +6,7 @@ import { storyMapCopy, storyMapStories } from '@/content/locales/en/storyMap';
 import { storyCatalog } from '@/content/storyCatalog';
 import { StoryPreviewPanel } from '@/ui/story-map/StoryPreviewPanel';
 
-jest.mock('@/content/storyMapAssets', () => ({ storyMapAssets: {} }));
+jest.mock('@/content/storyMapAssets', () => ({ storyPreviewScenes: {}, storyMapAssets: {} }));
 // These tests exercise live controls and reading state. Decorative paper and
 // button drawing are reviewed visually, without adding SVG traversal here.
 jest.mock('react-native-svg', () => {

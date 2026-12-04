@@ -50,7 +50,7 @@ test('the dewdrop accent follows the centered cover crop when the art resizes', 
   };
 
   await layout(360, 202.5);
-  expect(screen.getByTestId('ink-dewdrop-anchor', hidden)).toHaveStyle({ left: 176.25, top: 104 });
+  expect(screen.getByTestId('ink-dewdrop-anchor', hidden)).toHaveStyle({ left: 172, top: 108 });
   await layout(360, 405);
-  expect(screen.getByTestId('ink-dewdrop-anchor', hidden)).toHaveStyle({ left: 185.5, top: 220 });
+  expect(screen.getByTestId('ink-dewdrop-anchor', hidden)).toHaveStyle({ left: 177, top: 228 });
 });

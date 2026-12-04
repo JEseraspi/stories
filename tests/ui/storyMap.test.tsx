@@ -12,7 +12,7 @@ import { StoryMapScreen } from '@/ui/story-map/StoryMapScreen';
 let mockSafeAreaInsets = { top: 20, bottom: 20, left: 0, right: 0 };
 
 jest.mock('@/content/storyMapAssets', () => ({
-  storyMapAssets: {}, storyMapWideBackground: 2, storyMapFox: 1,
+  storyPreviewScenes: {}, storyMapAssets: {}, storyMapWideBackground: 2, storyMapFox: 1,
   storyMapFoxIdleFrames: [10, 11, 12, 13, 14, 15],
   storyMapBookLeatherTexture: 1, storyMapBookPaperTexture: 1,
 }));
