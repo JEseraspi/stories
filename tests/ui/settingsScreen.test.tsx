@@ -178,7 +178,15 @@ test('the Ink settings expose the current preferences and update them directly',
     nickname: 'Mia', onSaveNickname: jest.fn(async () => true),
   };
   const view = await render(<SettingsScreen {...props} />);
-  const scrollPaper = within(screen.getByTestId('settings-card')).getByTestId('paper-artwork-scroll',
+  const paper = within(screen.getByTestId('settings-card'));
+  expect(paper.getAllByRole('switch').map(row => row.props.accessibilityLabel)).toEqual([
+    'Sound', 'Gentle motion', 'Larger text',
+  ]);
+  expect(paper.queryByRole('button', { name: 'Grown ups' })).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Grown ups' }));
+  expect(screen.getByLabelText('Grown-up reading check')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+  const scrollPaper = paper.getByTestId('paper-artwork-scroll',
     { includeHiddenElements: true });
   expect(scrollPaper).toBeOnTheScreen();
   expect(scrollPaper.parent).toHaveProp('pointerEvents', 'none');

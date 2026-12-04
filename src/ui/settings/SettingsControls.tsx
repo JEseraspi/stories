@@ -29,16 +29,17 @@ export function SettingsButton({ label, onPress, children, selected = false, dis
   </SettingsPressable>;
 }
 
-export function SettingsToggle({ label, value, onChange, children, inkArt = false, largerText = false }: {
-  label: string; value: boolean; onChange: (value: boolean) => void; children?: ReactNode; inkArt?: boolean; largerText?: boolean;
+export function SettingsToggle({ label, value, onChange, children, inkArt = false, largerText = false, fontSize, lastRow = false }: {
+  fontSize?: number; lastRow?: boolean; label: string; value: boolean; onChange: (value: boolean) => void; children?: ReactNode; inkArt?: boolean; largerText?: boolean;
 }) {
+  const size = fontSize ?? (largerText ? 21 : 18);
   if (inkArt) return <SettingsPressable accessibilityRole="switch" accessibilityLabel={label}
     aria-checked={value} accessibilityState={{ checked: value }} onPress={() => onChange(!value)} focusStyle={styles.inkFocus}
-    style={({ pressed }) => [styles.inkToggle, pressed && styles.inkPressed]}>
-    {children}
-    <Text accessible={false} style={[styles.toggleLabel, styles.inkText, largerText && { fontSize: 21 }]}>{label}</Text>
-    <View accessible={false} style={[styles.track, value && styles.trackOn]}>
-      <View style={styles.thumb} />
+    style={({ pressed }) => [styles.inkToggle, fontSize !== undefined && styles.paperRow, lastRow && styles.lastRow, pressed && styles.inkPressed]}>
+    {children && <View style={{ width: size * 1.6, alignItems: 'center' }}>{children}</View>}
+    <Text accessible={false} style={[styles.toggleLabel, styles.inkText, typography.heading, { fontSize: size }]}>{label}</Text>
+    <View accessible={false} style={[styles.track, { width: size * 2.65, height: size * 1.32, borderRadius: size }, value && styles.trackOn]}>
+      <View style={[styles.thumb, { width: size * 1.04, height: size * 1.04, borderRadius: size }]} />
     </View>
   </SettingsPressable>;
   return <View style={styles.toggleRow}>
@@ -84,7 +85,9 @@ const styles = StyleSheet.create({
   buttonText: { ...typography.label, fontSize: 17, color: '#663a25', textAlign: 'center' },
   inkToggle: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4,
     borderBottomWidth: 1, borderColor: '#c9b9c4' },
-  track: { width: 42, height: 24, borderRadius: 12, padding: 2, borderWidth: 1, alignItems: 'flex-start',
+  paperRow: { flexGrow: 1 },
+  lastRow: { borderBottomWidth: 0 },
+  track: { justifyContent: 'center', width: 42, height: 24, borderRadius: 12, padding: 2, borderWidth: 1, alignItems: 'flex-start',
     borderColor: inkPaint.accent, backgroundColor: inkPaint.trackOff },
   trackOn: { backgroundColor: inkPaint.indigo, alignItems: 'flex-end' },
   thumb: { width: 18, height: 18, borderRadius: 9, backgroundColor: inkPaint.light },
