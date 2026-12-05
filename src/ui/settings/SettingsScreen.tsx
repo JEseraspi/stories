@@ -53,9 +53,9 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
   const short = availableCardHeight < 680;
   const compactPaper = inkArt && height - insets.top - insets.bottom < 320;
   const safeWidth = Math.max(1, width - insets.left - insets.right);
-  const cardWidth = inkArt ? Math.min(440, safeWidth * (short ? 0.53 : 0.46))
+  const cardWidth = inkArt ? Math.min(520, safeWidth * (short ? 0.55 : 0.53))
     : Math.min(short ? 700 : 460, Math.max(0, safeWidth - (short ? 40 : 32)));
-  const cardHeight = inkArt ? Math.min(settings.largerText ? 430 : 360, height - insets.top - insets.bottom - 12)
+  const cardHeight = inkArt ? Math.min(settings.largerText ? 480 : 430, height - insets.top - insets.bottom - 12)
     : Math.min(short ? 282 : 700, availableCardHeight);
   const scale = Math.min(460, cardWidth) / 408;
   const titleTop = 27 * scale;
@@ -101,7 +101,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           alignSelf: 'flex-start', marginLeft: short ? insets.left + 20 : Math.max(insets.left + 24, width * 0.07),
           marginTop: 4,
         }, short && styles.horizontalCard, inkArt && [styles.inkCard, {
-          alignSelf: 'flex-end', marginLeft: 0, marginRight: insets.right + 8,
+          alignSelf: 'flex-end', marginLeft: 0, marginRight: insets.right + Math.max(8, width * 0.025),
           marginTop: insets.top + Math.max(4, (height - insets.top - insets.bottom - cardHeight) / 2),
         }]]}
           onLayout={({ nativeEvent: { layout } }) => setPanel(current => current.width === layout.width && current.height === layout.height
@@ -109,14 +109,14 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           {inkArt && <PaperArtwork variant="scroll" />}
           {!short && !inkArt && <SettingsPanelFrame width={panel.width} height={panel.height} bodyTop={bodyTop} />}
           <View style={[styles.cardContent, {
-            paddingTop: inkArt ? compactPaper ? 14 : 23 : short ? 6 : bodyTop + 12,
+            paddingTop: inkArt ? compactPaper ? 19 : 31 : short ? 6 : bodyTop + 12,
             paddingBottom: inkArt ? compactPaper ? 12 : 23 : short ? 6 : Math.max(32, 36 * scale),
             paddingHorizontal: short ? 18 : Math.max(24, 30 * scale),
           }]}>
           {inkArt ? <View style={styles.inkTitleRow}>
-            <InkSprig size={23} />
+            <View style={styles.mirroredSprig}><InkSprig size={30} /></View>
             <Text accessibilityRole="header" style={styles.inkTitle}>{copy.title}</Text>
-            <InkSprig size={23} />
+            <InkSprig size={30} />
           </View> : <Text accessibilityRole="header" onLayout={({ nativeEvent: { layout } }) => setTitleHeight(layout.height)}
             style={[styles.title, { top: titleTop, fontSize: short ? 29 : Math.max(29, 36 * scale) },
               short && styles.horizontalTitle]}>{copy.title}</Text>}
@@ -132,7 +132,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
             </SettingsToggle>
             <SettingsToggle inkArt largerText={settings.largerText} label={copy.gentleMotion} value={settings.gentleMotion}
               onChange={gentleMotion => update({ gentleMotion })}>
-              <SettingsIcon name="leaf" size={22} color={inkPaint.indigo} />
+              <InkControlIcon name="play" size={23} color={inkPaint.indigo} filled />
             </SettingsToggle>
             <SettingsToggle inkArt largerText={settings.largerText} label="Larger text" value={settings.largerText}
               onChange={largerText => update({ largerText })}>
@@ -282,8 +282,9 @@ const styles = StyleSheet.create({
   inkPreviewOuter: { borderColor: inkPaint.border, backgroundColor: inkPaint.light },
   inkPreviewInner: { borderColor: inkPaint.indigo, backgroundColor: inkPaint.indigo, boxShadow: 'none' },
   inkCard: { backgroundColor: 'transparent', borderColor: 'transparent', borderWidth: 0, boxShadow: 'none' },
+  mirroredSprig: { transform: [{ scaleX: -1 }] },
   inkTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, flexShrink: 0 },
-  inkTitle: { ...typography.heading, color: inkPaint.pencil, fontSize: 28, lineHeight: 35, textAlign: 'center', flexShrink: 1 },
+  inkTitle: { ...typography.heading, color: inkPaint.pencil, fontSize: 32, lineHeight: 39, textAlign: 'center', flexShrink: 1 },
   horizontalTitle: { position: 'relative', top: 0, left: 0, right: 0, marginBottom: 4, lineHeight: 35, flexShrink: 0 },
   horizontalSections: { flexDirection: 'row', gap: 20, alignItems: 'flex-start' },
   horizontalColumn: { flex: 1, minWidth: 0, gap: 4 },

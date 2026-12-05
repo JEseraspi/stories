@@ -36,7 +36,7 @@ export function SettingsToggle({ label, value, onChange, children, inkArt = fals
     aria-checked={value} accessibilityState={{ checked: value }} onPress={() => onChange(!value)} focusStyle={styles.inkFocus}
     style={({ pressed }) => [styles.inkToggle, pressed && styles.inkPressed]}>
     {children}
-    <Text accessible={false} style={[styles.toggleLabel, styles.inkText, largerText && { fontSize: 21 }]}>{label}</Text>
+    <Text accessible={false} style={[styles.toggleLabel, styles.inkText, styles.inkToggleLabel, largerText && { fontSize: 23 }]}>{label}</Text>
     <View accessible={false} style={[styles.track, value && styles.trackOn]}>
       <View style={styles.thumb} />
     </View>
@@ -84,6 +84,7 @@ const styles = StyleSheet.create({
   buttonText: { ...typography.label, fontSize: 17, color: '#663a25', textAlign: 'center' },
   inkToggle: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4,
     borderBottomWidth: 1, borderColor: '#c9b9c4' },
+  inkToggleLabel: { ...typography.label, fontSize: 19 },
   track: { width: 42, height: 24, borderRadius: 12, padding: 2, borderWidth: 1, alignItems: 'flex-start',
     borderColor: inkPaint.accent, backgroundColor: inkPaint.trackOff },
   trackOn: { backgroundColor: inkPaint.indigo, alignItems: 'flex-end' },

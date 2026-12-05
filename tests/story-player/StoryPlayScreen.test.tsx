@@ -299,3 +299,17 @@ test('small ink story choices keep still picture feedback and a separate advance
   expect(screen.getByTestId('story-confirmed-picture', { includeHiddenElements: true })).toBeOnTheScreen();
   expect(within(screen.getByTestId('story-page-actions')).getByRole('button', { name: 'Next page' })).toBeEnabled();
 });
+
+test('the illustrated dewdrop prompt reveals the existing choices without committing one', async () => {
+  await render(<PlayableHarness inkArt largerText={false} />);
+  await fireEvent.press(screen.getByRole('button', { name: 'Give a wave' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Next page' }));
+
+  expect(screen.getByLabelText('Part 2 of 4')).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: 'Share the dewdrop' })).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Can you find the dewdrop?' }));
+
+  expect(screen.getByLabelText('Part 2 of 4')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Share the dewdrop' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Choose a leaf cup' })).toBeEnabled();
+});

@@ -27,10 +27,11 @@ type Props = {
   motionEnabled?: boolean;
   /** True only after a choice has been committed by the story flow. */
   feedback?: boolean;
+  dewdropCue?: boolean;
 };
 
 /** Decorative bundled plates never take focus or intercept the native UI. */
-export function InkPlate({ scene, motionEnabled = false, feedback = false }: Props) {
+export function InkPlate({ scene, motionEnabled = false, feedback = false, dewdropCue = false }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [bounds, setBounds] = useState<{ width: number; height: number } | null>(null);
   const revealPlayed = useRef(false);
@@ -39,6 +40,10 @@ export function InkPlate({ scene, motionEnabled = false, feedback = false }: Pro
   const [glint] = useState(() => new Animated.Value(1));
   const responding = scene === 'dewdrop' && feedback;
   const coverScale = bounds ? Math.max(bounds.width / dewdropArt.width, bounds.height / dewdropArt.height) : 0;
+  const cue = bounds && dewdropCue && scene === 'dewdrop' ? {
+    left: bounds.width / 2 + (800 - dewdropArt.width / 2) * coverScale - 21,
+    top: bounds.height / 2 + (435 - dewdropArt.height / 2) * coverScale - 31,
+  } : null;
   const anchor = bounds && coverScale > 0 ? {
     left: bounds.width / 2 + (dewdropArt.glintX - dewdropArt.width / 2) * coverScale - 13,
     top: bounds.height / 2 + (dewdropArt.glintY - dewdropArt.height / 2) * coverScale - 12,
@@ -89,6 +94,12 @@ export function InkPlate({ scene, motionEnabled = false, feedback = false }: Pro
         <Image source={plates[scene]} resizeMode="cover" accessible={false} fadeDuration={0}
           testID="ink-plate-image" onLoad={() => setLoaded(true)} style={styles.image} />
       </Animated.View>
+      {cue && <View style={[styles.glintAnchor, cue]}>
+        <Svg width={42} height={28} viewBox="0 0 42 28" accessible={false}>
+          <Path d="M8 22 3 16M20 15 19 5M32 19 38 11" stroke="#fff3d6" strokeWidth={3}
+            strokeLinecap="round" />
+        </Svg>
+      </View>}
       {responding && <View testID="ink-dewdrop-anchor" style={[styles.glintAnchor, anchor]}>
         <Animated.View testID="ink-dewdrop-feedback" style={{ transform: [{ scale: glint }] }}>
           <Svg width={35} height={30} viewBox="0 0 35 30" accessible={false}>

@@ -10,6 +10,7 @@ import { HomeScene } from '@/scenes/HomeScene';
 import { HomePanelFrame } from '@/scenes/HomePanelFrame';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { PageMusicDock } from '@/ui/audio/PageMusicDock';
+import { InkSprig } from '@/ui/art/InkSprig';
 import { InkPlate } from '@/ui/art/InkPlate';
 import { PaperArtwork } from '@/ui/art/PaperArtwork';
 import { inkPaint } from '@/ui/art/inkPilot';
@@ -156,7 +157,11 @@ export function HomeScreen({ nickname, active = true, gentleMotion = true, large
                 <View style={inkArt && styles.inkSecondaryAction}><HomeButton label={inkArt ? 'Goodnight' : homeCopy.exit} icon={inkArt ? 'moon' : 'exit'} tone="teal" compact={short} labelScale={textScale} inkArt={inkArt} motionEnabled={motionEnabled} layoutRevision={layoutRevision}
                   onPress={() => setDialog('exit')} /></View>
               </View>
-              <View style={{ height: short ? inkArt ? 1 : 8 : 26 }} />
+              <View style={{ height: inkArt ? 12 : short ? 8 : 26 }} />
+              {inkArt && <View pointerEvents="none" style={styles.menuSprigs}>
+                <View style={styles.mirroredSprig}><InkSprig size={31} /></View>
+                <InkSprig size={31} />
+              </View>}
             </View>
           </View>
           {active && dialog === null && musicControl && <PageMusicDock testID="home-music-dock" side={short ? 'left' : 'right'}>{musicControl}</PageMusicDock>}
@@ -208,6 +213,8 @@ const styles = StyleSheet.create({
   welcomePanel: { backgroundColor: '#10213d', borderRadius: 18, paddingVertical: 9, paddingHorizontal: 18,
     borderWidth: 1, borderColor: '#a7b8d733' },
   inkMenu: { minHeight: 0, paddingHorizontal: 24 },
+  menuSprigs: { position: 'absolute', left: 10, right: 10, bottom: 9, flexDirection: 'row', justifyContent: 'space-between' },
+  mirroredSprig: { transform: [{ scaleX: -1 }] },
   inkShortMenu: { paddingVertical: 16 },
   inkShortHeading: { paddingTop: 4, paddingBottom: 4 },
   inkShortWelcome: { fontSize: 16, lineHeight: 22 },

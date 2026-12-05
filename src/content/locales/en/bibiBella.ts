@@ -10,6 +10,7 @@ export const bibiBellaCopy: Readonly<Record<string, string>> = {
   'buzz.response': '“Bzz, hello!” hums Bibi. Bella gives a happy little flutter.',
   'dewdrop.title': 'A little sip to share',
   'dewdrop.intro': 'A tiny dewdrop shines on a leaf. The friends stop for a little drink.',
+  'dewdrop.findPrompt': 'Can you find the dewdrop?',
   'dewdrop.prompt': 'How can we help our friends?',
   'share-dewdrop.label': 'Share the dewdrop',
   'share-dewdrop.response': 'Bibi takes a tiny sip. Then Bella has a turn. There is enough to share.',

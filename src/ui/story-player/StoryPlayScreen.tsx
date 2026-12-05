@@ -8,6 +8,7 @@ import { bibiBellaStory } from '@/content/stories/bibiBella';
 import type { StoryCheckpoint } from '@/game/storyTypes';
 import { useSceneActivity } from '@/scenes/useSceneActivity';
 import { BibiBellaScene } from '@/scenes/BibiBellaScene';
+import { InkControlIcon } from '@/ui/art/InkControlIcon';
 import { InkSprig } from '@/ui/art/InkSprig';
 import { InkPlate, storyPlates } from '@/ui/art/InkPlate';
 import { PaperArtwork } from '@/ui/art/PaperArtwork';
@@ -118,6 +119,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [resting, setResting] = useState(false);
+  const [revealedDewdropRun, setRevealedDewdropRun] = useState<string | null>(null);
   const [restartConfirm, setRestartConfirm] = useState(false);
   const [choicePreview, setChoicePreview] = useState<{ context: string; id: string | null }>({ context: '', id: null });
   const [screenReader, setScreenReader] = useState(false);
@@ -219,7 +221,15 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
   </MapPressable>;
   const showChoices = onShowChoices && button('Show choices', onShowChoices, 'next');
   const showPromptAction = speaking && !previewedChoiceId && !feedback && !complete;
-  const hasDock = dockActions && checkpoint && !loading && !error && (feedback || complete || showPromptAction);
+  const dewdropOpening = inkArt && checkpoint?.phase === 'awaiting_input' && scene.id === 'dewdrop'
+    && revealedDewdropRun !== checkpoint.runId && !loading && !error && Boolean(onShowChoices)
+    && !largerText && fontScale <= 1.35;
+  const hasDock = !dewdropOpening && dockActions && checkpoint && !loading && !error && (feedback || complete || showPromptAction);
+  const revealDewdrop = () => {
+    if (!checkpoint) return;
+    setRevealedDewdropRun(checkpoint.runId);
+    if (speaking) onShowChoices?.();
+  };
 
   return <View style={[styles.root, inkArt && inkStyles.shell, { paddingTop: insets.top, paddingBottom: insets.bottom,
     paddingLeft: insets.left, paddingRight: insets.right }]}>
@@ -227,7 +237,8 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
       importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} aria-hidden={overlay}>
       {inkArt && <PaperArtwork variant="grain" />}
       <View testID="story-play-toolbar" style={[styles.topBar, { minHeight: short && inkArt ? 54 : short ? 66 : 88 },
-        compactToolbar && styles.compactToolbar, inkArt && inkStyles.toolbar]}>
+        compactToolbar && styles.compactToolbar, inkArt && inkStyles.toolbar,
+        dewdropOpening && inkStyles.dewdropToolbar]}>
         {inkArt && <PaperArtwork variant="strip" />}
         <MapPressable label="Pause story" layoutRevision={revision} onPress={onPause} disabled={disabled || complete}
           style={[styles.toolbarButton, inkArt && inkStyles.toolbarButton, !compactToolbar && styles.pauseButton]}>
@@ -275,7 +286,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
         }}>
           {inkArt ? <InkPlate key={complete ? 'ending' : scene.id}
             scene={complete ? 'ending' : storyPlates[scene.id] ?? 'daisy-garden'}
-            motionEnabled={inkMotionEnabled} feedback={feedback} /> : <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
+            motionEnabled={inkMotionEnabled} feedback={feedback} dewdropCue={dewdropOpening} /> : <BibiBellaScene sceneId={scene.id} phase={checkpoint?.phase ?? 'awaiting_input'}
             narrating={speaking}
             reactionKey={`${checkpoint?.runId ?? 'loading'}:${scene.id}:${scene.choiceSlotId}`}
             {...(checkpoint?.choices[`${scene.id}:${scene.choiceSlotId}`]
@@ -291,6 +302,18 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             </Svg>
           </View>}
           <View pointerEvents="none" style={[styles.stageFrame, inkArt && inkStyles.stageFrame]}>{!inkArt && <StorybookCorners color="#f4d18a" inset={0} />}</View>
+          {dewdropOpening && <View style={inkStyles.dewdropBannerSlot} pointerEvents="box-none">
+            <MapPressable label={copy['dewdrop.findPrompt']!} hint="Open the story choices" layoutRevision={revision}
+              onPress={revealDewdrop} disabled={disabled} inkFocus style={inkStyles.dewdropBanner}>
+              <PaperArtwork variant="grain" style={inkStyles.dewdropBannerArtwork} />
+              <Text accessible={false} style={[inkStyles.dewdropBannerText, short && inkStyles.dewdropBannerTextShort]}>
+                {copy['dewdrop.findPrompt']}
+              </Text>
+              <View style={inkStyles.dewdropIcon}>
+                <InkControlIcon name="tap" color={inkPaint.light} size={25} />
+              </View>
+            </MapPressable>
+          </View>}
           {!inkArt && !captionInReading && <View pointerEvents="none" accessible={false} accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants" style={styles.sceneCaption}>
             <View style={styles.sceneEyebrow}><View style={styles.captionLine} />
@@ -299,7 +322,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
             <Text accessible={false} style={styles.captionStar}>✧</Text>
           </View>}
         </View>
-        <View style={[styles.readingPanel, { width: panelWidth }, inkArt && inkStyles.readingPaper]}>
+        {!dewdropOpening && <View style={[styles.readingPanel, { width: panelWidth }, inkArt && inkStyles.readingPaper]}>
           {inkArt && <PaperArtwork style={inkStyles.readingArtwork} />}
           {!inkArt && <StorybookPaint paper />}
           {!inkArt && <StorybookSpine />}
@@ -400,7 +423,7 @@ export function StoryPlayScreen({ checkpoint, busy, loading, error, active, larg
               </View>}
             </>}
           </ScrollView>
-        </View>
+        </View>}
       </View>
       </View>
       {hasDock && <View testID="story-page-actions" style={inkStyles.dock}>
@@ -573,6 +596,15 @@ const inkStyles = StyleSheet.create({
   chapterCenter: { width: 4, height: 4, borderRadius: 2, backgroundColor: inkPaint.accent },
   endTitle: { ...typography.heading, color: inkPaint.indigo, fontSize: 28, lineHeight: 35 },
   compactEndTitle: { fontSize: 23, lineHeight: 31 },
+  dewdropToolbar: { position: 'absolute', top: 0, left: 8, right: 8, zIndex: 1 },
+  dewdropBannerSlot: { position: 'absolute', left: 12, right: 12, bottom: 10, alignItems: 'center' },
+  dewdropBanner: { width: '94%', maxWidth: 760, minHeight: 56, paddingVertical: 5, paddingLeft: 15, paddingRight: 6,
+    flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: inkPaint.paper, borderColor: '#998399' },
+  dewdropBannerArtwork: { borderRadius: 23 },
+  dewdropBannerText: { ...typography.heading, flex: 1, textAlign: 'center', color: inkPaint.pencil, fontSize: 28 },
+  dewdropBannerTextShort: { fontSize: 22 },
+  dewdropIcon: { width: 41, height: 41, borderRadius: 21, backgroundColor: inkPaint.indigo,
+    alignItems: 'center', justifyContent: 'center' },
   confirmation: { position: 'absolute', bottom: 10, left: 10, flexDirection: 'row', alignItems: 'center',
     gap: 6, padding: 4, paddingRight: 10, backgroundColor: inkPaint.indigo, borderRadius: 24 },
   compactDialog: { paddingVertical: 12 },
