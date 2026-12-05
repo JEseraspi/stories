@@ -111,7 +111,7 @@ export function SettingsScreen({ settings, status, saving, error, onUpdate, onRe
           <View style={[styles.cardContent, {
             paddingTop: inkArt ? compactPaper ? 19 : 31 : short ? 6 : bodyTop + 12,
             paddingBottom: inkArt ? compactPaper ? 12 : 23 : short ? 6 : Math.max(32, 36 * scale),
-            paddingHorizontal: short ? 18 : Math.max(24, 30 * scale),
+            paddingHorizontal: inkArt ? Math.max(30, cardWidth * 0.085) : short ? 18 : Math.max(24, 30 * scale),
           }]}>
           {inkArt ? <View style={styles.inkTitleRow}>
             <View style={styles.mirroredSprig}><InkSprig size={30} /></View>
