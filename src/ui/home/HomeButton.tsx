@@ -1,4 +1,4 @@
-import { type ComponentRef, type Ref, useEffect, useRef, useState } from 'react';
+import { type ComponentRef, type ReactNode, type Ref, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming,
@@ -28,6 +28,7 @@ type Props = {
   labelScale?: number;
   inkArt?: boolean;
   trailingIcon?: boolean;
+  leadingArtwork?: ReactNode;
   onPress: () => void;
 };
 
@@ -36,7 +37,7 @@ const glyphs = { book: '▤', play: '▶', settings: '⚙', exit: '↪', moon: '
 /** A soft hover/focus glow leaves native button geometry still. */
 export function HomeButton({
   label, accessibilityLabel, icon, tone = 'gold', motionEnabled, loopGlow = false, disabled = false, busy = false,
-  layoutRevision, compact = false, labelScale = 1, inkArt = false, trailingIcon = false, onPress, ref,
+  layoutRevision, compact = false, labelScale = 1, inkArt = false, trailingIcon = false, leadingArtwork, onPress, ref,
 }: Props) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [focused, setFocused] = useState(false);
@@ -127,9 +128,9 @@ export function HomeButton({
           </View>
         ) : (
           <View style={[styles.labelRow, compact && styles.compactLabelRow, inkArt && styles.inkLeadingRow, inkArt && compact && styles.inkCompactRow]}>
-            <View style={inkArt && (compact ? styles.inkCompactGlyph : styles.inkGlyph)}>
-              {inkArt ? <InkControlIcon name={icon} color={paint.text} /> : <Text accessible={false} style={[styles.icon,
-                { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}</Text>}
+            <View style={leadingArtwork ? styles.menuArtwork : inkArt && (compact ? styles.inkCompactGlyph : styles.inkGlyph)}>
+              {leadingArtwork || (inkArt ? <InkControlIcon name={icon} color={paint.text} /> : <Text accessible={false} style={[styles.icon,
+                { color: paint.text, fontSize: (compact ? 23 : 26) * labelScale }]}>{glyphs[icon]}</Text>)}
             </View>
             <Text accessible={false} style={[styles.label, inkArt && styles.inkLabel,
               { color: paint.text, fontSize: (compact ? 20 : 25) * labelScale }]}>{label}</Text>
@@ -154,6 +155,7 @@ const styles = StyleSheet.create({
   labelRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 13, gap: 12 },
   compactLabelRow: { paddingVertical: 9 },
   inkCompactRow: { paddingHorizontal: 10, paddingVertical: 6, gap: 7 },
+  menuArtwork: { alignItems: 'center', flexShrink: 0 },
   inkGlyph: { width: 30, alignItems: 'center' },
   inkCompactGlyph: { width: 24, alignItems: 'center' },
   inkLeadingRow: { justifyContent: 'center' },
